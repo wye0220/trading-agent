@@ -155,17 +155,19 @@ books:
     - id: '16'
       title: 微型通道
       pdf_pages: 246-262
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（6 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B7
     - id: '17'
       title: 水平线：波段点和其他关键价位
       pdf_pages: 263-266
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B7
     - id: P3
       title: 第三部分 趋势（导论）
       pdf_pages: 267-278
