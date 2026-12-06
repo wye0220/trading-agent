@@ -230,3 +230,31 @@ reason: 蒸馏趋势篇第二部分导论、第 13 章（趋势线）和第 14 �
 evidence:
   - {kind: SOURCE, ref: "TR PDF 199-219"}
 ```
+
+## 0.7.0 — TR-B6 趋势篇第六批（第 15 章）
+
+```yaml
+version: 0.7.0
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-TR-016, kind: ADDED}
+  - {id: KU-TRC-TR-017, kind: ADDED}
+  - {id: KU-LIQ-TR-004, kind: ADDED}
+  - {id: KU-RNG-TR-008, kind: ADDED}
+  - {id: KU-AID-TR-002, kind: ADDED}
+  - {id: KU-ENT-TR-015, kind: ADDED}
+  - {id: KU-REV-TR-027, kind: ADDED}
+  - {id: KU-REV-TR-028, kind: ADDED}
+  - {id: KU-REV-TR-029, kind: ADDED}
+  - {id: KU-REV-TR-030, kind: ADDED}
+  - {id: KU-EXT-TR-002, kind: ADDED}
+  - {id: KU-BRK-TR-005, kind: ADDED}
+  - {id: KU-TRC-TR-018, kind: ADDED}
+  - {id: KU-POS-TR-007, kind: ADDED}
+  - {id: R-CTX-006, kind: ADDED}
+  - {id: R-CTX-007, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 15 章（通道）。新增总在场内方向规则：方向确定时不做反向交易。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 220-245"}
+```

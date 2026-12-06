@@ -1135,3 +1135,95 @@ rules:
   units:
   - KU-POS-TR-005
   flag: EARLY_EXIT
+- id: R-CTX-006
+  version: 1
+  name: 总在场内为多时不做空
+  objective: 只在总在场内方向上交易；在总在场内翻转之前不逆势（防止下跌中抄底、上涨中摸顶）。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - always_in
+  context: always_in：总在场内方向，LONG、SHORT 或 UNCLEAR，由 Python 判定（可量化定义待反转篇第 15 章补齐；翻转标准见 KU-AID-TR-002）。
+  preconditions: []
+  trigger:
+  - always_in == 'LONG'
+  action: FORBID_SHORT
+  invalidation:
+  - 总在场内方向翻转或变为 UNCLEAR
+  exceptions:
+  - 作者允许已能稳定获利的交易者在宽通道里逆势刮头皮；人工轨不启用
+  risk: 总在场内判定滞后，会错过反转初期。
+  expected_outcome: 总在场内方向确定时不做反向交易。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '15'
+      locator:
+        kind: page
+        value: '223'
+      orig_page: P222
+    - book: TR
+      chapter: '3'
+      locator:
+        kind: page
+        value: '109'
+      orig_page: P81
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: &id007 []
+  units:
+  - KU-AID-TR-001
+  - KU-AID-TR-002
+  - KU-TRC-TR-018
+- id: R-CTX-007
+  version: 1
+  name: 总在场内为空时不做多
+  objective: 只在总在场内方向上交易；在总在场内翻转之前不逆势（防止下跌中抄底、上涨中摸顶）。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - always_in
+  context: always_in：总在场内方向，LONG、SHORT 或 UNCLEAR，由 Python 判定（可量化定义待反转篇第 15 章补齐；翻转标准见 KU-AID-TR-002）。
+  preconditions: []
+  trigger:
+  - always_in == 'SHORT'
+  action: FORBID_LONG
+  invalidation:
+  - 总在场内方向翻转或变为 UNCLEAR
+  exceptions:
+  - 作者允许已能稳定获利的交易者在宽通道里逆势刮头皮；人工轨不启用
+  risk: 总在场内判定滞后，会错过反转初期。
+  expected_outcome: 总在场内方向确定时不做反向交易。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '15'
+      locator:
+        kind: page
+        value: '223'
+      orig_page: P222
+    - book: TR
+      chapter: '3'
+      locator:
+        kind: page
+        value: '109'
+      orig_page: P81
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id007
+  units:
+  - KU-AID-TR-001
+  - KU-AID-TR-002
+  - KU-TRC-TR-018
