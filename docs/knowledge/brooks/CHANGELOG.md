@@ -80,3 +80,38 @@ reason: 蒸馏趋势篇第一部分导论和第 1–3 章（PDF 第 70–110 页
 evidence:
   - {kind: SOURCE, ref: "TR PDF 70-110"}
 ```
+
+## 0.3.0 — TR-B2 趋势篇第二批（第 4–5 章）
+
+```yaml
+version: 0.3.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-TR-003, kind: ADDED}
+  - {id: KU-PSY-TR-004, kind: ADDED}
+  - {id: KU-ENT-TR-004, kind: ADDED}
+  - {id: KU-ENT-TR-005, kind: ADDED}
+  - {id: KU-REV-TR-006, kind: ADDED}
+  - {id: KU-REV-TR-010, kind: ADDED}
+  - {id: KU-ENT-TR-006, kind: ADDED}
+  - {id: KU-STR-TR-010, kind: ADDED}
+  - {id: KU-ENT-TR-007, kind: ADDED}
+  - {id: KU-REV-TR-007, kind: ADDED}
+  - {id: KU-REV-TR-008, kind: ADDED}
+  - {id: KU-REV-TR-009, kind: ADDED}
+  - {id: KU-RSK-TR-003, kind: ADDED}
+  - {id: KU-REV-TR-011, kind: ADDED}
+  - {id: KU-POS-TR-002, kind: ADDED}
+  - {id: KU-TRC-TR-003, kind: ADDED}
+  - {id: KU-BRK-TR-002, kind: ADDED}
+  - {id: KU-RNG-TR-001, kind: ADDED}
+  - {id: R-SET-001, kind: ADDED}
+  - {id: R-SET-002, kind: ADDED}
+  - {id: R-SET-003, kind: ADDED}
+  - {id: R-SET-004, kind: ADDED}
+  - {id: R-TRG-003, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 4 章（信号棒、入场棒、架构）和第 5 章（反转棒）。规则侧重逆势入场的结构前提和反转棒质量。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 111-126"}
+```
