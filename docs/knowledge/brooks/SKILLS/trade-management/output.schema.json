@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trade-management 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "management"
+  ],
+  "properties": {
+    "skill": {
+      "const": "trade-management"
+    },
+    "management": {
+      "enum": [
+        "HOLD",
+        "MOVE_STOP",
+        "TAKE_PARTIAL",
+        "EXIT"
+      ]
+    },
+    "stop_rule": {
+      "type": "string",
+      "maxLength": 400
+    }
+  }
+}

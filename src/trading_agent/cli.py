@@ -15,10 +15,10 @@ COMMANDS = {
     "ingest": 1, "collect": 1, "scan": 4,
     "plan": 4, "watch": 4, "replay": 5, "baseline": 5, "review": "6A", "evolve": "6B",
     "memory": 7, "evaluate": 8, "shadow": 9, "release": 9, "rollback": 9, "freeze": 9, "monitor": 9,
-    "ops": 10, "control": 10,
+    "ops": 10, "control": 10, "knowledge": "KB",
 }
 IMPLEMENTED = {"ingest", "collect", "scan", "plan", "watch", "replay", "baseline", "review", "evolve", "memory", "evaluate",
-               "shadow", "release", "rollback", "freeze", "monitor", "ops", "control"}
+               "shadow", "release", "rollback", "freeze", "monitor", "ops", "control", "knowledge"}
 HELP = {
     "ingest": "扫描数据根目录，增量导入行情并生成数据可得性报告",
     "collect": "只读采集已收线的 K 线并入库。目前唯一的适配器是 Webull，而该账号没有期货行情，所以暂不可用",
@@ -34,6 +34,7 @@ HELP = {
     "freeze": "冻结或解除一个 scope 的新入场（按原因记录和解除）", "monitor": "发布后监控：滚动指标、触发即冻结并告警",
     "ops": "调度动作：盘中节拍、盘后与周度流水、告警分发、模型调用、死信、健康检查（launchd 只调用它）",
     "control": "控制通道：执行一条经身份校验的命令，或拉取 Telegram 消息",
+    "knowledge": "蒸馏知识库：确定性校验（只读仓库文件，不打开运行库；--check-sources 时另读原书核对 sha256）",
 }
 
 
@@ -177,6 +178,10 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--telegram-bind", action="store_true",
                             help="一次性绑定：在群里发 /bind@机器人名 <码> 的人成为控制通道的绑定用户（等 10 分钟）")
             sp.add_argument("--audit", action="store_true", help="最近的控制命令审计")
+        if name == "knowledge":
+            sp.add_argument("action", choices=["validate"], help="validate：校验知识库")
+            sp.add_argument("--dir", metavar="PATH", help="知识库目录，默认 docs/knowledge/brooks")
+            sp.add_argument("--check-sources", action="store_true", help="另核对 books_root 下原书文件的 sha256")
         if name not in IMPLEMENTED:
             sp.add_argument("rest", nargs=argparse.REMAINDER, help=argparse.SUPPRESS)
     return p
@@ -208,6 +213,9 @@ def main(argv: list[str] | None = None, *, settings=None, adapter=None, registry
     except ConfigError as e:
         _emit({"status": "ERROR", "error": "CONFIG", "message": str(e)}, args.json, f"错误：{e}")
         return 2
+
+    if args.command == "knowledge":
+        return _knowledge(args, settings)
 
     con = db.open_runtime(settings)
     try:
@@ -687,6 +695,29 @@ def _registry(registry):
         return registry
     from .strategies.registry import default_registry
     return default_registry()
+
+
+def _knowledge(args, settings) -> int:
+    """不打开运行库：知识库校验只读仓库文件（和 --check-sources 时的原书）。"""
+    from pathlib import Path
+
+    from . import knowledge
+    root = Path(args.dir) if args.dir else settings.project_root / knowledge.DEFAULT_DIR
+    kb, findings = knowledge.validate(root, project_root=settings.project_root, books_root=settings.books_root,
+                                      check_sources=args.check_sources)
+    ok = not findings
+    obj = {"ok": ok, "kb_version": kb.version if kb else None, "digest": kb.digest if kb else None,
+           "counts": None if kb is None else {"units": len(kb.units), "rules": len(kb.rules), "setups": len(kb.setups),
+                                               "tests": len(kb.tests), "skills": len(kb.skills)},
+           "findings": [x.to_dict() for x in findings]}
+    if ok:
+        text = (f"知识库校验通过：{kb.version}（知识单元 {len(kb.units)}、规则 {len(kb.rules)}、Setup {len(kb.setups)}、"
+                f"测试 {len(kb.tests)}、Skill {len(kb.skills)}）")
+    else:
+        text = f"知识库校验失败，{len(findings)} 处：\n" + "\n".join(
+            f"  [{x.category}] {x.file} {x.id}：{x.message}" for x in findings)
+    _emit(obj, args.json, text)
+    return 0 if ok else 1
 
 
 def _replay(args, settings, con, scope, registry) -> int:

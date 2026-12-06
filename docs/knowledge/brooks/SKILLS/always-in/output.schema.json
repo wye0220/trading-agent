@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "always-in 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "always_in"
+  ],
+  "properties": {
+    "skill": {
+      "const": "always-in"
+    },
+    "always_in": {
+      "enum": [
+        "BULL",
+        "BEAR",
+        "UNCLEAR"
+      ]
+    }
+  }
+}

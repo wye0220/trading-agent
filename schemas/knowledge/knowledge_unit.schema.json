@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-agent/knowledge/knowledge_unit.schema.json",
+  "title": "知识单元",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "version", "name", "type", "category", "definition", "principle", "problem_solved",
+               "preconditions", "observable_evidence", "usage", "applicable", "not_applicable", "common_errors",
+               "counterexamples", "provenance", "evidence_type", "open_questions"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^KU-[A-Z]{3}-[A-Z]{2}-[0-9]{3,4}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "type": {"enum": ["FACT", "PRINCIPLE", "HEURISTIC", "MENTAL_MODEL", "PATTERN", "DECISION_RULE", "PROCEDURE",
+                      "EXCEPTION", "RISK", "HYPOTHESIS"]},
+    "category": {"$ref": "common.schema.json#/$defs/category"},
+    "definition": {"$ref": "common.schema.json#/$defs/text"},
+    "principle": {"$ref": "common.schema.json#/$defs/text"},
+    "problem_solved": {"$ref": "common.schema.json#/$defs/text"},
+    "preconditions": {"$ref": "common.schema.json#/$defs/texts"},
+    "observable_evidence": {"$ref": "common.schema.json#/$defs/texts"},
+    "usage": {"$ref": "common.schema.json#/$defs/text"},
+    "applicable": {"$ref": "common.schema.json#/$defs/texts"},
+    "not_applicable": {"$ref": "common.schema.json#/$defs/texts"},
+    "common_errors": {"$ref": "common.schema.json#/$defs/texts"},
+    "counterexamples": {"$ref": "common.schema.json#/$defs/texts"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "evidence_type": {"enum": ["AUTHOR_ASSERTION", "CHART_EXAMPLE", "AUTHOR_EXPERIENCE", "STATISTICAL_CLAIM",
+                               "AI_INFERENCE"]},
+    "open_questions": {"$ref": "common.schema.json#/$defs/texts"},
+    "quant_candidates": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["feature", "definition", "basis"],
+                "properties": {"feature": {"$ref": "common.schema.json#/$defs/feature_name"},
+                               "definition": {"$ref": "common.schema.json#/$defs/text"},
+                               "basis": {"enum": ["AUTHOR_STATED", "PARAMETER_TO_TEST"]}}}
+    },
+    "related": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/kb_id"}, "uniqueItems": true},
+    "strategy_spec_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/strategy_spec_ref"}}
+  }
+}

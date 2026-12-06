@@ -144,6 +144,12 @@ uv run python -m trading_agent plan --list
 
 预检结果按 `PretradeCheck` schema 校验后存进计划的 `pretrade_json`。
 
+### 知识库引用（2026-12-06）
+
+`PretradeCheck`、`ScanExplanation`、`SessionReview` 可以带可选字段 `knowledge_refs: {kb_version, ids}`，引用 `docs/knowledge/brooks/` 里的条目。校验在 schema 之后进行：`kb_version` 必须等于进程载入的知识库版本，每个 ID 都必须存在；任一条不成立，整条输出按"未通过 schema 校验"丢弃并记 `LLM_SCHEMA_INVALID` 告警。不带这个字段的输出照旧合法。
+
+给模型的上下文可以带知识摘要（`context` 里的 `knowledge`：ID、名称、结论、验证状态，不含原书引用），它排在裁剪顺序的最前面。知识库只供解释和纪律提醒，不影响 `strategy_alignment`、账户风险和结论的合成。
+
 样例（牛 Spike 的回调中计划做空，由测试生成并逐字比对）：
 
 ```text

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "breakout-and-failure 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "breakout_status"
+  ],
+  "properties": {
+    "skill": {
+      "const": "breakout-and-failure"
+    },
+    "breakout_status": {
+      "enum": [
+        "NONE",
+        "PENDING_FOLLOW_THROUGH",
+        "CONFIRMED",
+        "FAILED"
+      ]
+    }
+  }
+}

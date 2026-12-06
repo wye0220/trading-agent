@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "discipline-guard 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "flags"
+  ],
+  "properties": {
+    "skill": {
+      "const": "discipline-guard"
+    },
+    "flags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "UNPLANNED",
+          "COUNTERTREND_BEFORE_CONFIRMATION",
+          "RETRY_WITHOUT_NEW_SETUP",
+          "EARLY_EXIT",
+          "STOP_WIDENED",
+          "STOP_DELAYED",
+          "MISSING_EVIDENCE",
+          "NAKED_POSITION",
+          "STOP_MOVED_AWAY",
+          "REENTRY_IN_COOLDOWN",
+          "UNPLANNED_ENTRY",
+          "COUNTERTREND_ADD",
+          "DAILY_LOSS_NEAR_LIMIT"
+        ]
+      }
+    }
+  }
+}

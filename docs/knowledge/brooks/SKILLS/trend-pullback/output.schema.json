@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "trend-pullback 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "setups"
+  ],
+  "properties": {
+    "skill": {
+      "const": "trend-pullback"
+    },
+    "setups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S-[0-9]{3}$"
+          },
+          "status": {
+            "enum": [
+              "FORMING",
+              "VALID",
+              "INVALIDATED"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

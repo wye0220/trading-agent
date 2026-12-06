@@ -13,7 +13,7 @@ def run(env, capsys, *argv, **kw):
 
 
 def test_implemented_commands():
-    assert IMPLEMENTED == set(COMMANDS) and len(COMMANDS) == 18
+    assert IMPLEMENTED == set(COMMANDS) and len(COMMANDS) == 19
 
 
 def test_plan_quick_json(env, capsys):

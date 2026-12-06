@@ -1,0 +1,7 @@
+# 阅读进度台账。章节状态：UNPROCESSED | IN_PROGRESS | PROCESSED | UNPARSEABLE。
+# UNPARSEABLE 必须写 reason；某章里个别图表无法提取，记在该章的 unparseable_items。
+# 原书没登记之前不列章节：章节列表以实物目录为准，不凭记忆写。
+books:
+  TR: {chapters: []}
+  RG: {chapters: []}
+  RV: {chapters: []}
