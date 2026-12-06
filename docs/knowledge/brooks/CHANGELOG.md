@@ -339,3 +339,27 @@ reason: 用户 2026-12-06 确认原书的 11:30 是太平洋时间。KU-TRC-TR-0
 evidence:
   - {kind: SOURCE, ref: "TR PDF 266"}
 ```
+
+## 0.10.0 — TR-B9 趋势篇第九批（第四部分导论、第 21 章）
+
+```yaml
+version: 0.10.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-TR-005, kind: ADDED}
+  - {id: KU-REG-TR-006, kind: ADDED}
+  - {id: KU-TRC-TR-025, kind: ADDED}
+  - {id: KU-TRC-TR-026, kind: ADDED}
+  - {id: KU-REV-TR-036, kind: ADDED}
+  - {id: KU-EXT-TR-004, kind: ADDED}
+  - {id: KU-TRC-TR-027, kind: ADDED}
+  - {id: KU-REV-TR-037, kind: ADDED}
+  - {id: KU-REV-TR-038, kind: ADDED}
+  - {id: KU-BRK-TR-007, kind: ADDED}
+  - {id: R-RISK-002, kind: ADDED}
+  - {id: R-RISK-003, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第四部分导论和第 21 章（尖峰和通道趋势）。新增“当日逆势交易已达上限时不再逆势”两条风险规则。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 309-339"}
+```

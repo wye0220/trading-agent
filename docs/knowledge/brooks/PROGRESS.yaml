@@ -202,14 +202,16 @@ books:
     - id: P4
       title: 第四部分 常见趋势形态（导论）
       pdf_pages: 309-309
-      status: UNPROCESSED
+      status: PROCESSED
+      batch: TR-B9
     - id: '21'
       title: 尖峰和通道趋势
       pdf_pages: 310-339
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（10 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B9
     - id: '22'
       title: 趋势型交易区间日
       pdf_pages: 340-359

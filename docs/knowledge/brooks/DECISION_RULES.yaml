@@ -1319,3 +1319,109 @@ rules:
   - KU-TRC-TR-022
   - KU-REV-TR-035
   - KU-AID-TR-003
+- id: R-RISK-002
+  version: 1
+  name: 当日逆势交易已达上限时不再逆势做多
+  objective: 限制趋势日里的逆势次数，防止下跌中反复抄底（上涨中反复摸顶）。
+  layer: RISK
+  priority: 10
+  required_inputs:
+  - countertrend_long
+  - countertrend_trades_today
+  context: countertrend_long：计划做多而当前处于反向趋势；countertrend_trades_today：本账户本交易日已经入场的逆势交易笔数（多空合计），由 Python 从账本统计。
+  preconditions: []
+  trigger:
+  - countertrend_long and countertrend_trades_today >= thr.max_countertrend_trades_per_day
+  action: FORBID_LONG
+  invalidation:
+  - 进入下一个交易日
+  exceptions:
+  - 交易区间日不按逆势计数（逆势的判定由 Python 给出）
+  risk: 会错过当天真正的反转。
+  expected_outcome: 一天内逆势做多不超过上限。
+  thresholds:
+    max_countertrend_trades_per_day:
+      value: 2
+      unit: 笔
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: P4
+        locator:
+          kind: page
+          value: '309'
+        orig_page: P323
+        quote: 另外，在一天中你不应找到两笔或三笔以上的逆势交易
+      note: 原文“两笔或三笔以上”，取保守值 2
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P4
+      locator:
+        kind: page
+        value: '309'
+      orig_page: P323
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: &id009 []
+  units:
+  - KU-NTC-TR-005
+  - KU-TRC-TR-027
+- id: R-RISK-003
+  version: 1
+  name: 当日逆势交易已达上限时不再逆势做空
+  objective: 限制趋势日里的逆势次数，防止下跌中反复抄底（上涨中反复摸顶）。
+  layer: RISK
+  priority: 10
+  required_inputs:
+  - countertrend_short
+  - countertrend_trades_today
+  context: countertrend_short：计划做空而当前处于反向趋势；countertrend_trades_today：本账户本交易日已经入场的逆势交易笔数（多空合计），由 Python 从账本统计。
+  preconditions: []
+  trigger:
+  - countertrend_short and countertrend_trades_today >= thr.max_countertrend_trades_per_day
+  action: FORBID_SHORT
+  invalidation:
+  - 进入下一个交易日
+  exceptions:
+  - 交易区间日不按逆势计数（逆势的判定由 Python 给出）
+  risk: 会错过当天真正的反转。
+  expected_outcome: 一天内逆势做空不超过上限。
+  thresholds:
+    max_countertrend_trades_per_day:
+      value: 2
+      unit: 笔
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: P4
+        locator:
+          kind: page
+          value: '309'
+        orig_page: P323
+        quote: 另外，在一天中你不应找到两笔或三笔以上的逆势交易
+      note: 原文“两笔或三笔以上”，取保守值 2
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P4
+      locator:
+        kind: page
+        value: '309'
+      orig_page: P323
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id009
+  units:
+  - KU-NTC-TR-005
+  - KU-TRC-TR-027
