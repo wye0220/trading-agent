@@ -315,3 +315,15 @@ reason: 蒸馏趋势篇第三部分导论和第 18–20 章（趋势交易范例
 evidence:
   - {kind: SOURCE, ref: "TR PDF 267-308"}
 ```
+
+## 0.9.1 — 用户决定：人工轨不采用大波幅日放大止损
+
+```yaml
+version: 0.9.1
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-TR-008, kind: MODIFIED}
+reason: 用户 2026-12-06 决定人工轨不采用大波幅日放大止损的做法。KU-RSK-TR-008 升为 v2，使用方法、不适用场景和待解问题改为记录这一决定；v1 归档。原文出处不变。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 259"}
+```
