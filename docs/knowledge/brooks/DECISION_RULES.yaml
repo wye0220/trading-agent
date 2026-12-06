@@ -1,1 +1,359 @@
-rules: []
+# 决策规则。条件是受限表达式，数值一律经 thr.<名> 引用阈值对象。格式见 schemas/knowledge/decision_rule.schema.json。
+rules:
+- id: R-RISK-001
+  version: 1
+  name: 止损不大于利润目标
+  objective: 防止单次大亏吞掉多次小赚（大止损小目标需要 70% 以上胜率）。
+  layer: RISK
+  priority: 10
+  required_inputs:
+  - stop_ticks
+  - target_ticks
+  context: 入场前，计划的止损距离和目标距离都以跳动数给出。
+  preconditions: []
+  trigger:
+  - stop_ticks > target_ticks * thr.max_stop_to_target
+  action: FORBID_ALL
+  invalidation:
+  - 止损或目标在入场后被改动（另由纪律规则处理）
+  exceptions:
+  - 作者认为少数能长期保持 70% 以上胜率的交易者例外；项目里没有这类证据，不启用例外
+  risk: 会拒掉一部分高胜率的刮头皮；对本项目的目标（减少大亏）是可接受的代价。
+  expected_outcome: 止损大于目标的计划被拒绝。
+  thresholds:
+    max_stop_to_target:
+      value: 1
+      unit: 倍
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: P1
+        locator:
+          kind: page
+          value: '78'
+        orig_page: P44
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '78'
+      orig_page: P44
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '79'
+      orig_page: P44
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: &id001 []
+  units:
+  - KU-RSK-TR-001
+  - KU-RSK-TR-002
+- id: R-CTX-001
+  version: 1
+  name: 强空头趋势中，多头坚持到底不足时不做多
+  objective: 防止下跌中反复抄底：反向尖峰没有坚持到底时多半失败。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - trend_state
+  - bull_followthrough_bars
+  context: trend_state 由 Python 给出（STRONG_BULL／BULL／RANGE／BEAR／STRONG_BEAR，可量化定义待后续章节补齐）；bull_followthrough_bars 是最近一次多头反转尝试之后连续的强多头趋势棒根数。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BEAR' and bull_followthrough_bars < thr.min_followthrough_bars
+  action: FORBID_LONG
+  invalidation:
+  - 出现两根以上的强多头趋势棒坚持到底
+  - 趋势状态不再是强空头
+  exceptions:
+  - 作者提到更有经验的交易者可以在特定反转架构上提前入场（反转篇），未纳入本规则
+  risk: 会错过一部分 V 形反转的早期利润。
+  expected_outcome: 强空头中在多头坚持到底出现之前不做多。
+  thresholds:
+    min_followthrough_bars: &id002
+      value: 2
+      unit: 根同向强趋势棒
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '2'
+        locator:
+          kind: page
+          value: '101'
+        orig_page: P71
+      candidates:
+      - 2
+      - 3
+      note: 原文：第二条或第三条趋势棒的坚持到底
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '2'
+      locator:
+        kind: page
+        value: '101'
+      orig_page: P71
+    - book: TR
+      chapter: '2'
+      locator:
+        kind: page
+        value: '93'
+      orig_page: P61
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '84'
+      orig_page: P49
+    - book: TR
+      chapter: '3'
+      locator:
+        kind: page
+        value: '109'
+      orig_page: P81
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id001
+  units:
+  - KU-REV-TR-003
+  - KU-BRK-TR-001
+  - KU-REV-TR-001
+  - KU-AID-TR-001
+- id: R-CTX-002
+  version: 1
+  name: 强多头趋势中，空头坚持到底不足时不做空
+  objective: R-CTX-001 的镜像：防止上涨中反复摸顶。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - trend_state
+  - bear_followthrough_bars
+  context: bear_followthrough_bars 是最近一次空头反转尝试之后连续的强空头趋势棒根数。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BULL' and bear_followthrough_bars < thr.min_followthrough_bars
+  action: FORBID_SHORT
+  invalidation:
+  - 出现两根以上的强空头趋势棒坚持到底
+  - 趋势状态不再是强多头
+  exceptions: []
+  risk: 会错过一部分急速顶部反转。
+  expected_outcome: 强多头中在空头坚持到底出现之前不做空。
+  thresholds:
+    min_followthrough_bars: *id002
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '2'
+      locator:
+        kind: page
+        value: '93'
+      orig_page: P61
+    - book: TR
+      chapter: '2'
+      locator:
+        kind: page
+        value: '101'
+      orig_page: P71
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '84'
+      orig_page: P49
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id001
+  units:
+  - KU-REV-TR-003
+  - KU-BRK-TR-001
+  - KU-REV-TR-001
+- id: R-CTX-003
+  version: 1
+  name: 重要报告发布后的一段时间不入场
+  objective: 计算机在报告发布瞬间有巨大速度优势，个人没有优势。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - minutes_since_major_report
+  context: minutes_since_major_report 是距最近一次重要报告发布的分钟数，没有报告时由 Python 给一个大数。
+  preconditions: []
+  trigger:
+  - minutes_since_major_report >= 0 and minutes_since_major_report < thr.report_blackout_minutes
+  action: FORBID_ALL
+  invalidation:
+  - 回避期结束
+  exceptions: []
+  risk: 会错过报告后的第一波行情。
+  expected_outcome: 报告发布后的回避期内不入场。
+  thresholds:
+    report_blackout_minutes:
+      value: 5
+      unit: 分钟
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 5
+      - 10
+      - 15
+      note: 原书没有给出时长；可对照 config/news_windows.yaml
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '82'
+      orig_page: P48
+    - book: TR
+      chapter: '2'
+      locator:
+        kind: page
+        value: '103'
+      orig_page: P73
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id001
+  units:
+  - KU-NTC-TR-001
+- id: R-TRG-001
+  version: 1
+  name: 逆势做多须等信号棒收盘并用止损单入场
+  objective: 防止被收盘前最后几秒变脸的多头反转棒套住。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - countertrend_long
+  - signal_bar_closed
+  - entry_by_stop
+  context: countertrend_long：计划做多而当前处于强空头趋势；entry_by_stop：入场方式是信号棒高点上方 1 个跳动的买入止损单。
+  preconditions: []
+  trigger:
+  - countertrend_long and not (signal_bar_closed and entry_by_stop)
+  action: FORBID_LONG
+  invalidation:
+  - 信号棒收盘后用止损单入场
+  exceptions: []
+  risk: 入场价略差于提前入场。
+  expected_outcome: 逆势做多只在信号棒收盘后以止损单进行。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '86'
+      orig_page: P52
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id001
+  units:
+  - KU-ENT-TR-001
+- id: R-TRG-002
+  version: 1
+  name: 逆势做空须等信号棒收盘并用止损单入场
+  objective: R-TRG-001 的镜像。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - countertrend_short
+  - signal_bar_closed
+  - entry_by_stop
+  context: countertrend_short：计划做空而当前处于强多头趋势；entry_by_stop：信号棒低点下方 1 个跳动的卖出止损单。
+  preconditions: []
+  trigger:
+  - countertrend_short and not (signal_bar_closed and entry_by_stop)
+  action: FORBID_SHORT
+  invalidation:
+  - 信号棒收盘后用止损单入场
+  exceptions: []
+  risk: 入场价略差于提前入场。
+  expected_outcome: 逆势做空只在信号棒收盘后以止损单进行。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '86'
+      orig_page: P52
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id001
+  units:
+  - KU-ENT-TR-001
+- id: R-EXE-001
+  version: 1
+  name: 没有离场理由就提前卖出时提醒
+  objective: 针对“盈利单过早卖出”：止损、目标都没到，也没有反向入场形态时想离场，给出 EARLY_EXIT 提醒。
+  layer: EXECUTION
+  priority: 10
+  required_inputs:
+  - in_position
+  - exit_requested
+  - stop_hit
+  - target_hit
+  - opposite_signal
+  context: 持仓中，交易者提出离场；opposite_signal 表示出现了反向入场形态。
+  preconditions: []
+  trigger:
+  - in_position and exit_requested and not stop_hit and not target_hit and not opposite_signal
+  action: FLAG
+  invalidation:
+  - 止损或目标已触及
+  - 出现反向入场形态
+  exceptions: []
+  risk: 只是提醒，不阻止离场；对真实风险变化（如新闻）可能误报。
+  expected_outcome: 提前离场被标记，供复盘核对。
+  thresholds: {}
+  provenance:
+    origin: AI_DERIVED
+    derived_from:
+    - KU-POS-TR-001
+    - KU-PSY-TR-001
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id001
+  units:
+  - KU-POS-TR-001
+  - KU-PSY-TR-001
+  flag: EARLY_EXIT

@@ -28,3 +28,55 @@ reason: 登记三本中文译本 PDF 的 sha256、版本和页码体系；按目
 evidence:
   - {kind: STRUCTURAL, ref: "books_root 下三份 PDF，sha256 见 SOURCES.yaml"}
 ```
+
+## 0.2.0 — 趋势篇第一批（导论、第 1–3 章）
+
+```yaml
+version: 0.2.0
+date: 2026-12-06
+changes:
+  - {id: KU-STR-TR-001, kind: ADDED}
+  - {id: KU-REG-TR-001, kind: ADDED}
+  - {id: KU-RSK-TR-001, kind: ADDED}
+  - {id: KU-RSK-TR-002, kind: ADDED}
+  - {id: KU-PSY-TR-001, kind: ADDED}
+  - {id: KU-ENT-TR-001, kind: ADDED}
+  - {id: KU-NTC-TR-001, kind: ADDED}
+  - {id: KU-PSY-TR-002, kind: ADDED}
+  - {id: KU-REV-TR-001, kind: ADDED}
+  - {id: KU-TRC-TR-001, kind: ADDED}
+  - {id: KU-STR-TR-002, kind: ADDED}
+  - {id: KU-STR-TR-003, kind: ADDED}
+  - {id: KU-STR-TR-004, kind: ADDED}
+  - {id: KU-STR-TR-005, kind: ADDED}
+  - {id: KU-STR-TR-009, kind: ADDED}
+  - {id: KU-REV-TR-002, kind: ADDED}
+  - {id: KU-REV-TR-003, kind: ADDED}
+  - {id: KU-REV-TR-004, kind: ADDED}
+  - {id: KU-STR-TR-006, kind: ADDED}
+  - {id: KU-STR-TR-007, kind: ADDED}
+  - {id: KU-BRK-TR-001, kind: ADDED}
+  - {id: KU-TRC-TR-002, kind: ADDED}
+  - {id: KU-FBO-TR-001, kind: ADDED}
+  - {id: KU-STR-TR-008, kind: ADDED}
+  - {id: KU-REV-TR-005, kind: ADDED}
+  - {id: KU-AID-TR-001, kind: ADDED}
+  - {id: KU-POS-TR-001, kind: ADDED}
+  - {id: KU-LIQ-TR-001, kind: ADDED}
+  - {id: KU-LIQ-TR-002, kind: ADDED}
+  - {id: KU-ENT-TR-002, kind: ADDED}
+  - {id: KU-REG-TR-002, kind: ADDED}
+  - {id: KU-PSY-TR-003, kind: ADDED}
+  - {id: KU-NTC-TR-002, kind: ADDED}
+  - {id: R-RISK-001, kind: ADDED}
+  - {id: R-CTX-001, kind: ADDED}
+  - {id: R-CTX-002, kind: ADDED}
+  - {id: R-CTX-003, kind: ADDED}
+  - {id: R-TRG-001, kind: ADDED}
+  - {id: R-TRG-002, kind: ADDED}
+  - {id: R-EXE-001, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第一部分导论和第 1–3 章（PDF 第 70–110 页）。规则侧重防止逆势抄底、止损大于目标和过早离场。全部 UNVALIDATED；测试用例只是合成的逻辑检查。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 70-110"}
+```
