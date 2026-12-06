@@ -164,3 +164,41 @@ reason: 蒸馏趋势篇第 6 章（信号棒：其他类型）。规则侧重强
 evidence:
   - {kind: SOURCE, ref: "TR PDF 127-170"}
 ```
+
+## 0.5.0 — TR-B4 趋势篇第四批（第 7–12 章）
+
+```yaml
+version: 0.5.0
+date: 2026-12-06
+changes:
+  - {id: KU-STR-TR-013, kind: ADDED}
+  - {id: KU-RSK-TR-005, kind: ADDED}
+  - {id: KU-ENT-TR-010, kind: ADDED}
+  - {id: KU-RNG-TR-006, kind: ADDED}
+  - {id: KU-REV-TR-020, kind: ADDED}
+  - {id: KU-RNG-TR-007, kind: ADDED}
+  - {id: KU-REG-TR-003, kind: ADDED}
+  - {id: KU-TRC-TR-010, kind: ADDED}
+  - {id: KU-ENT-TR-011, kind: ADDED}
+  - {id: KU-POS-TR-005, kind: ADDED}
+  - {id: KU-POS-TR-006, kind: ADDED}
+  - {id: KU-RSK-TR-006, kind: ADDED}
+  - {id: KU-RSK-TR-007, kind: ADDED}
+  - {id: KU-STR-TR-014, kind: ADDED}
+  - {id: KU-ENT-TR-012, kind: ADDED}
+  - {id: KU-REV-TR-021, kind: ADDED}
+  - {id: KU-ENT-TR-013, kind: ADDED}
+  - {id: KU-PSY-TR-006, kind: ADDED}
+  - {id: KU-STR-TR-015, kind: ADDED}
+  - {id: KU-REG-TR-004, kind: ADDED}
+  - {id: R-SET-007, kind: ADDED}
+  - {id: R-SET-008, kind: ADDED}
+  - {id: R-CTX-004, kind: ADDED}
+  - {id: R-CTX-005, kind: ADDED}
+  - {id: R-TRG-007, kind: ADDED}
+  - {id: R-EXE-002, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 7–12 章（外包棒、收盘价、ETF 与倒数图、二次入场、迟到和错过的入场、形态演变）。规则侧重强动能后不首次逆势、H2/L2 需要早期强势、入场棒收盘前不收紧止损。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 171-198"}
+```

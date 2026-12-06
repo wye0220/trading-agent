@@ -858,3 +858,280 @@ rules:
     evidence: *id004
   units:
   - KU-ENT-TR-009
+- id: R-SET-007
+  version: 1
+  name: 高点 2 做多需要先有早期强势
+  objective: 单独一个高点（低点）2 不是架构；没有早期强势时它是在逆势中抄底（摸顶）。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - high2_long
+  - prior_bull_strength
+  context: high2_long：计划按高点 2 做多入场；prior_bull_strength：之前有高点（低点）1 腿突破趋势线，或至少有一根强顺势趋势棒（由 Python 判定）。
+  preconditions: []
+  trigger:
+  - high2_long and not prior_bull_strength
+  action: FORBID_LONG
+  invalidation:
+  - prior_bull_strength 成立
+  exceptions: []
+  risk: 早期强势的判定规则待定义。
+  expected_outcome: 没有早期强势的高点 2 做多不做。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '7'
+      locator:
+        kind: page
+        value: '180'
+      orig_page: P167
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: &id005 []
+  units:
+  - KU-TRC-TR-010
+- id: R-SET-008
+  version: 1
+  name: 低点 2 做空需要先有早期强势
+  objective: 单独一个高点（低点）2 不是架构；没有早期强势时它是在逆势中抄底（摸顶）。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - low2_short
+  - prior_bear_strength
+  context: low2_short：计划按低点 2 做空入场；prior_bear_strength：之前有高点（低点）1 腿突破趋势线，或至少有一根强顺势趋势棒（由 Python 判定）。
+  preconditions: []
+  trigger:
+  - low2_short and not prior_bear_strength
+  action: FORBID_SHORT
+  invalidation:
+  - prior_bear_strength 成立
+  exceptions: []
+  risk: 早期强势的判定规则待定义。
+  expected_outcome: 没有早期强势的低点 2 做空不做。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '7'
+      locator:
+        kind: page
+        value: '180'
+      orig_page: P167
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id005
+  units:
+  - KU-TRC-TR-010
+- id: R-CTX-004
+  version: 1
+  name: 顺势动能太强时不首次逆势做多
+  objective: 连续顺势趋势棒之后的第一次反向尝试多半失败。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - countertrend_long
+  - consecutive_bear_trend_bars
+  - big_bear_trend_bars
+  context: countertrend_long：计划逆势做多；consecutive_bear_trend_bars：信号棒之前连续的顺势趋势棒根数；big_bear_trend_bars：信号棒之前一段（同一条腿）里的大型顺势趋势棒根数。
+  preconditions: []
+  trigger:
+  - countertrend_long and (consecutive_bear_trend_bars >= thr.momentum_bars or big_bear_trend_bars >= thr.big_momentum_bars)
+  action: FORBID_LONG
+  invalidation:
+  - 顺势趋势恢复一两根后出现第二次反转尝试，且之前不再有连续的顺势趋势棒
+  exceptions: []
+  risk: 会错过 V 形反转；“大型”趋势棒的定义待补。
+  expected_outcome: 强动能之后不做首次逆势做多。
+  thresholds: &id006
+    momentum_bars:
+      value: 4
+      unit: 根连续趋势棒
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '10'
+        locator:
+          kind: page
+          value: '188'
+        orig_page: P177
+      note: 原文“大约 4 条”
+    big_momentum_bars:
+      value: 2
+      unit: 根大型趋势棒
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '10'
+        locator:
+          kind: page
+          value: '188'
+        orig_page: P177
+      candidates:
+      - 2
+      - 3
+      note: 原文“两三条”；“大型”的定义待定
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '10'
+      locator:
+        kind: page
+        value: '188'
+      orig_page: P177
+    - book: TR
+      chapter: '10'
+      locator:
+        kind: page
+        value: '190'
+      orig_page: P179
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id005
+  units:
+  - KU-REV-TR-021
+- id: R-CTX-005
+  version: 1
+  name: 顺势动能太强时不首次逆势做空
+  objective: 连续顺势趋势棒之后的第一次反向尝试多半失败。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - countertrend_short
+  - consecutive_bull_trend_bars
+  - big_bull_trend_bars
+  context: countertrend_short：计划逆势做空；consecutive_bull_trend_bars：信号棒之前连续的顺势趋势棒根数；big_bull_trend_bars：信号棒之前一段（同一条腿）里的大型顺势趋势棒根数。
+  preconditions: []
+  trigger:
+  - countertrend_short and (consecutive_bull_trend_bars >= thr.momentum_bars or big_bull_trend_bars >= thr.big_momentum_bars)
+  action: FORBID_SHORT
+  invalidation:
+  - 顺势趋势恢复一两根后出现第二次反转尝试，且之前不再有连续的顺势趋势棒
+  exceptions: []
+  risk: 会错过 V 形反转；“大型”趋势棒的定义待补。
+  expected_outcome: 强动能之后不做首次逆势做空。
+  thresholds: *id006
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '10'
+      locator:
+        kind: page
+        value: '188'
+      orig_page: P177
+    - book: TR
+      chapter: '10'
+      locator:
+        kind: page
+        value: '190'
+      orig_page: P179
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id005
+  units:
+  - KU-REV-TR-021
+- id: R-TRG-007
+  version: 1
+  name: 二次入场价优于首次入场价时不做
+  objective: 市场给你打折通常说明读错了图。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - second_entry
+  - better_than_first_entry
+  context: second_entry：本次是二次入场；better_than_first_entry：入场价比首次入场价更有利（做多更低、做空更高）。
+  preconditions: []
+  trigger:
+  - second_entry and better_than_first_entry
+  action: FORBID_ALL
+  invalidation:
+  - 二次入场价与首次相同或更差
+  exceptions: []
+  risk: 作者用的是“怀疑”“通常最好不要”，本规则取保守解。
+  expected_outcome: 价格更好的二次入场不做。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '10'
+      locator:
+        kind: page
+        value: '188'
+      orig_page: P177
+    - book: TR
+      chapter: '10'
+      locator:
+        kind: page
+        value: '189'
+      orig_page: P178
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id005
+  units:
+  - KU-ENT-TR-012
+- id: R-EXE-002
+  version: 1
+  name: 入场棒收盘前收紧止损时提醒
+  objective: 针对“盈利单过早卖出”：入场棒收盘前把止损收紧，常被扫出好交易。
+  layer: EXECUTION
+  priority: 10
+  required_inputs:
+  - in_position
+  - stop_tightened
+  - entry_bar_closed
+  context: stop_tightened：止损被移向入场价方向（收紧）；entry_bar_closed：入场棒已收盘。
+  preconditions: []
+  trigger:
+  - in_position and stop_tightened and not entry_bar_closed
+  action: FLAG
+  invalidation:
+  - 入场棒已收盘
+  exceptions: []
+  risk: 只是提醒，不阻止移动止损。
+  expected_outcome: 入场棒收盘前收紧止损被标记，供复盘核对。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '8'
+      locator:
+        kind: page
+        value: '182'
+      orig_page: P170
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id005
+  units:
+  - KU-POS-TR-005
+  flag: EARLY_EXIT
