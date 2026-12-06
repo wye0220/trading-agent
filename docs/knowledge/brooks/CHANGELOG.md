@@ -281,3 +281,37 @@ reason: 蒸馏趋势篇第 16 章（微型通道）和第 17 章（水平线）�
 evidence:
   - {kind: SOURCE, ref: "TR PDF 246-266"}
 ```
+
+## 0.9.0 — TR-B8 趋势篇第八批（第三部分导论、第 18–20 章）
+
+```yaml
+version: 0.9.0
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-TR-022, kind: ADDED}
+  - {id: KU-REV-TR-033, kind: ADDED}
+  - {id: KU-PSY-TR-011, kind: ADDED}
+  - {id: KU-STR-TR-019, kind: ADDED}
+  - {id: KU-REV-TR-034, kind: ADDED}
+  - {id: KU-REG-TR-005, kind: ADDED}
+  - {id: KU-REV-TR-035, kind: ADDED}
+  - {id: KU-ENT-TR-017, kind: ADDED}
+  - {id: KU-POS-TR-008, kind: ADDED}
+  - {id: KU-AID-TR-003, kind: ADDED}
+  - {id: KU-PSY-TR-012, kind: ADDED}
+  - {id: KU-EXT-TR-003, kind: ADDED}
+  - {id: KU-RSK-TR-009, kind: ADDED}
+  - {id: KU-ENT-TR-018, kind: ADDED}
+  - {id: KU-TRC-TR-023, kind: ADDED}
+  - {id: KU-TRC-TR-024, kind: ADDED}
+  - {id: KU-STR-TR-020, kind: ADDED}
+  - {id: KU-NTC-TR-004, kind: ADDED}
+  - {id: R-CTX-008, kind: ADDED}
+  - {id: R-CTX-009, kind: ADDED}
+  - {id: KU-REV-TR-026, kind: MODIFIED}
+  - {id: KU-POS-TR-007, kind: MODIFIED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第三部分导论和第 18–20 章（趋势交易范例、强趋势的征兆、两条腿）。新增“没有更高低点不做多、没有更低高点不做空”两条规则；按用户 2026-12-06 的决定更新 KU-REV-TR-026、KU-POS-TR-007 的待解问题。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 267-308"}
+```

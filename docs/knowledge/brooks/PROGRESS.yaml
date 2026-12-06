@@ -171,30 +171,34 @@ books:
     - id: P3
       title: 第三部分 趋势（导论）
       pdf_pages: 267-278
-      status: UNPROCESSED
+      status: PROCESSED
+      batch: TR-B8
     - id: '18'
       title: 趋势交易范例
       pdf_pages: 279-295
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B8
     - id: '19'
       title: 趋势很强的征兆
       pdf_pages: 296-305
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B8
     - id: '20'
       title: 两条腿形态
       pdf_pages: 306-308
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
       - item: PDF 第 308 页
         reason: 没有可抽取的文字（空白页或整页图像）
+      batch: TR-B8
     - id: P4
       title: 第四部分 常见趋势形态（导论）
       pdf_pages: 309-309
