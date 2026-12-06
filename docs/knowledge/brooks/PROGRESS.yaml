@@ -1,7 +1,684 @@
 # 阅读进度台账。章节状态：UNPROCESSED | IN_PROGRESS | PROCESSED | UNPARSEABLE。
 # UNPARSEABLE 必须写 reason；某章里个别图表无法提取，记在该章的 unparseable_items。
-# 原书没登记之前不列章节：章节列表以实物目录为准，不凭记忆写。
+# 章节表按 PDF 目录建立，pdf_pages 是 PDF 物理页范围；P<n> 是各部分的导论，front／end 是前言和书后内容。
+# 文字由 pypdf 抽取（不 OCR）；译者用红色标出的存疑术语在抽取后看不出颜色，蒸馏时遇到生僻译名要对照英文原书页码。
 books:
-  TR: {chapters: []}
-  RG: {chapters: []}
-  RV: {chapters: []}
+  TR:
+    chapters:
+    - id: front
+      title: 本书中所用的术语列表与序言
+      pdf_pages: 6-69
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（29 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      - item: PDF 第 9 页
+        reason: 没有可抽取的文字（空白页或整页图像）
+      - item: PDF 第 27 页
+        reason: 没有可抽取的文字（空白页或整页图像）
+    - id: P1
+      title: 第一部分 价格行为（导论）
+      pdf_pages: 70-87
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '1'
+      title: 价格行为的频谱：极端趋势到极端交易区间
+      pdf_pages: 88-90
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '2'
+      title: 趋势棒、十字星棒和高潮
+      pdf_pages: 91-104
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（6 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '3'
+      title: 突破、交易区间、测试和反转
+      pdf_pages: 105-110
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '4'
+      title: 棒线基础：信号棒、入场棒、架构和K线形态
+      pdf_pages: 111-116
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '5'
+      title: 信号棒：反转棒
+      pdf_pages: 117-126
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '6'
+      title: 信号棒：其他类型
+      pdf_pages: 127-170
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（19 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '7'
+      title: 外包棒
+      pdf_pages: 171-180
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（4 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '8'
+      title: 棒线收盘价的重要性
+      pdf_pages: 181-184
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '9'
+      title: 交易所交易基金和倒数图表
+      pdf_pages: 185-187
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '10'
+      title: 二次入场
+      pdf_pages: 188-191
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '11'
+      title: 迟到的和错过的入场
+      pdf_pages: 192-194
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '12'
+      title: 形态演变
+      pdf_pages: 195-198
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P2
+      title: 第二部分 趋势线和通道（导论）
+      pdf_pages: 199-201
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '13'
+      title: 趋势线
+      pdf_pages: 202-211
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（7 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '14'
+      title: 趋势通道线
+      pdf_pages: 212-219
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '15'
+      title: 通道
+      pdf_pages: 220-245
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（8 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '16'
+      title: 微型通道
+      pdf_pages: 246-262
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（6 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '17'
+      title: 水平线：波段点和其他关键价位
+      pdf_pages: 263-266
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P3
+      title: 第三部分 趋势（导论）
+      pdf_pages: 267-278
+      status: UNPROCESSED
+    - id: '18'
+      title: 趋势交易范例
+      pdf_pages: 279-295
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '19'
+      title: 趋势很强的征兆
+      pdf_pages: 296-305
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '20'
+      title: 两条腿形态
+      pdf_pages: 306-308
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      - item: PDF 第 308 页
+        reason: 没有可抽取的文字（空白页或整页图像）
+    - id: P4
+      title: 第四部分 常见趋势形态（导论）
+      pdf_pages: 309-309
+      status: UNPROCESSED
+    - id: '21'
+      title: 尖峰和通道趋势
+      pdf_pages: 310-339
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（10 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '22'
+      title: 趋势型交易区间日
+      pdf_pages: 340-359
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（10 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '23'
+      title: 开盘起趋势和小幅回撤趋势
+      pdf_pages: 360-387
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（11 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '24'
+      title: 反转日
+      pdf_pages: 388-393
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '25'
+      title: 趋势恢复日
+      pdf_pages: 394-400
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（4 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '26'
+      title: 台阶形态：宽通道趋势
+      pdf_pages: 401-405
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: end
+      title: 作者简介与网站简介
+      pdf_pages: 406-407
+      status: UNPROCESSED
+  RG:
+    chapters:
+    - id: P1
+      title: 第一部分 突破：过渡到一轮新趋势（导论）
+      pdf_pages: 3-17
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '1'
+      title: 突破交易范例
+      pdf_pages: 18-24
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '2'
+      title: 突破强弱的征兆
+      pdf_pages: 25-40
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '3'
+      title: 初始突破
+      pdf_pages: 41-49
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      - item: PDF 第 44 页
+        reason: 没有可抽取的文字（空白页或整页图像）
+    - id: '4'
+      title: 现有强趋势中的突破入场
+      pdf_pages: 50-54
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '5'
+      title: 失败的突破，突破回撤，以及突破测试
+      pdf_pages: 55-70
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（10 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '6'
+      title: 缺口
+      pdf_pages: 71-87
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P2
+      title: 第二部分 磁力位：支撑和阻力（导论）
+      pdf_pages: 88-97
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '7'
+      title: 基于第一条腿（尖峰）的测量运动
+      pdf_pages: 98-107
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '8'
+      title: 基于缺口和交易区间的测量运动
+      pdf_pages: 108-113
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '9'
+      title: 反转经常在前一失败反转的信号棒处结束
+      pdf_pages: 114-116
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '10'
+      title: 其他磁力位
+      pdf_pages: 117-118
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P3
+      title: 第三部分 回撤：趋势转变为交易区间（导论）
+      pdf_pages: 119-136
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '11'
+      title: 第一回撤序列：棒线、微型趋势线、均线、均线缺口、主要趋势线
+      pdf_pages: 137-143
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '12'
+      title: 双重顶空头旗形和双重底多头旗形
+      pdf_pages: 144-158
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（7 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '13'
+      title: 20 缺口棒
+      pdf_pages: 159-163
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '14'
+      title: 第一均线缺口棒
+      pdf_pages: 164-167
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '15'
+      title: 一天中形成突破和反转的关键转折时间
+      pdf_pages: 168-172
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '16'
+      title: 趋势和交易区间的腿形计数
+      pdf_pages: 173-176
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '17'
+      title: 棒线计数：高点和低点 1、2、3 和 4 形态以及ABC调整
+      pdf_pages: 177-213
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（13 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '18'
+      title: 楔形和其他三推回撤
+      pdf_pages: 214-223
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（8 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '19'
+      title: 决斗线：向趋势线的楔形回撤
+      pdf_pages: 224-227
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '20'
+      title: “反转”形态：双重顶和双重底，头肩顶和头肩底
+      pdf_pages: 228-232
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      - item: PDF 第 232 页
+        reason: 没有可抽取的文字（空白页或整页图像）
+    - id: P4
+      title: 第四部分 交易区间（导论）
+      pdf_pages: 233-266
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（9 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '21'
+      title: 交易区间交易范例
+      pdf_pages: 267-275
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '22'
+      title: 紧凑交易区间
+      pdf_pages: 276-301
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（12 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '23'
+      title: 三角形
+      pdf_pages: 302-306
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P5
+      title: 第五部分 订单和交易管理（导论）
+      pdf_pages: 307-307
+      status: UNPROCESSED
+    - id: '24'
+      title: 刮头皮，做波段，交易和投资
+      pdf_pages: 308-322
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '25'
+      title: 交易的数学：我应该做这笔交易吗？如果做这笔交易，我会赚钱吗？
+      pdf_pages: 323-363
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '26'
+      title: 做一笔交易需要两个理由
+      pdf_pages: 364-370
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（6 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '27'
+      title: 使用止损单入场
+      pdf_pages: 371-372
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '28'
+      title: 使用限价单入场
+      pdf_pages: 373-395
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '29'
+      title: 保护性止损和跟踪止损
+      pdf_pages: 396-411
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '30'
+      title: 获利了结和利润目标
+      pdf_pages: 412-417
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '31'
+      title: 交易的逐步入场和逐步出场策略
+      pdf_pages: 418-434
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（8 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '32'
+      title: 被套入和套出交易
+      pdf_pages: 435-436
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: end
+      title: 作者简介
+      pdf_pages: 437-437
+      status: UNPROCESSED
+  RV:
+    chapters:
+    - id: P1
+      title: 第一部分 趋势反转：趋势转变为反向趋势（导论）
+      pdf_pages: 4-37
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '1'
+      title: 反转交易范例
+      pdf_pages: 38-42
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '2'
+      title: 反转强弱的征兆
+      pdf_pages: 43-46
+      status: UNPROCESSED
+    - id: '3'
+      title: 重要趋势反转
+      pdf_pages: 47-71
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（8 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '4'
+      title: 高潮反转：尖峰之后出现反向尖峰
+      pdf_pages: 72-106
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（17 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '5'
+      title: 楔形和其他三推反转形态
+      pdf_pages: 107-129
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（12 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '6'
+      title: 扩张三角形
+      pdf_pages: 130-134
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '7'
+      title: 最终旗形
+      pdf_pages: 135-157
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（11 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '8'
+      title: 双重顶和双重底回撤
+      pdf_pages: 158-164
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（4 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '9'
+      title: 失败
+      pdf_pages: 165-191
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（18 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '10'
+      title: 日线图上的巨量反转
+      pdf_pages: 192-194
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P2
+      title: 第二部分 日内交易（导论）
+      pdf_pages: 195-196
+      status: UNPROCESSED
+    - id: '11'
+      title: 一天中的关键时刻
+      pdf_pages: 197-203
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（3 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '12'
+      title: 市场
+      pdf_pages: 204-205
+      status: UNPROCESSED
+    - id: '13'
+      title: 时间框架和图表类型
+      pdf_pages: 206-216
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（7 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '14'
+      title: 全球期货交易系统（Globex）、盘前、盘后和隔夜市场
+      pdf_pages: 217-221
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（4 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '15'
+      title: 总在场内
+      pdf_pages: 222-241
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（6 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '16'
+      title: 极端刮头皮
+      pdf_pages: 242-253
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（1 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P3
+      title: 第三部分 第一小时（开盘区间）（导论）
+      pdf_pages: 254-272
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（4 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '17'
+      title: 与盘前相关的形态
+      pdf_pages: 273-275
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '18'
+      title: 与昨天相关的形态：突破、突破回撤和失败的突破
+      pdf_pages: 276-286
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（6 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '19'
+      title: 开盘形态和反转
+      pdf_pages: 287-302
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（9 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '20'
+      title: 缺口开盘：反转和延续
+      pdf_pages: 303-306
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（2 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: P4
+      title: 第四部分 融会贯通（导论）
+      pdf_pages: 307-307
+      status: UNPROCESSED
+    - id: '21'
+      title: 详细的日内交易示例
+      pdf_pages: 308-316
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（5 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '22'
+      title: 日线图、周线图和月线图
+      pdf_pages: 317-328
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（8 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '23'
+      title: 期权
+      pdf_pages: 329-350
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（9 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '24'
+      title: 最佳交易：把所有内容融合在一起
+      pdf_pages: 351-409
+      status: UNPROCESSED
+      unparseable_items:
+      - item: 图表图像（24 页含图）
+        reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+    - id: '25'
+      title: 交易指引
+      pdf_pages: 410-421
+      status: UNPROCESSED

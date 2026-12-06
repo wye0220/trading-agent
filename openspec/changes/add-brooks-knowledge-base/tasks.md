@@ -30,8 +30,8 @@
 
 ## 5. 原书登记（需要用户提供文件）
 
-- [ ] 5.1 用户把三本书放进 `books_root` 后，填 `SOURCE_INDEX.md`（版本、ISBN、sha256、页码体系）和 `PROGRESS.yaml` 的完整章节列表；`knowledge validate --check-sources` 通过
-- [ ] 5.2 抽取文本（PDF 用 `markitdown` 或 pdf 工具，输出放 scratchpad，不进仓库），把扫描图、无法识别的图表逐条记进台账的 `UNPARSEABLE`；确认台账没有遗漏的章节
+- [x] 5.1 用户把三本书放进 `books_root` 后，填 `SOURCE_INDEX.md`（版本、ISBN、sha256、页码体系）和 `PROGRESS.yaml` 的完整章节列表；`knowledge validate --check-sources` 通过
+- [x] 5.2 抽取文本（PDF 用 `markitdown` 或 pdf 工具，输出放 scratchpad，不进仓库），把扫描图、无法识别的图表逐条记进台账的 `UNPARSEABLE`；确认台账没有遗漏的章节
 
 ## 6. 逐章蒸馏（每批一个 PR）
 
