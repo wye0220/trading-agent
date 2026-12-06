@@ -167,3 +167,52 @@ def test_explanation_complete(env):
     assert r[0] == "DONE" and json.loads(r[1])["event_id"] == "scan_1" and llm.pending_explanations(env.con) == []
     with pytest.raises(KeyError):
         llm.enqueue_explanation(env.con, "Nope", {})
+
+
+# ---------------------------------------------------------------- knowledge_refs（知识库引用）
+from test_knowledge import kb  # noqa: E402,F401  合成知识库 fixture
+from trading_agent import knowledge as K  # noqa: E402
+
+
+@pytest.mark.parametrize("kind", llm.KNOWLEDGE_KINDS)
+def test_knowledge_refs_valid_and_old_format(kb, kind):
+    k = K.load(kb)
+    obj = {**GOOD[kind], "knowledge_refs": {"kb_version": k.version, "ids": ["R-RISK-001", "KU-AID-ZZ-001"]}}
+    assert llm.schema_errors(H.PROJECT, kind, obj, kb=k) == []
+    assert llm.schema_errors(H.PROJECT, kind, GOOD[kind], kb=k) == []          # 不带字段的旧输出仍合法
+
+
+def test_knowledge_refs_unknown_id_is_discarded(env, kb):
+    k = K.load(kb)
+    obj = {**GOOD["PretradeCheck"], "knowledge_refs": {"kb_version": k.version, "ids": ["R-RISK-001", "R-RISK-404"]}}
+    errs = llm.schema_errors(H.PROJECT, "PretradeCheck", obj, kb=k)
+    assert len(errs) == 1 and "R-RISK-404" in errs[0]
+    assert llm.validate_output(env.con, H.PROJECT, "PretradeCheck", obj, kb=k, ref="p1") is False
+    a = env.con.execute("SELECT kind, detail_json FROM alerts ORDER BY rowid DESC LIMIT 1").fetchone()
+    assert a["kind"] == "LLM_SCHEMA_INVALID" and "R-RISK-404" in a["detail_json"]
+
+
+def test_knowledge_refs_version_mismatch(kb):
+    k = K.load(kb)
+    obj = {**GOOD["ScanExplanation"], "knowledge_refs": {"kb_version": "0.0.1+deadbeef0000", "ids": ["R-RISK-001"]}}
+    errs = llm.schema_errors(H.PROJECT, "ScanExplanation", obj, kb=k)
+    assert errs and "kb_version" in errs[0]
+
+
+def test_knowledge_refs_not_allowed_on_other_kinds(kb):
+    k = K.load(kb)
+    obj = {**GOOD["Candidate"], "knowledge_refs": {"kb_version": k.version, "ids": ["R-RISK-001"]}}
+    assert llm.schema_errors(H.PROJECT, "Candidate", obj, kb=k)                 # 未定义的字段
+
+
+def test_knowledge_summary_trimmed_first(env, kb):
+    from trading_agent.knowledge.loader import context_summary
+    res = scan_result(env)
+    summary = context_summary(K.load(kb), ["R-RISK-001", "KU-AID-ZZ-001", "S-001"])
+    summary[0]["quote"] = "不应进入上下文的原文"
+    ctx = ctx_from(res, knowledge=summary)
+    assert [set(x) for x in ctx["knowledge"]] == [set(llm.KNOWLEDGE_ITEM_KEYS)] * 3
+    assert "不应进入上下文的原文" not in json.dumps(ctx, ensure_ascii=False)
+    full = llm.estimate_tokens(ctx)
+    trimmed = ctx_from(res, eng=small(full - 5), knowledge=summary)
+    assert trimmed["trimmed"] == ["knowledge"] and "knowledge" not in trimmed

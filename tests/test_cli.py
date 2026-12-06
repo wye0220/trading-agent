@@ -22,7 +22,7 @@ def test_help_lists_all_subcommands(capsys):
         main(["--help"])
     assert e.value.code == 0
     out = capsys.readouterr().out
-    assert len(COMMANDS) == 18 and len(NOT_IMPL) == 0     # 阶段 9 之后全部子命令都已实现
+    assert len(COMMANDS) == 19 and len(NOT_IMPL) == 0     # 阶段 9 之后全部子命令都已实现
     for name in ("ingest", "collect", "scan", "plan", "watch", "replay", "review", "evolve", "evaluate", "shadow",
                  "release", "rollback", "freeze", "monitor"):
         assert f"\n    {name} " in out
@@ -123,3 +123,20 @@ def test_module_entry_point():
     p = subprocess.run([sys.executable, "-m", "trading_agent", "--help"], capture_output=True, text=True, cwd=H.PROJECT)
     assert p.returncode == 0 and "monitor" in p.stdout
     assert cli.COMMANDS["replay"] == 5 and cli.COMMANDS["evolve"] == "6B"
+
+
+def test_knowledge_validate(env, capsys, tmp_path, monkeypatch):
+    import shutil
+    import sqlite3
+
+    def boom(*a, **k):
+        raise AssertionError("knowledge validate 不应打开数据库")
+    monkeypatch.setattr(sqlite3, "connect", boom)
+    code, out = run(env, capsys, "knowledge", "validate", "--json", "--dir", str(H.PROJECT / "docs/knowledge/brooks"))
+    obj = json.loads(out)
+    assert code == 0 and obj["ok"] and obj["kb_version"].startswith("0.") and obj["findings"] == []
+    bad = tmp_path / "kb"
+    shutil.copytree(H.PROJECT / "docs/knowledge/brooks", bad)
+    (bad / "MASTER_SYSTEM_PROMPT.md").write_text("## Role\n见 R-RISK-404\n", encoding="utf-8")
+    code, out = run(env, capsys, "knowledge", "validate", "--dir", str(bad))
+    assert code == 1 and "R-RISK-404" in out and "[DANGLING_REF]" in out and "[PROMPT_SECTION]" in out

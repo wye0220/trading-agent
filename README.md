@@ -17,6 +17,7 @@ ES、RTH 5 分钟、行情只读、纸面模拟。没有任何实盘下单功能
 | 8 独立评测 | 完成（预登记、盲筛、正式确认、事故回归库；隔离验收未通过，真实窗口未解封） | `docs/evaluation-protocol.md` |
 | 9 影子、发布、回滚与监控 | 完成（在临时库上演练了完整的纸面晋级；真实 scope 还没有 active 版本，批准要你在终端里确认） | `docs/release-policy.md` |
 | 10 调度、告警与控制通道 | 完成（样例未安装；盘中采集和 Telegram 控制通道等你授权和配置） | `docs/ops-runbook.md` |
+| Brooks 知识库 | 框架完成（schema、校验命令、提示词和 Skill 骨架）；原书未登记，还没有任何知识条目 | `docs/knowledge/brooks/README.md` |
 
 ## 环境
 
@@ -93,6 +94,7 @@ uv run python -m trading_agent ops --health                                    #
 uv run python -m trading_agent ops --tick                                      # 盘中节拍（有新收线才扫描）
 uv run python -m trading_agent ops --daily                                     # 盘后：封存复盘、账本检查、监控
 uv run python -m trading_agent control --exec "freeze ALL 盘前演练"             # 控制通道（本机，须先绑定用户）
+uv run python -m trading_agent knowledge validate                              # 校验 Brooks 知识库（不打开运行库）；--check-sources 另核对原书
 
 # 只读采集已收线的 5 分钟线，追加到 CSV 并入库（暂不可用，见下文）
 uv run python -m trading_agent collect

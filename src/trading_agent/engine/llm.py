@@ -18,7 +18,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 from .config import KINDS, EngineConfig
 
 CHARS_PER_TOKEN = 2          # 保守估算：中文和 JSON 标点较多，按每 token 2 个字符算
-TRIM_ORDER = ("evidence.filters", "evidence.target", "evidence.signal_bar_quality", "structure.enabled_setups",
+KNOWLEDGE_KINDS = ("PretradeCheck", "ScanExplanation", "SessionReview")   # 可以带 knowledge_refs 的输出
+KNOWLEDGE_ITEM_KEYS = ("id", "name", "conclusion", "effectiveness", "logic")
+TRIM_ORDER = ("knowledge", "evidence.filters", "evidence.target", "evidence.signal_bar_quality", "structure.enabled_setups",
               "evidence.reference_levels", "reference_levels", "paper_position", "evidence", "structure")
 RAW_BAR_KEYS = ("bars", "ohlc_series", "candles", "htf_1h", "swings")
 
@@ -36,15 +38,34 @@ def _validator(schema_dir: str, kind: str) -> Draft202012Validator:
     return Draft202012Validator(schema, format_checker=FormatChecker())
 
 
-def schema_errors(project_root: Path, kind: str, obj: Any) -> list[str]:
+def schema_errors(project_root: Path, kind: str, obj: Any, *, kb=None) -> list[str]:
+    """schema 校验；通过后再核对 knowledge_refs：ID 必须存在于这次加载的知识库版本。
+
+    kb 缺省时按 project_root 载入默认知识库（进程内只载入一次）。
+    """
     v = _validator(str(Path(project_root) / "schemas"), kind)
-    return [f"{'/'.join(str(p) for p in e.path) or '(根)'}：{e.message}" for e in sorted(v.iter_errors(obj), key=str)]
+    errs = [f"{'/'.join(str(p) for p in e.path) or '(根)'}：{e.message}" for e in sorted(v.iter_errors(obj), key=str)]
+    if not errs and kind in KNOWLEDGE_KINDS and isinstance(obj, Mapping) and "knowledge_refs" in obj:
+        errs = knowledge_ref_errors(project_root, obj["knowledge_refs"], kb=kb)
+    return errs
+
+
+def knowledge_ref_errors(project_root: Path, refs: Mapping, *, kb=None) -> list[str]:
+    from .. import knowledge
+    try:
+        kb = kb or knowledge.load_default(project_root)
+    except knowledge.LoadError as e:
+        return [f"knowledge_refs：知识库不可用（{e}）"]
+    if refs.get("kb_version") != kb.version:
+        return [f"knowledge_refs/kb_version：引用的是 {refs.get('kb_version')}，加载的是 {kb.version}"]
+    known = kb.all_ids()
+    return [f"knowledge_refs/ids：知识库 {kb.version} 里没有 {i}" for i in refs.get("ids") or [] if i not in known]
 
 
 def validate_output(con: sqlite3.Connection | None, project_root: Path, kind: str, obj: Any, *,
-                    scope: str | None = None, ref: str | None = None) -> bool:
-    """校验模型输出。不合格的输出应被调用方丢弃；这里记一条 WARN 告警并返回 False。"""
-    errs = schema_errors(project_root, kind, obj)
+                    scope: str | None = None, ref: str | None = None, kb=None) -> bool:
+    """校验模型输出（含 knowledge_refs）。不合格的输出应被调用方丢弃；这里记一条 WARN 告警并返回 False。"""
+    errs = schema_errors(project_root, kind, obj, kb=kb)
     if errs and con is not None:
         with con:
             con.execute("INSERT INTO alerts (level, kind, scope, message, detail_json, created_at_utc)"
@@ -83,9 +104,12 @@ def _assert_no_raw_bars(obj: Any, path: str = ""):
 def build_scan_context(engine_cfg: EngineConfig, *, scope: str, as_of_utc: int, event_id: str, snapshot_id: str | None,
                        signal_status: str, risk_status: str, paper_action: str, order_intent: Mapping | None,
                        decision_metadata: Mapping, paper_position: Mapping | None = None,
-                       version_tuple: Mapping | None = None, kind: str = "ScanExplanation") -> dict:
+                       version_tuple: Mapping | None = None, kind: str = "ScanExplanation",
+                       knowledge: list[Mapping] | None = None) -> dict:
     """为一次扫描构建给模型的上下文：只有结构化事件和决策元数据，没有原始 K 线序列。
 
+    knowledge 是知识库摘要（loader.context_summary 的输出），只保留 ID、名称、结论和验证状态，
+    不带原书引用；超预算时最先被裁掉。
     超出 token 预算时按 TRIM_ORDER 依次移除次要内容，并在 trimmed 里列出移除了什么；
     只剩核心字段仍超预算时抛 ContextTooLarge。
     """
@@ -101,6 +125,8 @@ def build_scan_context(engine_cfg: EngineConfig, *, scope: str, as_of_utc: int, 
         "paper_position": None if paper_position is None else dict(paper_position),
         "version_tuple": dict(version_tuple or {}), "trimmed": [],
     }
+    if knowledge:
+        ctx["knowledge"] = [{k: item.get(k) for k in KNOWLEDGE_ITEM_KEYS} for item in knowledge]
     _assert_no_raw_bars(ctx)
     budget = engine_cfg.token_budgets[kind]
     for path in TRIM_ORDER:

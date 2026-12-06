@@ -1,0 +1,31 @@
+# 原书登记（机器可读）。原书文件放在 config/paths.yaml 的 books_root 下，不进仓库。
+# status: NOT_REGISTERED（文件还没到）| REGISTERED（file、sha256、locator_kind 已填）
+# 版本、出版社、ISBN 等文件到了按实物填写；下面只写了书名和作者。
+books:
+  - code: TR
+    title: "Trading Price Action Trends: Technical Analysis of Price Charts Bar by Bar for the Serious Trader"
+    author: Al Brooks
+    edition: null
+    isbn: null
+    status: NOT_REGISTERED
+    file: null
+    sha256: null
+    locator_kind: null
+  - code: RG
+    title: "Trading Price Action Trading Ranges: Technical Analysis of Price Charts Bar by Bar for the Serious Trader"
+    author: Al Brooks
+    edition: null
+    isbn: null
+    status: NOT_REGISTERED
+    file: null
+    sha256: null
+    locator_kind: null
+  - code: RV
+    title: "Trading Price Action Reversals: Technical Analysis of Price Charts Bar by Bar for the Serious Trader"
+    author: Al Brooks
+    edition: null
+    isbn: null
+    status: NOT_REGISTERED
+    file: null
+    sha256: null
+    locator_kind: null

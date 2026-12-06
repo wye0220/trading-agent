@@ -55,6 +55,7 @@ class Settings:
     roll_rules: dict[str, dict]
     watch: dict = field(default_factory=dict)
     collect: dict = field(default_factory=dict)
+    books_root: Path | None = None
 
     def instrument(self, root: str) -> Instrument:
         try:
@@ -141,6 +142,13 @@ def load_settings(project_root: Path | None = None, env: dict | None = None, *,
     if _inside(hr, root):
         raise ConfigError(f"保留集路径必须在项目之外：{hr}")
 
+    br = env.get("TRADING_AGENT_BOOKS_ROOT") or paths.get("books_root")
+    books_root = None
+    if br:
+        books_root = Path(str(br)).expanduser().resolve()
+        if _inside(books_root, root):
+            raise ConfigError(f"原书目录必须在项目之外：{books_root}")
+
     rdb = Path(str(release_db)) if release_db else root / str(paths.get("release_db", "releases/release-state.sqlite"))
 
     delay = paths.get("available_at_delay_seconds", 5)
@@ -158,7 +166,7 @@ def load_settings(project_root: Path | None = None, env: dict | None = None, *,
         available_at_delay_seconds=delay,
         source_priority=tuple(paths.get("source_priority") or ("databento", "webull")),
         dev_visible_through=dvt, instruments=instruments, roll_rules=rules,
-        watch=load_watch(cfg / "watch.yaml"), collect=load_collect(cfg / "collect.yaml"))
+        watch=load_watch(cfg / "watch.yaml"), collect=load_collect(cfg / "collect.yaml"), books_root=books_root)
 
 
 def parse_scope(text: str, settings: Settings) -> Scope:

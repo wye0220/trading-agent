@@ -74,6 +74,13 @@ def test_holdout_inside_project_rejected(tmp_path):
         load_settings(proj, env={}, data_root=tmp_path / "d")
 
 
+def test_books_root(tmp_path):
+    s = load_settings(H.PROJECT, env={"TRADING_AGENT_BOOKS_ROOT": str(tmp_path / "books")}, data_root=tmp_path / "d")
+    assert s.books_root == (tmp_path / "books").resolve()
+    with pytest.raises(ConfigError, match="原书目录必须在项目之外"):
+        load_settings(H.PROJECT, env={"TRADING_AGENT_BOOKS_ROOT": str(H.PROJECT / "books")}, data_root=tmp_path / "d")
+
+
 def test_watch_config(tmp_path):
     w = load_watch(H.PROJECT / "config" / "watch.yaml")
     assert w == {"poll_interval_seconds": 60, "presets": [60, 300], "stream_first": True}

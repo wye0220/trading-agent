@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-agent/knowledge/setup.schema.json",
+  "title": "交易 Setup",
+  "description": "仓位只写计算方法，不写手数。没有项目回放的运行记录之前，backtest_results 只能是 NOT_RUN。",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "version", "name", "category", "market_context", "setup_conditions", "entry_zone",
+               "entry_trigger", "entry_price_calc", "stop_loss_calc", "take_profit_calc", "trailing_stop_rules",
+               "position_sizing", "invalidation", "reentry_conditions", "max_attempts", "no_trade_conditions",
+               "rules", "thresholds", "provenance", "quant_features", "backtest_params", "backtest_results",
+               "validation"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^S-[0-9]{3}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "category": {"$ref": "common.schema.json#/$defs/category"},
+    "market_context": {"$ref": "common.schema.json#/$defs/text"},
+    "setup_conditions": {"$ref": "common.schema.json#/$defs/texts"},
+    "entry_zone": {"$ref": "common.schema.json#/$defs/text"},
+    "entry_trigger": {"$ref": "common.schema.json#/$defs/text"},
+    "entry_price_calc": {"$ref": "common.schema.json#/$defs/text"},
+    "stop_loss_calc": {"$ref": "common.schema.json#/$defs/text"},
+    "take_profit_calc": {"$ref": "common.schema.json#/$defs/text"},
+    "trailing_stop_rules": {"$ref": "common.schema.json#/$defs/texts"},
+    "position_sizing": {
+      "type": "object", "additionalProperties": false, "required": ["method"],
+      "properties": {
+        "method": {"enum": ["FIXED_ONE_CONTRACT_RESEARCH", "RISK_BUDGET_COMPUTED_BY_PYTHON"]},
+        "note": {"type": "string", "maxLength": 400}
+      }
+    },
+    "invalidation": {"$ref": "common.schema.json#/$defs/texts"},
+    "reentry_conditions": {"$ref": "common.schema.json#/$defs/texts"},
+    "max_attempts": {"type": "string", "pattern": "^thr\\.[a-z][a-z0-9_]*$"},
+    "no_trade_conditions": {"type": "array", "items": {"type": "string", "pattern": "^R-(RISK|CTX)-[0-9]{3}$"},
+                            "uniqueItems": true},
+    "rules": {"type": "array", "items": {"type": "string", "pattern": "^R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}$"},
+              "minItems": 1, "uniqueItems": true},
+    "thresholds": {"$ref": "common.schema.json#/$defs/thresholds"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "quant_features": {
+      "type": "array",
+      "items": {"type": "object", "additionalProperties": false, "required": ["feature", "definition", "basis"],
+                "properties": {"feature": {"$ref": "common.schema.json#/$defs/feature_name"},
+                               "definition": {"$ref": "common.schema.json#/$defs/text"},
+                               "basis": {"enum": ["AUTHOR_STATED", "PARAMETER_TO_TEST"]}}}
+    },
+    "backtest_params": {
+      "type": "object", "additionalProperties": false, "required": ["timeframes", "session", "notes"],
+      "properties": {
+        "timeframes": {"type": "array", "items": {"enum": ["1m", "5m", "15m", "60m"]}, "minItems": 1, "uniqueItems": true},
+        "session": {"enum": ["RTH", "ETH"]},
+        "config_keys": {"type": "array", "items": {"type": "string", "maxLength": 120}},
+        "regime_groups": {"type": "array", "items": {"type": "string", "maxLength": 60}},
+        "notes": {"$ref": "common.schema.json#/$defs/text"}
+      }
+    },
+    "backtest_results": {
+      "oneOf": [
+        {"const": "NOT_RUN"},
+        {"type": "object", "additionalProperties": false, "required": ["report"],
+         "properties": {"report": {"type": "string", "pattern": "^reports/[^\\s]+$"}}}
+      ]
+    },
+    "validation": {"$ref": "common.schema.json#/$defs/validation"},
+    "units": {"type": "array", "items": {"type": "string", "pattern": "^KU-"}, "uniqueItems": true},
+    "strategy_spec_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/strategy_spec_ref"}}
+  }
+}

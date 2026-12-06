@@ -170,12 +170,25 @@
 - **候选组**：同家族、同机制、同差异键出现在多个品种时的分组，各 scope 分别评测。
 - **`NO_CANDIDATE`**：这次运行没有生成或刷新任何候选。
 
+## 知识库
+
+- **知识库（`docs/knowledge/brooks/`）**：Brooks 三部曲蒸馏出的结构化条目，只供人工轨的解释和纪律提醒引用，不出交易信号。规格见 `openspec/specs/trading-knowledge-base/`。
+- **原书目录（`books_root`）**：项目之外放原书文件的位置，登记在 `config/paths.yaml`。仓库里只有书的 sha256。
+- **知识单元（`KU-`）**、**决策规则（`R-`）**、**Setup（`S-`）**、**思维模型（`MM-`）**、**冲突（`C-`）**：知识库的五种条目。
+- **规则层级**：`RISK > CONTEXT > SETUP > TRIGGER > EXECUTION`，高层的禁止压过低层的入场。
+- **阈值来源**：`AUTHOR_STATED`（原书明确给出，带出处）或 `PARAMETER_TO_TEST`（待回测参数）。
+- **`AI_DERIVED`**：原书没有、由已有条目推出的内容，必须列出依据的条目。
+- **五维验证状态**：逻辑正确性、来源忠实度、实际有效性、可重复性、泛化能力。实际有效性只能由项目评测报告改变，默认 `UNVALIDATED`。
+- **`kb_version`**：`<语义版本>+<内容摘要前 12 位>`。
+- **`knowledge_refs`**：人工轨输出里对知识库条目的引用，ID 不存在则整条输出丢弃。
+
 ## 数据位置
 
 - **数据根目录（`data_root`）**：项目之外，默认 `~/trading-agent-data/`。存放原始行情（`databento/`、`webull/`）和运行库（`runtime/`）。
 - **运行库**：`<data_root>/runtime/trading_agent.sqlite`，全部业务表。
 - **发布库**：项目内 `releases/release-state.sqlite`，只有 active 指针和审计事件，只有发布入口可写。
 - **保留集**：项目之外的独立路径，只在 `config/paths.yaml` 登记。
+- **原书目录（`books_root`）**：默认 `<data_root>/books/`，知识库的原书文件，不进仓库。
 
 ## 快照
 

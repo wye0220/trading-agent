@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "market-context 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "regime"
+  ],
+  "properties": {
+    "skill": {
+      "const": "market-context"
+    },
+    "regime": {
+      "enum": [
+        "TREND",
+        "TRADING_RANGE",
+        "BREAKOUT",
+        "UNCLEAR"
+      ]
+    }
+  }
+}

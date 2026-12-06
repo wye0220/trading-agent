@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-agent/knowledge/skill_output.schema.json",
+  "title": "Skill 输出的公共部分",
+  "description": "每个 Skill 的 output.schema.json 必须用 allOf 引用本文件，并且不得放宽这里的约束。",
+  "type": "object",
+  "required": ["skill", "kb_version", "knowledge_refs", "insufficient_inputs", "validation_status", "observable_evidence"],
+  "properties": {
+    "skill": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$"},
+    "kb_version": {"type": "string", "minLength": 1, "maxLength": 60},
+    "knowledge_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/kb_id"}, "uniqueItems": true},
+    "insufficient_inputs": {"type": "array", "items": {"type": "string", "maxLength": 60}},
+    "validation_status": {"const": "UNVALIDATED"},
+    "observable_evidence": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 400}, "maxItems": 12},
+    "invalidation": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 400}, "maxItems": 8},
+    "notes": {"type": "string", "maxLength": 800}
+  }
+}

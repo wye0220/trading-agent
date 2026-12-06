@@ -172,6 +172,32 @@
         "maxLength": 120
       },
       "maxItems": 50
+    },
+    "knowledge_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kb_version",
+        "ids"
+      ],
+      "description": "引用的知识库条目。ids 必须存在于 kb_version 这个版本，且 kb_version 必须是这次调用加载的版本。",
+      "properties": {
+        "kb_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(KU-[A-Z]{3}-[A-Z]{2}-[0-9]{3,4}|R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}|S-[0-9]{3}|MM-[0-9]{3}|C-[0-9]{3})$"
+          }
+        }
+      }
     }
   },
   "required": [

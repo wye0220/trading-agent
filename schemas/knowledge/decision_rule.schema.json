@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-agent/knowledge/decision_rule.schema.json",
+  "title": "决策规则",
+  "description": "IF 前提 AND 触发 AND 无禁止 THEN 动作。条件是受限表达式，数值一律通过 thr.<名> 引用阈值对象。",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "version", "name", "objective", "layer", "priority", "required_inputs", "context",
+               "preconditions", "trigger", "action", "invalidation", "exceptions", "risk", "expected_outcome",
+               "thresholds", "provenance", "validation"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "minLength": 1, "maxLength": 120},
+    "objective": {"$ref": "common.schema.json#/$defs/text"},
+    "layer": {"enum": ["RISK", "CONTEXT", "SETUP", "TRIGGER", "EXECUTION"]},
+    "priority": {"type": "integer", "minimum": 1, "maximum": 999},
+    "required_inputs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/feature_name"},
+                        "minItems": 1, "uniqueItems": true},
+    "context": {"$ref": "common.schema.json#/$defs/text"},
+    "preconditions": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/expr"}},
+    "trigger": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/expr"}, "minItems": 1},
+    "action": {"enum": ["ENTER_LONG", "ENTER_SHORT", "FORBID_LONG", "FORBID_SHORT", "FORBID_ALL", "WAIT",
+                        "HOLD", "EXIT", "FLAG"]},
+    "flag": {"enum": ["UNPLANNED", "COUNTERTREND_BEFORE_CONFIRMATION", "RETRY_WITHOUT_NEW_SETUP", "EARLY_EXIT",
+                      "STOP_WIDENED", "STOP_DELAYED", "MISSING_EVIDENCE", "NAKED_POSITION", "STOP_MOVED_AWAY",
+                      "REENTRY_IN_COOLDOWN", "UNPLANNED_ENTRY", "COUNTERTREND_ADD", "DAILY_LOSS_NEAR_LIMIT"]},
+    "invalidation": {"$ref": "common.schema.json#/$defs/texts"},
+    "exceptions": {"$ref": "common.schema.json#/$defs/texts"},
+    "risk": {"$ref": "common.schema.json#/$defs/text"},
+    "expected_outcome": {"$ref": "common.schema.json#/$defs/text"},
+    "thresholds": {"$ref": "common.schema.json#/$defs/thresholds"},
+    "provenance": {"$ref": "common.schema.json#/$defs/provenance"},
+    "validation": {"$ref": "common.schema.json#/$defs/validation"},
+    "units": {"type": "array", "items": {"type": "string", "pattern": "^KU-"}, "uniqueItems": true},
+    "strategy_spec_refs": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/strategy_spec_ref"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"action": {"const": "FLAG"}}}, "then": {"required": ["flag"]},
+     "else": {"not": {"required": ["flag"]}}},
+    {"if": {"properties": {"action": {"enum": ["ENTER_LONG", "ENTER_SHORT"]}}},
+     "then": {"properties": {"layer": {"enum": ["SETUP", "TRIGGER"]}}}}
+  ]
+}

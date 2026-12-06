@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-agent/knowledge/test_case.schema.json",
+  "title": "规则／Setup 测试用例",
+  "description": "输入只能是合成的结构化特征，不含任何真实行情。",
+  "type": "object", "additionalProperties": false,
+  "required": ["id", "target", "category", "description", "data_origin", "scope_rules", "features", "expected"],
+  "properties": {
+    "id": {"type": "string",
+           "pattern": "^T-(R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}|S-[0-9]{3})-(NORMAL|BOUNDARY|COUNTER|CONFLICT|MISSING|EXTREME|UNSEEN)-[0-9]{2}$"},
+    "target": {"type": "string", "pattern": "^(R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}|S-[0-9]{3})$"},
+    "category": {"enum": ["NORMAL", "BOUNDARY", "COUNTER", "CONFLICT", "MISSING", "EXTREME", "UNSEEN"]},
+    "description": {"type": "string", "minLength": 1, "maxLength": 600},
+    "data_origin": {"const": "SYNTHETIC"},
+    "scope_rules": {"type": "array", "items": {"type": "string", "pattern": "^R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}$"},
+                    "minItems": 1, "uniqueItems": true},
+    "features": {"type": "object", "propertyNames": {"pattern": "^[a-z][a-z0-9_]{0,59}$"},
+                 "additionalProperties": {"type": ["string", "number", "boolean", "null"]}},
+    "expected": {
+      "type": "object", "additionalProperties": false, "required": ["decision"],
+      "properties": {
+        "decision": {"enum": ["LONG", "SHORT", "WAIT", "NO_TRADE", "INSUFFICIENT_INPUT"]},
+        "management": {"enum": ["NONE", "HOLD", "EXIT"]},
+        "fired": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "blocked_by": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "flags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    }
+  }
+}

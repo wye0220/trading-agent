@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reversal 输出",
+  "allOf": [
+    {
+      "$ref": "trading-agent/knowledge/skill_output.schema.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "reversal_status",
+    "countertrend_allowed"
+  ],
+  "properties": {
+    "skill": {
+      "const": "reversal"
+    },
+    "reversal_status": {
+      "enum": [
+        "NO_EVIDENCE",
+        "EARLY_UNCONFIRMED",
+        "CONFIRMED"
+      ]
+    },
+    "countertrend_allowed": {
+      "type": "boolean"
+    }
+  }
+}
