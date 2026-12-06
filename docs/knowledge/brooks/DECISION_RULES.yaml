@@ -1227,3 +1227,95 @@ rules:
   - KU-AID-TR-001
   - KU-AID-TR-002
   - KU-TRC-TR-018
+- id: R-CTX-008
+  version: 1
+  name: 没有更高低点不做多
+  objective: 做多之前市场至少要形成一个更高低点，防止在新低处抄底。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - has_higher_low
+  context: has_higher_low：最近一个已确认的波段低点之后，是否已形成更高低点，由 Python 判定（波段确认根数为待回测参数）。
+  preconditions: []
+  trigger:
+  - not has_higher_low
+  action: FORBID_LONG
+  invalidation:
+  - 形成更高低点
+  exceptions:
+  - 已确立的强趋势尖峰中，结构本身就是更高低点（更低高点）序列，本规则自然不触发
+  risk: 会错过 V 形反转的最初一段。
+  expected_outcome: 不在没有更高低点时做多。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P3
+      locator:
+        kind: page
+        value: '267'
+      orig_page: P275
+    - book: TR
+      chapter: P3
+      locator:
+        kind: page
+        value: '268'
+      orig_page: P277
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: &id008 []
+  units:
+  - KU-TRC-TR-022
+  - KU-REV-TR-035
+  - KU-AID-TR-003
+- id: R-CTX-009
+  version: 1
+  name: 没有更低高点不做空
+  objective: 做空之前市场至少要形成一个更低高点，防止在新高处摸顶。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - has_lower_high
+  context: has_lower_high：最近一个已确认的波段高点之后，是否已形成更低高点，由 Python 判定（波段确认根数为待回测参数）。
+  preconditions: []
+  trigger:
+  - not has_lower_high
+  action: FORBID_SHORT
+  invalidation:
+  - 形成更低高点
+  exceptions:
+  - 已确立的强趋势尖峰中，结构本身就是更高低点（更低高点）序列，本规则自然不触发
+  risk: 会错过 V 形反转的最初一段。
+  expected_outcome: 不在没有更低高点时做空。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: P3
+      locator:
+        kind: page
+        value: '267'
+      orig_page: P275
+    - book: TR
+      chapter: P3
+      locator:
+        kind: page
+        value: '268'
+      orig_page: P277
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id008
+  units:
+  - KU-TRC-TR-022
+  - KU-REV-TR-035
+  - KU-AID-TR-003
