@@ -258,3 +258,26 @@ reason: 蒸馏趋势篇第 15 章（通道）。新增总在场内方向规则�
 evidence:
   - {kind: SOURCE, ref: "TR PDF 220-245"}
 ```
+
+## 0.8.0 — TR-B7 趋势篇第七批（第 16–17 章）
+
+```yaml
+version: 0.8.0
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-TR-019, kind: ADDED}
+  - {id: KU-ENT-TR-016, kind: ADDED}
+  - {id: KU-TRC-TR-020, kind: ADDED}
+  - {id: KU-RNG-TR-009, kind: ADDED}
+  - {id: KU-BRK-TR-006, kind: ADDED}
+  - {id: KU-REV-TR-031, kind: ADDED}
+  - {id: KU-PSY-TR-010, kind: ADDED}
+  - {id: KU-RSK-TR-008, kind: ADDED}
+  - {id: KU-RNG-TR-010, kind: ADDED}
+  - {id: KU-REV-TR-032, kind: ADDED}
+  - {id: KU-TRC-TR-021, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 16 章（微型通道）和第 17 章（水平线）。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 246-266"}
+```
