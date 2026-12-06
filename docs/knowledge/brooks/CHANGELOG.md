@@ -115,3 +115,52 @@ reason: 蒸馏趋势篇第 4 章（信号棒、入场棒、架构）和第 5 章
 evidence:
   - {kind: SOURCE, ref: "TR PDF 111-126"}
 ```
+
+## 0.4.0 — TR-B3 趋势篇第三批（第 6 章）
+
+```yaml
+version: 0.4.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-TR-008, kind: ADDED}
+  - {id: KU-RSK-TR-004, kind: ADDED}
+  - {id: KU-TRC-TR-004, kind: ADDED}
+  - {id: KU-REV-TR-012, kind: ADDED}
+  - {id: KU-ENT-TR-009, kind: ADDED}
+  - {id: KU-RNG-TR-002, kind: ADDED}
+  - {id: KU-REV-TR-013, kind: ADDED}
+  - {id: KU-STR-TR-011, kind: ADDED}
+  - {id: KU-RNG-TR-003, kind: ADDED}
+  - {id: KU-BRK-TR-003, kind: ADDED}
+  - {id: KU-PSY-TR-005, kind: ADDED}
+  - {id: KU-BRK-TR-004, kind: ADDED}
+  - {id: KU-FBO-TR-002, kind: ADDED}
+  - {id: KU-TRC-TR-005, kind: ADDED}
+  - {id: KU-TRC-TR-009, kind: ADDED}
+  - {id: KU-LIQ-TR-003, kind: ADDED}
+  - {id: KU-STR-TR-012, kind: ADDED}
+  - {id: KU-TRC-TR-006, kind: ADDED}
+  - {id: KU-RNG-TR-004, kind: ADDED}
+  - {id: KU-TRC-TR-007, kind: ADDED}
+  - {id: KU-REV-TR-014, kind: ADDED}
+  - {id: KU-REV-TR-015, kind: ADDED}
+  - {id: KU-REV-TR-016, kind: ADDED}
+  - {id: KU-REV-TR-017, kind: ADDED}
+  - {id: KU-NTC-TR-003, kind: ADDED}
+  - {id: KU-TRC-TR-008, kind: ADDED}
+  - {id: KU-EXT-TR-001, kind: ADDED}
+  - {id: KU-RNG-TR-005, kind: ADDED}
+  - {id: KU-REV-TR-018, kind: ADDED}
+  - {id: KU-REV-TR-019, kind: ADDED}
+  - {id: KU-POS-TR-003, kind: ADDED}
+  - {id: KU-POS-TR-004, kind: ADDED}
+  - {id: R-TRG-004, kind: ADDED}
+  - {id: R-TRG-005, kind: ADDED}
+  - {id: R-SET-005, kind: ADDED}
+  - {id: R-SET-006, kind: ADDED}
+  - {id: R-TRG-006, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 6 章（信号棒：其他类型）。规则侧重强趋势中逆势只做二次入场、均线附近重叠区和区间中部不入场、重叠反转棒按双棒反转入场。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 127-170"}
+```

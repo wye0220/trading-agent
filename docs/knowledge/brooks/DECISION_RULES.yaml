@@ -579,3 +579,282 @@ rules:
     evidence: *id003
   units:
   - KU-RSK-TR-003
+- id: R-TRG-004
+  version: 1
+  name: 强趋势中逆势做多只做二次入场
+  objective: 第一根反向反转棒多半失败（下跌中第一次抄底、上涨中第一次摸顶）。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - countertrend_long
+  - reversal_attempt_no
+  context: countertrend_long：计划逆势做多且当前为强趋势；reversal_attempt_no：这是本段趋势中第几次反转尝试（从 1 起，由 Python 按反转棒计数）。
+  preconditions: []
+  trigger:
+  - countertrend_long and reversal_attempt_no < thr.min_reversal_attempt
+  action: FORBID_LONG
+  invalidation:
+  - 已是第二次反转尝试
+  exceptions: []
+  risk: 会错过一部分 V 形反转。
+  expected_outcome: 强趋势中第一次反转尝试不逆势做多。
+  thresholds:
+    min_reversal_attempt:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '136'
+        orig_page: P110
+      note: 原文：利用强反转棒的二次入场总是最安全的架构
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '136'
+      orig_page: P110
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '141'
+      orig_page: P115
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '140'
+      orig_page: P114
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: &id004 []
+  units:
+  - KU-REV-TR-015
+  - KU-TRC-TR-009
+- id: R-TRG-005
+  version: 1
+  name: 强趋势中逆势做空只做二次入场
+  objective: 第一根反向反转棒多半失败（下跌中第一次抄底、上涨中第一次摸顶）。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - countertrend_short
+  - reversal_attempt_no
+  context: countertrend_short：计划逆势做空且当前为强趋势；reversal_attempt_no：这是本段趋势中第几次反转尝试（从 1 起，由 Python 按反转棒计数）。
+  preconditions: []
+  trigger:
+  - countertrend_short and reversal_attempt_no < thr.min_reversal_attempt
+  action: FORBID_SHORT
+  invalidation:
+  - 已是第二次反转尝试
+  exceptions: []
+  risk: 会错过一部分 V 形反转。
+  expected_outcome: 强趋势中第一次反转尝试不逆势做空。
+  thresholds:
+    min_reversal_attempt:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '136'
+        orig_page: P110
+      note: 原文：利用强反转棒的二次入场总是最安全的架构
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '136'
+      orig_page: P110
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '141'
+      orig_page: P115
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '140'
+      orig_page: P114
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id004
+  units:
+  - KU-REV-TR-015
+  - KU-TRC-TR-009
+- id: R-SET-005
+  version: 1
+  name: 均线附近三根以上大棒重叠时不做旗形突破
+  objective: 均线附近重叠的大棒是小交易区间，旗形突破多为陷阱。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - breakout_entry
+  - overlap_bars_at_ema
+  context: breakout_entry：本次是旗形突破入场；overlap_bars_at_ema：均线附近连续基本重叠的相对大棒根数（重叠的判定由 Python 给出）。
+  preconditions: []
+  trigger:
+  - breakout_entry and overlap_bars_at_ema >= thr.trap_overlap_bars
+  action: FORBID_ALL
+  invalidation:
+  - 重叠根数少于 3
+  exceptions:
+  - 强趋势中的顺势入场（KU-RNG-TR-002）未纳入本规则
+  risk: “基本重叠”和“相对大”的判定待定义。
+  expected_outcome: 均线附近重叠区的突破单不做。
+  thresholds:
+    trap_overlap_bars:
+      value: 3
+      unit: 根
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '164'
+        orig_page: P145
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '164'
+      orig_page: P145
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id004
+  units:
+  - KU-TRC-TR-003
+  - KU-RNG-TR-002
+- id: R-SET-006
+  version: 1
+  name: 交易区间中部的十字星不做
+  objective: 区间中不在十字星外追突破；只在区间极点反向。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - signal_is_doji
+  - at_range_extreme
+  context: trend_state 为 RANGE 表示交易区间；signal_is_doji：信号棒是十字星；at_range_extreme：信号棒位于区间顶部或底部附近。
+  preconditions: []
+  trigger:
+  - trend_state == 'RANGE' and signal_is_doji and not at_range_extreme
+  action: FORBID_ALL
+  invalidation:
+  - 信号棒位于区间极点
+  exceptions: []
+  risk: 区间“极点附近”的距离待定义。
+  expected_outcome: 区间中部的十字星信号一律不做。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '131'
+      orig_page: P105
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '134'
+      orig_page: P108
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id004
+  units:
+  - KU-RNG-TR-003
+  - KU-STR-TR-011
+- id: R-TRG-006
+  version: 1
+  name: 重叠超过 75% 的反转棒，入场须超出两根棒
+  objective: 防止在重叠反转棒上被单跳陷阱套住。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - reversal_trade
+  - prior_overlap_pct
+  - entry_beyond_both_bars
+  context: prior_overlap_pct：反转棒与前一棒的重叠比例（0–100）；entry_beyond_both_bars：入场单挂在两根棒更远极点之外。
+  preconditions: []
+  trigger:
+  - reversal_trade and prior_overlap_pct > thr.two_bar_overlap_pct and not entry_beyond_both_bars
+  action: FORBID_ALL
+  invalidation:
+  - 入场单挂在两根棒之外
+  exceptions: []
+  risk: 入场价更差。
+  expected_outcome: 重叠反转棒只按双棒反转入场。
+  thresholds:
+    two_bar_overlap_pct:
+      value: 75
+      unit: '%'
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '129'
+        orig_page: P103
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '129'
+      orig_page: P103
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '144'
+      orig_page: P120
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: *id004
+  units:
+  - KU-ENT-TR-009
