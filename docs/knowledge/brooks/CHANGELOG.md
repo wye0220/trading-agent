@@ -202,3 +202,31 @@ reason: 蒸馏趋势篇第 7–12 章（外包棒、收盘价、ETF 与倒数图
 evidence:
   - {kind: SOURCE, ref: "TR PDF 171-198"}
 ```
+
+## 0.6.0 — TR-B5 趋势篇第五批（第二部分导论、第 13–14 章）
+
+```yaml
+version: 0.6.0
+date: 2026-12-06
+changes:
+  - {id: KU-STR-TR-016, kind: ADDED}
+  - {id: KU-TRC-TR-011, kind: ADDED}
+  - {id: KU-REV-TR-022, kind: ADDED}
+  - {id: KU-TRC-TR-012, kind: ADDED}
+  - {id: KU-REV-TR-023, kind: ADDED}
+  - {id: KU-PSY-TR-007, kind: ADDED}
+  - {id: KU-STR-TR-017, kind: ADDED}
+  - {id: KU-TRC-TR-013, kind: ADDED}
+  - {id: KU-REV-TR-024, kind: ADDED}
+  - {id: KU-REV-TR-025, kind: ADDED}
+  - {id: KU-REV-TR-026, kind: ADDED}
+  - {id: KU-PSY-TR-008, kind: ADDED}
+  - {id: KU-PSY-TR-009, kind: ADDED}
+  - {id: KU-STR-TR-018, kind: ADDED}
+  - {id: KU-TRC-TR-015, kind: ADDED}
+  - {id: KU-ENT-TR-014, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第二部分导论、第 13 章（趋势线）和第 14 章（趋势通道线）。本批只写知识单元，没有新增规则：逆势前提已由 R-SET-001/002 覆盖，第 14 章把通道线过冲反转也列为逆势前提，和第 4 章的差异记入 KU-REV-TR-026 的待解问题。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 199-219"}
+```

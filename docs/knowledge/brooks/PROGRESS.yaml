@@ -123,24 +123,27 @@ books:
     - id: P2
       title: 第二部分 趋势线和通道（导论）
       pdf_pages: 199-201
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B5
     - id: '13'
       title: 趋势线
       pdf_pages: 202-211
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（7 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B5
     - id: '14'
       title: 趋势通道线
       pdf_pages: 212-219
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B5
     - id: '15'
       title: 通道
       pdf_pages: 220-245
