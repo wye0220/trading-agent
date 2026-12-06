@@ -327,3 +327,15 @@ reason: 用户 2026-12-06 决定人工轨不采用大波幅日放大止损的做
 evidence:
   - {kind: SOURCE, ref: "TR PDF 259"}
 ```
+
+## 0.9.2 — 用户确认：原书 11:30 是太平洋时间
+
+```yaml
+version: 0.9.2
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-TR-021, kind: MODIFIED}
+reason: 用户 2026-12-06 确认原书的 11:30 是太平洋时间。KU-TRC-TR-021 升为 v2，定义写明 11:30 PT 即 14:30 ET，量化候选改为作者给出的 14:30 ET；v1 归档。原文出处不变。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 266"}
+```
