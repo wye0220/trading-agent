@@ -134,6 +134,7 @@ def kb(tmp_path):
         {"version": "0.1.0", "date": "2026-12-06", "changes": [{"id": "FRAMEWORK", "kind": "STRUCTURAL"}],
          "reason": "合成", "evidence": [{"kind": "STRUCTURAL", "ref": "tests"}]}, allow_unicode=True) + "```\n",
                                     encoding="utf-8")
+    (d / "ARCHIVE.jsonl").write_text("", encoding="utf-8")          # 归档也清空：真实归档指向的条目在夹具里不存在
     write_jsonl(d / "KNOWLEDGE_BASE.jsonl", [UNIT])
     (d / "DECISION_RULES.yaml").write_text(yaml.safe_dump({"rules": RULES}, allow_unicode=True), encoding="utf-8")
     (d / "SETUPS.yaml").write_text(yaml.safe_dump({"setups": [SETUP]}, allow_unicode=True), encoding="utf-8")
