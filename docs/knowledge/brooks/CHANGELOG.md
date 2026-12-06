@@ -15,3 +15,16 @@ reason: 建立目录、schema、校验命令和空的进度台账。原书尚未
 evidence:
   - {kind: STRUCTURAL, ref: openspec/changes/add-brooks-knowledge-base}
 ```
+
+## 0.1.1 — 登记原书
+
+```yaml
+version: 0.1.1
+date: 2026-12-06
+changes:
+  - {id: SOURCES, kind: STRUCTURAL}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 登记三本中文译本 PDF 的 sha256、版本和页码体系；按目录列出全部章节（含 PDF 页码范围），全部 UNPROCESSED；记录图表图像和空白页。仍没有知识条目。
+evidence:
+  - {kind: STRUCTURAL, ref: "books_root 下三份 PDF，sha256 见 SOURCES.yaml"}
+```

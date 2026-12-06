@@ -115,14 +115,19 @@ def kb(tmp_path):
     (books / "zz.txt").write_bytes(b"synthetic book for tests")
     sha = hashlib.sha256(b"synthetic book for tests").hexdigest()
     src = yaml.safe_load((d / "SOURCES.yaml").read_text(encoding="utf-8"))
+    src["books"] = []                              # 只用合成的书，不依赖真实原书文件
     src["books"].append({"code": "ZZ", "title": "Synthetic", "author": "Test", "edition": None, "isbn": None,
                          "status": "REGISTERED", "file": "zz.txt", "sha256": sha, "locator_kind": "page"})
+    src["books"].append({"code": "YY", "title": "Unregistered", "author": "Test", "edition": None, "isbn": None,
+                         "status": "NOT_REGISTERED", "file": None, "sha256": None, "locator_kind": None})
     (d / "SOURCES.yaml").write_text(yaml.safe_dump(src, allow_unicode=True), encoding="utf-8")
     prog = yaml.safe_load((d / "PROGRESS.yaml").read_text(encoding="utf-8"))
+    prog["books"] = {}
     prog["books"]["ZZ"] = {"chapters": [{"id": "1", "title": "合成", "status": "PROCESSED"},
                                         {"id": "2", "title": "合成", "status": "UNPROCESSED"}]}
+    prog["books"]["YY"] = {"chapters": []}
     (d / "PROGRESS.yaml").write_text(yaml.safe_dump(prog, allow_unicode=True), encoding="utf-8")
-    (d / "SOURCE_INDEX.md").write_text((d / "SOURCE_INDEX.md").read_text(encoding="utf-8") + "\n| `ZZ` | 合成 |\n",
+    (d / "SOURCE_INDEX.md").write_text((d / "SOURCE_INDEX.md").read_text(encoding="utf-8") + "\n| `ZZ` | 合成 |\n| `YY` | 合成 |\n",
                                        encoding="utf-8")
     write_jsonl(d / "KNOWLEDGE_BASE.jsonl", [UNIT])
     (d / "DECISION_RULES.yaml").write_text(yaml.safe_dump({"rules": RULES}, allow_unicode=True), encoding="utf-8")
@@ -196,7 +201,7 @@ def test_source_file_missing(kb, tmp_path):
 
 def test_ref_to_unregistered_book(kb):
     edit_jsonl(kb / "KNOWLEDGE_BASE.jsonl",
-               lambda items: [{**items[0], "id": "KU-AID-TR-001", "provenance": {"origin": "BOOK", "refs": [{**REF, "book": "TR"}]}}])
+               lambda items: [{**items[0], "id": "KU-AID-YY-001", "provenance": {"origin": "BOOK", "refs": [{**REF, "book": "YY"}]}}])
     assert "SOURCE_UNREGISTERED" in cats(run(kb))
 
 
@@ -207,7 +212,7 @@ def test_ref_to_unprocessed_chapter(kb):
 
 
 def test_unregistered_book_chapters_must_be_unprocessed(kb):
-    edit_yaml(kb / "PROGRESS.yaml", lambda p: p["books"]["TR"].update(
+    edit_yaml(kb / "PROGRESS.yaml", lambda p: p["books"]["YY"].update(
         chapters=[{"id": "1", "title": "x", "status": "PROCESSED"}]))
     assert cats(run(kb)) == {"PROGRESS"}
 
@@ -224,6 +229,25 @@ def test_registered_book_without_chapters(kb):
 
 
 # ---------------------------------------------------------------- 条目 schema 与出处
+def test_orig_page_format(kb):
+    edit_jsonl(kb / "KNOWLEDGE_BASE.jsonl", lambda items: [
+        {**items[0], "provenance": {"origin": "BOOK", "refs": [{**REF, "orig_page": "P165"}]}}])
+    assert run(kb) == []
+    edit_jsonl(kb / "KNOWLEDGE_BASE.jsonl", lambda items: [
+        {**items[0], "provenance": {"origin": "BOOK", "refs": [{**REF, "orig_page": "第165页"}]}}])
+    assert cats(run(kb)) == {"SCHEMA"}
+
+
+def test_repo_books_registered_with_chapters():
+    k = load(REAL)
+    for b in k.sources["books"]:
+        assert b["status"] == "REGISTERED" and len(b["sha256"]) == 64 and b["locator_kind"] == "page"
+        chs = k.progress["books"][b["code"]]["chapters"]
+        assert chs and all(c["status"] in ("UNPROCESSED", "IN_PROGRESS", "PROCESSED", "UNPARSEABLE") for c in chs)
+        nums = [int(c["id"]) for c in chs if c["id"].isdigit()]
+        assert nums == list(range(1, len(nums) + 1))                      # 编号章节连续，没有漏章
+
+
 def test_unit_without_provenance(kb):
     edit_jsonl(kb / "KNOWLEDGE_BASE.jsonl", lambda items: [{**items[0], "provenance": {"origin": "BOOK"}}])
     assert cats(run(kb)) == {"SCHEMA"}

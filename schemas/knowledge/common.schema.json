@@ -3,77 +3,323 @@
   "$id": "trading-agent/knowledge/common.schema.json",
   "title": "知识库公共定义",
   "$defs": {
-    "book_code": {"type": "string", "pattern": "^[A-Z]{2}$"},
-    "text": {"type": "string", "minLength": 1, "maxLength": 2000},
-    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}},
-    "category": {"enum": ["MARKET_REGIME", "MARKET_STRUCTURE", "ALWAYS_IN", "TREND_CONTINUATION", "REVERSAL",
-                          "TRADING_RANGE", "BREAKOUT", "FAILED_BREAKOUT", "LIQUIDITY", "ENTRY_TRIGGER",
-                          "POSITION_MANAGEMENT", "EXIT_STRATEGY", "RISK_MANAGEMENT", "PSYCHOLOGY", "NO_TRADE"]},
-    "kb_id": {"type": "string",
-              "pattern": "^(KU-[A-Z]{3}-[A-Z]{2}-[0-9]{3,4}|R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}|S-[0-9]{3}|MM-[0-9]{3}|C-[0-9]{3})$"},
+    "book_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "category": {
+      "enum": [
+        "MARKET_REGIME",
+        "MARKET_STRUCTURE",
+        "ALWAYS_IN",
+        "TREND_CONTINUATION",
+        "REVERSAL",
+        "TRADING_RANGE",
+        "BREAKOUT",
+        "FAILED_BREAKOUT",
+        "LIQUIDITY",
+        "ENTRY_TRIGGER",
+        "POSITION_MANAGEMENT",
+        "EXIT_STRATEGY",
+        "RISK_MANAGEMENT",
+        "PSYCHOLOGY",
+        "NO_TRADE"
+      ]
+    },
+    "kb_id": {
+      "type": "string",
+      "pattern": "^(KU-[A-Z]{3}-[A-Z]{2}-[0-9]{3,4}|R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}|S-[0-9]{3}|MM-[0-9]{3}|C-[0-9]{3})$"
+    },
     "source_ref": {
-      "type": "object", "additionalProperties": false,
-      "required": ["book", "chapter", "locator"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "book",
+        "chapter",
+        "locator"
+      ],
       "properties": {
-        "book": {"$ref": "#/$defs/book_code"},
-        "chapter": {"type": "string", "minLength": 1, "maxLength": 40},
-        "locator": {
-          "type": "object", "additionalProperties": false, "required": ["kind", "value"],
-          "properties": {"kind": {"enum": ["page", "location", "section"]},
-                         "value": {"type": "string", "minLength": 1, "maxLength": 40}}
+        "book": {
+          "$ref": "#/$defs/book_code"
         },
-        "figure": {"type": "string", "minLength": 1, "maxLength": 40},
-        "quote": {"type": "string", "minLength": 1, "maxLength": 300}
+        "chapter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "locator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "page",
+                "location",
+                "section"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          }
+        },
+        "figure": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "orig_page": {
+          "type": "string",
+          "pattern": "^P?[0-9ivxlc]{1,6}(-[0-9ivxlc]{1,6})?$",
+          "description": "译本里保留的英文原书页码，便于对照原版"
+        }
       }
     },
     "provenance": {
-      "type": "object", "additionalProperties": false,
-      "required": ["origin"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "origin"
+      ],
       "properties": {
-        "origin": {"enum": ["BOOK", "AI_DERIVED"]},
-        "refs": {"type": "array", "items": {"$ref": "#/$defs/source_ref"}},
-        "derived_from": {"type": "array", "items": {"$ref": "#/$defs/kb_id"}, "uniqueItems": true}
+        "origin": {
+          "enum": [
+            "BOOK",
+            "AI_DERIVED"
+          ]
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_ref"
+          }
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/kb_id"
+          },
+          "uniqueItems": true
+        }
       },
       "allOf": [
-        {"if": {"properties": {"origin": {"const": "BOOK"}}},
-         "then": {"required": ["refs"], "properties": {"refs": {"minItems": 1}}}},
-        {"if": {"properties": {"origin": {"const": "AI_DERIVED"}}},
-         "then": {"required": ["derived_from"], "properties": {"derived_from": {"minItems": 1}}}}
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "BOOK"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "refs"
+            ],
+            "properties": {
+              "refs": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "AI_DERIVED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "derived_from"
+            ],
+            "properties": {
+              "derived_from": {
+                "minItems": 1
+              }
+            }
+          }
+        }
       ]
     },
     "threshold": {
-      "type": "object", "additionalProperties": false,
-      "required": ["value", "unit", "basis"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "basis"
+      ],
       "properties": {
-        "value": {"type": "number"},
-        "unit": {"type": "string", "minLength": 1, "maxLength": 40},
-        "basis": {"enum": ["AUTHOR_STATED", "PARAMETER_TO_TEST"]},
-        "source": {"$ref": "#/$defs/source_ref"},
-        "candidates": {"type": "array", "items": {"type": "number"}, "maxItems": 10},
-        "note": {"type": "string", "maxLength": 400}
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "basis": {
+          "enum": [
+            "AUTHOR_STATED",
+            "PARAMETER_TO_TEST"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 10
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        }
       },
-      "if": {"properties": {"basis": {"const": "AUTHOR_STATED"}}},
-      "then": {"required": ["source"]}
+      "if": {
+        "properties": {
+          "basis": {
+            "const": "AUTHOR_STATED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source"
+        ]
+      }
     },
-    "thresholds": {"type": "object", "propertyNames": {"pattern": "^[a-z][a-z0-9_]{0,59}$"},
-                   "additionalProperties": {"$ref": "#/$defs/threshold"}},
-    "expr": {"type": "string", "minLength": 1, "maxLength": 400},
-    "feature_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,59}$"},
+    "thresholds": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]{0,59}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/threshold"
+      }
+    },
+    "expr": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "feature_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,59}$"
+    },
     "validation": {
-      "type": "object", "additionalProperties": false,
-      "required": ["logic", "source_fidelity", "effectiveness", "reproducibility", "generalization", "evidence"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logic",
+        "source_fidelity",
+        "effectiveness",
+        "reproducibility",
+        "generalization",
+        "evidence"
+      ],
       "properties": {
-        "logic": {"enum": ["UNCHECKED", "LOGIC_CHECKED"]},
-        "source_fidelity": {"enum": ["UNREVIEWED", "USER_REVIEWED"]},
-        "effectiveness": {"enum": ["UNVALIDATED", "EVALUATED_PASS", "EVALUATED_FAIL"]},
-        "reproducibility": {"enum": ["UNCHECKED", "DETERMINISTIC"]},
-        "generalization": {"enum": ["UNVALIDATED", "EVALUATED_PASS", "EVALUATED_FAIL"]},
-        "evidence": {"type": "array", "items": {"type": "string", "pattern": "^reports/[^\\s]+$"}, "uniqueItems": true}
+        "logic": {
+          "enum": [
+            "UNCHECKED",
+            "LOGIC_CHECKED"
+          ]
+        },
+        "source_fidelity": {
+          "enum": [
+            "UNREVIEWED",
+            "USER_REVIEWED"
+          ]
+        },
+        "effectiveness": {
+          "enum": [
+            "UNVALIDATED",
+            "EVALUATED_PASS",
+            "EVALUATED_FAIL"
+          ]
+        },
+        "reproducibility": {
+          "enum": [
+            "UNCHECKED",
+            "DETERMINISTIC"
+          ]
+        },
+        "generalization": {
+          "enum": [
+            "UNVALIDATED",
+            "EVALUATED_PASS",
+            "EVALUATED_FAIL"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^reports/[^\\s]+$"
+          },
+          "uniqueItems": true
+        }
       },
-      "if": {"anyOf": [{"properties": {"effectiveness": {"not": {"const": "UNVALIDATED"}}}},
-                       {"properties": {"generalization": {"not": {"const": "UNVALIDATED"}}}}]},
-      "then": {"properties": {"evidence": {"minItems": 1}}}
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "effectiveness": {
+                "not": {
+                  "const": "UNVALIDATED"
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "generalization": {
+                "not": {
+                  "const": "UNVALIDATED"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "minItems": 1
+          }
+        }
+      }
     },
-    "strategy_spec_ref": {"type": "string", "pattern": "^strategy-spec#[0-9]+(\\.[0-9]+)?$"}
+    "strategy_spec_ref": {
+      "type": "string",
+      "pattern": "^strategy-spec#[0-9]+(\\.[0-9]+)?$"
+    }
   }
 }

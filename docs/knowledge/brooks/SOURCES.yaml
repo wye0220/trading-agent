@@ -1,31 +1,40 @@
 # 原书登记（机器可读）。原书文件放在 config/paths.yaml 的 books_root 下，不进仓库。
 # status: NOT_REGISTERED（文件还没到）| REGISTERED（file、sha256、locator_kind 已填）
-# 版本、出版社、ISBN 等文件到了按实物填写；下面只写了书名和作者。
+# locator_kind = page：出处的 locator.value 是 PDF 物理页码（从 1 起）；orig_page 是译文里保留的英文原书页码。
 books:
-  - code: TR
-    title: "Trading Price Action Trends: Technical Analysis of Price Charts Bar by Bar for the Serious Trader"
-    author: Al Brooks
-    edition: null
-    isbn: null
-    status: NOT_REGISTERED
-    file: null
-    sha256: null
-    locator_kind: null
-  - code: RG
-    title: "Trading Price Action Trading Ranges: Technical Analysis of Price Charts Bar by Bar for the Serious Trader"
-    author: Al Brooks
-    edition: null
-    isbn: null
-    status: NOT_REGISTERED
-    file: null
-    sha256: null
-    locator_kind: null
-  - code: RV
-    title: "Trading Price Action Reversals: Technical Analysis of Price Charts Bar by Bar for the Serious Trader"
-    author: Al Brooks
-    edition: null
-    isbn: null
-    status: NOT_REGISTERED
-    file: null
-    sha256: null
-    locator_kind: null
+- code: TR
+  title: Trading Price Action Trends（中文译本《价格行为交易之趋势篇》修订版）
+  author: Al Brooks
+  edition: 中文译本 PDF，修订版，2013-10
+  isbn: null
+  status: REGISTERED
+  file: 高级篇上+AL+Brooks《价格行为交易之趋势篇》(1)_20240506_185738.pdf
+  sha256: 139a727c317d02f93074d221296dca8dc66334aefe4d515d652b3977c26ad13d
+  locator_kind: page
+  language: zh
+  translator: 罗光海
+  note: 社区译本（新标志论坛赞助）；不是 Wiley 官方中文版。PDF 共 407 页，页脚印的页码与 PDF 物理页一致。译文保留了英文原书页码（如 P198）。
+- code: RG
+  title: Trading Price Action Trading Ranges（中文译本《价格行为交易之区间篇》最新版）
+  author: Al Brooks
+  edition: 中文译本 PDF，最新版，约 2014
+  isbn: null
+  status: REGISTERED
+  file: 高级篇中+AL+Brooks《价格行为交易之区间篇》_20240506_185739.pdf
+  sha256: 207b2df8c41b8be4ee308dc06fbe4b82e9cbf06a981893628078d7bf9ae72e29
+  locator_kind: page
+  language: zh
+  translator: null
+  note: 社区译本，每页带“正觉之光交易学堂”字样；扉页未署译者。PDF 共 437 页，页脚页码与 PDF 物理页一致。译文保留了英文原书页码（如 P34）。
+- code: RV
+  title: Trading Price Action Reversals（中文译本《价格行为交易之反转篇》最新版）
+  author: Al Brooks
+  edition: 中文译本 PDF，最新版，2014
+  isbn: null
+  status: REGISTERED
+  file: 高级篇下+AL+Brooks《价格行为交易之反转篇》_20240506_185933.pdf
+  sha256: a4a569714e1b95caecbafcaf283854575489cda911f2aec2a0195587b190c3c8
+  locator_kind: page
+  language: zh
+  translator: null
+  note: 社区译本，每页带“正觉之光交易学堂”字样；扉页未署译者，译序称三本书由同一译者完成。PDF 共 421 页，页脚页码比 PDF 物理页小 1。目录把第 10 章误印为“图 10”。
