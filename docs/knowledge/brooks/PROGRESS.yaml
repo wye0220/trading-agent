@@ -19,31 +19,35 @@ books:
     - id: P1
       title: 第一部分 价格行为（导论）
       pdf_pages: 70-87
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B1
     - id: '1'
       title: 价格行为的频谱：极端趋势到极端交易区间
       pdf_pages: 88-90
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B1
     - id: '2'
       title: 趋势棒、十字星棒和高潮
       pdf_pages: 91-104
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（6 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B1
     - id: '3'
       title: 突破、交易区间、测试和反转
       pdf_pages: 105-110
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B1
     - id: '4'
       title: 棒线基础：信号棒、入场棒、架构和K线形态
       pdf_pages: 111-116

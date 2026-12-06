@@ -129,6 +129,11 @@ def kb(tmp_path):
     (d / "PROGRESS.yaml").write_text(yaml.safe_dump(prog, allow_unicode=True), encoding="utf-8")
     (d / "SOURCE_INDEX.md").write_text((d / "SOURCE_INDEX.md").read_text(encoding="utf-8") + "\n| `ZZ` | 合成 |\n| `YY` | 合成 |\n",
                                        encoding="utf-8")
+    edit_yaml(d / "kb.yaml", lambda m: m.update(version="0.1.0"))     # 变更记录也换成合成的，不依赖真实条目
+    (d / "CHANGELOG.md").write_text("# 变更记录\n\n```yaml\n" + yaml.safe_dump(
+        {"version": "0.1.0", "date": "2026-12-06", "changes": [{"id": "FRAMEWORK", "kind": "STRUCTURAL"}],
+         "reason": "合成", "evidence": [{"kind": "STRUCTURAL", "ref": "tests"}]}, allow_unicode=True) + "```\n",
+                                    encoding="utf-8")
     write_jsonl(d / "KNOWLEDGE_BASE.jsonl", [UNIT])
     (d / "DECISION_RULES.yaml").write_text(yaml.safe_dump({"rules": RULES}, allow_unicode=True), encoding="utf-8")
     (d / "SETUPS.yaml").write_text(yaml.safe_dump({"setups": [SETUP]}, allow_unicode=True), encoding="utf-8")
