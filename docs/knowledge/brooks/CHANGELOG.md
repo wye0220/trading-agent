@@ -1127,3 +1127,19 @@ reason: 反转篇第二批：第一部分导论中段（反转架构的取舍）
 evidence:
   - {kind: SOURCE, ref: "RV PDF 16-26"}
 ```
+
+## 0.48.0 — RV-B03 反转篇第三批（第一部分导论后段：图例，PDF 27–37；第一部分导论完成）
+
+```yaml
+version: 0.48.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-008, kind: ADDED}
+  - {id: KU-REV-RV-009, kind: ADDED}
+  - {id: KU-STR-RV-002, kind: ADDED}
+  - {id: KU-RNG-RV-001, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第三批：第一部分导论后段（图例）；第一部分导论处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 27-37"}
+```
