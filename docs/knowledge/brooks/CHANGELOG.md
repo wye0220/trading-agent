@@ -363,3 +363,26 @@ reason: 蒸馏趋势篇第四部分导论和第 21 章（尖峰和通道趋势�
 evidence:
   - {kind: SOURCE, ref: "TR PDF 309-339"}
 ```
+
+## 0.11.0 — TR-B10 趋势篇第十批（第 22–23 章）
+
+```yaml
+version: 0.11.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-TR-007, kind: ADDED}
+  - {id: KU-EXT-TR-005, kind: ADDED}
+  - {id: KU-REV-TR-039, kind: ADDED}
+  - {id: KU-RNG-TR-011, kind: ADDED}
+  - {id: KU-REG-TR-008, kind: ADDED}
+  - {id: KU-TRC-TR-028, kind: ADDED}
+  - {id: KU-PSY-TR-013, kind: ADDED}
+  - {id: KU-RSK-TR-010, kind: ADDED}
+  - {id: KU-NTC-TR-006, kind: ADDED}
+  - {id: KU-ENT-TR-019, kind: ADDED}
+  - {id: KU-PSY-TR-014, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 22 章（趋势型交易区间日）和第 23 章（开盘起趋势和小幅回撤趋势）。原书钟点按太平洋时间换算为 ET。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 340-387"}
+```
