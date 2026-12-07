@@ -1177,3 +1177,21 @@ reason: 反转篇第五批：第 3 章前半（重要趋势反转）
 evidence:
   - {kind: SOURCE, ref: "RV PDF 47-58"}
 ```
+
+## 0.51.0 — RV-B06 反转篇第六批（第 3 章后半：重要趋势反转图例，PDF 59–71；第 3 章完成）
+
+```yaml
+version: 0.51.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-016, kind: ADDED}
+  - {id: KU-REV-RV-017, kind: ADDED}
+  - {id: KU-ENT-RV-003, kind: ADDED}
+  - {id: KU-STR-RV-004, kind: ADDED}
+  - {id: KU-REV-RV-018, kind: ADDED}
+  - {id: KU-ENT-RV-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第六批：第 3 章后半（重要趋势反转图例）；第 3 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 59-71"}
+```
