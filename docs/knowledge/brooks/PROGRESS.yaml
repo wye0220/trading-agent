@@ -604,10 +604,11 @@ books:
     - id: '5'
       title: 楔形和其他三推反转形态
       pdf_pages: 107-129
-      status: UNPROCESSED
+      status: IN_PROGRESS
       unparseable_items:
       - item: 图表图像（12 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B10
     - id: '6'
       title: 扩张三角形
       pdf_pages: 130-134

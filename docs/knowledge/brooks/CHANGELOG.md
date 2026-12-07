@@ -1249,3 +1249,21 @@ reason: 反转篇第九批：第 4 章最后部分（高潮反转图例）；第
 evidence:
   - {kind: SOURCE, ref: "RV PDF 96-106"}
 ```
+
+## 0.55.0 — RV-B10 反转篇第十批（第 5 章前半：楔形和其他三推反转形态，PDF 107–118）
+
+```yaml
+version: 0.55.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-026, kind: ADDED}
+  - {id: KU-REV-RV-027, kind: ADDED}
+  - {id: KU-REV-RV-028, kind: ADDED}
+  - {id: KU-FBO-RV-001, kind: ADDED}
+  - {id: KU-STR-RV-009, kind: ADDED}
+  - {id: KU-RNG-RV-003, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十批：第 5 章前半（楔形和其他三推反转形态）
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 107-118"}
+```
