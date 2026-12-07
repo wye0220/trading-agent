@@ -710,17 +710,19 @@ books:
     - id: '17'
       title: 与盘前相关的形态
       pdf_pages: 273-275
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B27
     - id: '18'
       title: 与昨天相关的形态：突破、突破回撤和失败的突破
       pdf_pages: 276-286
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（6 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B27
     - id: '19'
       title: 开盘形态和反转
       pdf_pages: 287-302
