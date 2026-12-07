@@ -1396,3 +1396,18 @@ reason: 反转篇第十七批：第 9 章后半（失败图例）；第 9 章处
 evidence:
   - {kind: SOURCE, ref: "RV PDF 178-191"}
 ```
+
+## 0.63.0 — RV-B18 反转篇第十八批（第 10 章：日线图上的巨量反转，PDF 192–194；第二部分导论，PDF 195–196；均完成）
+
+```yaml
+version: 0.63.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-038, kind: ADDED}
+  - {id: KU-LIQ-RV-006, kind: ADDED}
+  - {id: KU-RSK-RV-001, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十八批：第 10 章（日线巨量反转）与第二部分导论；两部分处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 192-196"}
+```
