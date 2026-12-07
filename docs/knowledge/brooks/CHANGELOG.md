@@ -1231,3 +1231,21 @@ reason: 反转篇第八批：第 4 章第二部分（高潮反转图例）
 evidence:
   - {kind: SOURCE, ref: "RV PDF 84-95"}
 ```
+
+## 0.54.0 — RV-B09 反转篇第九批（第 4 章最后部分：高潮反转图例，PDF 96–106；第 4 章完成）
+
+```yaml
+version: 0.54.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-023, kind: ADDED}
+  - {id: KU-REV-RV-024, kind: ADDED}
+  - {id: KU-PSY-RV-005, kind: ADDED}
+  - {id: KU-EXT-RV-003, kind: ADDED}
+  - {id: KU-STR-RV-008, kind: ADDED}
+  - {id: KU-REV-RV-025, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第九批：第 4 章最后部分（高潮反转图例）；第 4 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 96-106"}
+```
