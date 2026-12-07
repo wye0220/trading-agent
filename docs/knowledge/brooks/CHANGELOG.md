@@ -1411,3 +1411,22 @@ reason: 反转篇第十八批：第 10 章（日线巨量反转）与第二部�
 evidence:
   - {kind: SOURCE, ref: "RV PDF 192-196"}
 ```
+
+## 0.64.0 — RV-B19 反转篇第十九批（第 11 章：一天中的关键时刻，PDF 197–203；第 12 章：市场，PDF 204–205；均完成）
+
+```yaml
+version: 0.64.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RV-001, kind: ADDED}
+  - {id: KU-NTC-RV-002, kind: ADDED}
+  - {id: KU-RNG-RV-008, kind: ADDED}
+  - {id: KU-TRC-RV-009, kind: ADDED}
+  - {id: KU-POS-RV-002, kind: ADDED}
+  - {id: KU-NTC-RV-003, kind: ADDED}
+  - {id: KU-RSK-RV-002, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十九批：第 11 章（一天中的关键时刻）与第 12 章（市场）；两章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 197-205"}
+```
