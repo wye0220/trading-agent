@@ -1624,3 +1624,21 @@ reason: 第 20 章：缺口开盘；第四部分导论；第 21 章：详细的�
 evidence:
   - {kind: SOURCE, ref: "RV PDF 303-316"}
 ```
+
+## 0.76.0 — RV-B31 反转篇第三十一批（第 22 章：日线图、周线图和月线图，PDF 317–328；第 22 章完成）
+
+```yaml
+version: 0.76.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RV-010, kind: ADDED}
+  - {id: KU-PSY-RV-016, kind: ADDED}
+  - {id: KU-ENT-RV-017, kind: ADDED}
+  - {id: KU-LIQ-RV-009, kind: ADDED}
+  - {id: KU-PSY-RV-017, kind: ADDED}
+  - {id: KU-STR-RV-021, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 22 章：日线图、周线图和月线图（PDF 317–328），第 22 章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 317-328"}
+```
