@@ -1090,3 +1090,21 @@ reason: 区间篇第三十一批：第 31–32 章与作者简介；区间篇全
 evidence:
   - {kind: SOURCE, ref: "RG PDF 418-437"}
 ```
+
+## 0.46.0 — RV-B01 反转篇第一批（第一部分导论前段：趋势反转总论，PDF 4–15）
+
+```yaml
+version: 0.46.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-001, kind: ADDED}
+  - {id: KU-REV-RV-002, kind: ADDED}
+  - {id: KU-STR-RV-001, kind: ADDED}
+  - {id: KU-TRC-RV-001, kind: ADDED}
+  - {id: KU-PSY-RV-001, kind: ADDED}
+  - {id: KU-LIQ-RV-001, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第一批：第一部分导论前段（趋势反转总论）
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 4-15"}
+```
