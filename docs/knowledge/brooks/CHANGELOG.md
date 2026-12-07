@@ -1430,3 +1430,21 @@ reason: 反转篇第十九批：第 11 章（一天中的关键时刻）与第 1
 evidence:
   - {kind: SOURCE, ref: "RV PDF 197-205"}
 ```
+
+## 0.65.0 — RV-B20 反转篇第二十批（第 13 章：时间框架和图表类型，PDF 206–216；第 13 章完成）
+
+```yaml
+version: 0.65.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RV-003, kind: ADDED}
+  - {id: KU-STR-RV-014, kind: ADDED}
+  - {id: KU-ENT-RV-011, kind: ADDED}
+  - {id: KU-PSY-RV-009, kind: ADDED}
+  - {id: KU-POS-RV-003, kind: ADDED}
+  - {id: KU-REV-RV-039, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第二十批：第 13 章（时间框架和图表类型）；第 13 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 206-216"}
+```
