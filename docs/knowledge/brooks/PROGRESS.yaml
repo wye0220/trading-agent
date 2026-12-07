@@ -670,10 +670,11 @@ books:
     - id: '13'
       title: 时间框架和图表类型
       pdf_pages: 206-216
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（7 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B20
     - id: '14'
       title: 全球期货交易系统（Globex）、盘前、盘后和隔夜市场
       pdf_pages: 217-221
