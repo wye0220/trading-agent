@@ -636,11 +636,11 @@ books:
     - id: '9'
       title: 失败
       pdf_pages: 165-191
-      status: IN_PROGRESS
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（18 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
-      batch: RV-B16
+      batch: RV-B16,RV-B17
     - id: '10'
       title: 日线图上的巨量反转
       pdf_pages: 192-194

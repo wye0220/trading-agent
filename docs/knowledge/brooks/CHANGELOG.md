@@ -1374,3 +1374,25 @@ reason: 反转篇第十六批：第 9 章前半（失败）；第 9 章未完
 evidence:
   - {kind: SOURCE, ref: "RV PDF 165-177"}
 ```
+
+## 0.62.0 — RV-B17 反转篇第十七批（第 9 章后半：失败图例，PDF 178–191；第 9 章完成）
+
+```yaml
+version: 0.62.0
+date: 2026-12-06
+changes:
+  - {id: KU-RNG-RV-007, kind: ADDED}
+  - {id: KU-POS-RV-001, kind: ADDED}
+  - {id: KU-REV-RV-036, kind: ADDED}
+  - {id: KU-ENT-RV-010, kind: ADDED}
+  - {id: KU-REV-RV-037, kind: ADDED}
+  - {id: KU-PSY-RV-008, kind: ADDED}
+  - {id: KU-TRC-RV-008, kind: ADDED}
+  - {id: KU-LIQ-RV-005, kind: ADDED}
+  - {id: KU-STR-RV-013, kind: ADDED}
+  - {id: KU-EXT-RV-009, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十七批：第 9 章后半（失败图例）；第 9 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 178-191"}
+```
