@@ -1591,3 +1591,19 @@ reason: 第 19 章前半：开盘形态和反转（PDF 287–294），第 19 章
 evidence:
   - {kind: SOURCE, ref: "RV PDF 287-294"}
 ```
+
+## 0.74.0 — RV-B29 反转篇第二十九批（第 19 章后半：开盘形态和反转，PDF 295–302；第 19 章完成）
+
+```yaml
+version: 0.74.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RV-003, kind: ADDED}
+  - {id: KU-NTC-RV-009, kind: ADDED}
+  - {id: KU-ENT-RV-016, kind: ADDED}
+  - {id: KU-TRC-RV-011, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 19 章后半：开盘形态和反转（PDF 295–302），第 19 章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 295-302"}
+```
