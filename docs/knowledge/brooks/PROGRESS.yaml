@@ -520,11 +520,11 @@ books:
     - id: '28'
       title: 使用限价单入场
       pdf_pages: 373-395
-      status: IN_PROGRESS
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（5 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
-      batch: RG-B27
+      batch: RG-B27,RG-B28
     - id: '29'
       title: 保护性止损和跟踪止损
       pdf_pages: 396-411

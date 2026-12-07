@@ -1021,3 +1021,18 @@ reason: 区间篇第二十七批：第 28 章前半（限价单入场）；第 2
 evidence:
   - {kind: SOURCE, ref: "RG PDF 373-384"}
 ```
+
+## 0.42.0 — RG-B28 区间篇第二十八批（第 28 章后半：限价单入场范例，PDF 385–395）
+
+```yaml
+version: 0.42.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RG-029, kind: ADDED}
+  - {id: KU-ENT-RG-030, kind: ADDED}
+  - {id: KU-TRC-RG-023, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十八批：第 28 章后半（限价单入场范例）；第 28 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 385-395"}
+```
