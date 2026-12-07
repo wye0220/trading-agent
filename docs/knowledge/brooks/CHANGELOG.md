@@ -1574,3 +1574,20 @@ reason: 第 17 章：与盘前相关的形态；第 18 章：与昨天相关的�
 evidence:
   - {kind: SOURCE, ref: "RV PDF 273-286"}
 ```
+
+## 0.73.0 — RV-B28 反转篇第二十八批（第 19 章前半：开盘形态和反转，PDF 287–294；第 19 章未完成）
+
+```yaml
+version: 0.73.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RV-007, kind: ADDED}
+  - {id: KU-EXT-RV-014, kind: ADDED}
+  - {id: KU-STR-RV-020, kind: ADDED}
+  - {id: KU-REV-RV-045, kind: ADDED}
+  - {id: KU-AID-RV-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 19 章前半：开盘形态和反转（PDF 287–294），第 19 章未完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 287-294"}
+```

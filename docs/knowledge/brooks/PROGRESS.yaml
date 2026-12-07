@@ -726,10 +726,11 @@ books:
     - id: '19'
       title: 开盘形态和反转
       pdf_pages: 287-302
-      status: UNPROCESSED
+      status: IN_PROGRESS
       unparseable_items:
       - item: 图表图像（9 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B28
     - id: '20'
       title: 缺口开盘：反转和延续
       pdf_pages: 303-306
