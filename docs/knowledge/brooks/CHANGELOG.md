@@ -407,3 +407,28 @@ reason: 蒸馏趋势篇第 24 章（反转日）、第 25 章（趋势恢复日�
 evidence:
   - {kind: SOURCE, ref: "TR PDF 388-405"}
 ```
+
+## 0.13.0 — TR-B12 趋势篇第十二批（卷首与卷尾）
+
+```yaml
+version: 0.13.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-TR-011, kind: ADDED}
+  - {id: KU-NTC-TR-007, kind: ADDED}
+  - {id: KU-AID-TR-004, kind: ADDED}
+  - {id: KU-REV-TR-043, kind: ADDED}
+  - {id: KU-REG-TR-010, kind: ADDED}
+  - {id: KU-PSY-TR-016, kind: ADDED}
+  - {id: KU-REV-TR-044, kind: ADDED}
+  - {id: KU-ENT-TR-021, kind: ADDED}
+  - {id: KU-PSY-TR-017, kind: ADDED}
+  - {id: KU-STR-TR-021, kind: ADDED}
+  - {id: KU-BRK-TR-008, kind: ADDED}
+  - {id: KU-REV-TR-045, kind: ADDED}
+  - {id: KU-STR-TR-022, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇卷首（术语表、序言、强势征兆、K 线计数）。卷尾（PDF 第 406–407 页）只有作者简介、伙伴网站和省略的索引，没有交易知识，标为 PROCESSED、不出条目。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 6-407"}
+```
