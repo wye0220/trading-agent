@@ -880,3 +880,20 @@ reason: 区间篇第十九批：第 22 章前半（紧凑交易区间）；新�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 276-288"}
 ```
+
+## 0.34.0 — RG-B20 区间篇第二十批（第 22 章后半：紧凑交易区间范例，PDF 289–301）
+
+```yaml
+version: 0.34.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RG-007, kind: ADDED}
+  - {id: KU-PSY-RG-015, kind: ADDED}
+  - {id: KU-FBO-RG-013, kind: ADDED}
+  - {id: KU-TRC-RG-019, kind: ADDED}
+  - {id: KU-REV-RG-025, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十批：第 22 章后半（紧凑交易区间范例）；第 22 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 289-301"}
+```
