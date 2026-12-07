@@ -1353,3 +1353,24 @@ reason: 反转篇第十五批：第 8 章（双重顶和双重底回撤）；第
 evidence:
   - {kind: SOURCE, ref: "RV PDF 158-164"}
 ```
+
+## 0.61.0 — RV-B16 反转篇第十六批（第 9 章前半：失败，PDF 165–177）
+
+```yaml
+version: 0.61.0
+date: 2026-12-06
+changes:
+  - {id: KU-FBO-RV-004, kind: ADDED}
+  - {id: KU-TRC-RV-006, kind: ADDED}
+  - {id: KU-TRC-RV-007, kind: ADDED}
+  - {id: KU-FBO-RV-005, kind: ADDED}
+  - {id: KU-PSY-RV-007, kind: ADDED}
+  - {id: KU-EXT-RV-007, kind: ADDED}
+  - {id: KU-EXT-RV-008, kind: ADDED}
+  - {id: KU-RNG-RV-006, kind: ADDED}
+  - {id: KU-ENT-RV-009, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十六批：第 9 章前半（失败）；第 9 章未完
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 165-177"}
+```
