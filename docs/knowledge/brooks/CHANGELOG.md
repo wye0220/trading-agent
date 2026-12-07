@@ -1072,3 +1072,21 @@ reason: 区间篇第三十批：第 30 章获利了结和利润目标
 evidence:
   - {kind: SOURCE, ref: "RG PDF 412-417"}
 ```
+
+## 0.45.0 — RG-B31 区间篇第三十一批（第 31–32 章与作者简介，PDF 418–437；区间篇完成）
+
+```yaml
+version: 0.45.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RG-019, kind: ADDED}
+  - {id: KU-PSY-RG-020, kind: ADDED}
+  - {id: KU-REV-RG-030, kind: ADDED}
+  - {id: KU-EXT-RG-028, kind: ADDED}
+  - {id: KU-LIQ-RG-018, kind: ADDED}
+  - {id: KU-FBO-RG-017, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第三十一批：第 31–32 章与作者简介；区间篇全部处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 418-437"}
+```
