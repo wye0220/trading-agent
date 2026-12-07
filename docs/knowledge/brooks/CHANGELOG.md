@@ -1300,3 +1300,21 @@ reason: 反转篇第十二批：第 6 章（扩张三角形）；第 6 章处理
 evidence:
   - {kind: SOURCE, ref: "RV PDF 130-134"}
 ```
+
+## 0.58.0 — RV-B13 反转篇第十三批（第 7 章前半：最终旗形，PDF 135–146）
+
+```yaml
+version: 0.58.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-031, kind: ADDED}
+  - {id: KU-REV-RV-032, kind: ADDED}
+  - {id: KU-EXT-RV-006, kind: ADDED}
+  - {id: KU-FBO-RV-003, kind: ADDED}
+  - {id: KU-ENT-RV-006, kind: ADDED}
+  - {id: KU-TRC-RV-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十三批：第 7 章前半（最终旗形）
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 135-146"}
+```
