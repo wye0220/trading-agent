@@ -541,3 +541,30 @@ reason: 区间篇第三批：第 3 章初始突破、第 4 章现有强趋势中
 evidence:
   - {kind: SOURCE, ref: "RG PDF 41-54"}
 ```
+
+## 0.18.0 — RG-B4 区间篇第四批（第 5 章：失败的突破、突破回撤与突破测试）
+
+```yaml
+version: 0.18.0
+date: 2026-12-06
+changes:
+  - {id: KU-BRK-RG-009, kind: ADDED}
+  - {id: KU-BRK-RG-010, kind: ADDED}
+  - {id: KU-FBO-RG-005, kind: ADDED}
+  - {id: KU-TRC-RG-005, kind: ADDED}
+  - {id: KU-REG-RG-003, kind: ADDED}
+  - {id: KU-RSK-RG-002, kind: ADDED}
+  - {id: KU-REV-RG-006, kind: ADDED}
+  - {id: KU-FBO-RG-006, kind: ADDED}
+  - {id: KU-AID-RG-001, kind: ADDED}
+  - {id: KU-REV-RG-007, kind: ADDED}
+  - {id: KU-REV-RG-008, kind: ADDED}
+  - {id: KU-NTC-RG-003, kind: ADDED}
+  - {id: R-SET-017, kind: ADDED}
+  - {id: R-SET-018, kind: ADDED}
+  - {id: S-005, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第四批：第 5 章失败的突破、突破回撤与突破测试；新增突破回撤 Setup S-005
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 55-70"}
+```
