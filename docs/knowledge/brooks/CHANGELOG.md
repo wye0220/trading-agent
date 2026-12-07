@@ -1054,3 +1054,21 @@ reason: 区间篇第二十九批：第 29 章保护性止损和跟踪止损
 evidence:
   - {kind: SOURCE, ref: "RG PDF 396-411"}
 ```
+
+## 0.44.0 — RG-B30 区间篇第三十批（第 30 章：获利了结和利润目标）
+
+```yaml
+version: 0.44.0
+date: 2026-12-06
+changes:
+  - {id: KU-LIQ-RG-017, kind: ADDED}
+  - {id: KU-EXT-RG-026, kind: ADDED}
+  - {id: KU-EXT-RG-027, kind: ADDED}
+  - {id: KU-RSK-RG-017, kind: ADDED}
+  - {id: KU-TRC-RG-024, kind: ADDED}
+  - {id: KU-RSK-RG-018, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第三十批：第 30 章获利了结和利润目标
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 412-417"}
+```
