@@ -897,3 +897,20 @@ reason: 区间篇第二十批：第 22 章后半（紧凑交易区间范例）�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 289-301"}
 ```
+
+## 0.35.0 — RG-B21 区间篇第二十一批（第 23 章：三角形；第五部分导论）
+
+```yaml
+version: 0.35.0
+date: 2026-12-06
+changes:
+  - {id: KU-RNG-RG-016, kind: ADDED}
+  - {id: KU-REV-RG-026, kind: ADDED}
+  - {id: KU-FBO-RG-014, kind: ADDED}
+  - {id: KU-TRC-RG-020, kind: ADDED}
+  - {id: KU-POS-RG-002, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十一批：第 23 章三角形、第五部分导论
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 302-307"}
+```
