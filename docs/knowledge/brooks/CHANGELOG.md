@@ -703,3 +703,21 @@ reason: 区间篇第十批：第 13 章 20 缺口棒、第 14 章第一均线缺
 evidence:
   - {kind: SOURCE, ref: "RG PDF 159-167"}
 ```
+
+## 0.25.0 — RG-B11 区间篇第十一批（第 15 章：关键转折时间；第 16 章：腿形计数）
+
+```yaml
+version: 0.25.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RG-006, kind: ADDED}
+  - {id: KU-LIQ-RG-010, kind: ADDED}
+  - {id: KU-RNG-RG-006, kind: ADDED}
+  - {id: KU-STR-RG-008, kind: ADDED}
+  - {id: KU-REV-RG-018, kind: ADDED}
+  - {id: KU-BRK-RG-013, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十一批：第 15 章关键转折时间、第 16 章腿形计数
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 168-176"}
+```
