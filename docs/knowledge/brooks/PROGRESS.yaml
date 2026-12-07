@@ -544,21 +544,24 @@ books:
     - id: '31'
       title: 交易的逐步入场和逐步出场策略
       pdf_pages: 418-434
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（8 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B31
     - id: '32'
       title: 被套入和套出交易
       pdf_pages: 435-436
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（1 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B31
     - id: end
       title: 作者简介
       pdf_pages: 437-437
-      status: UNPROCESSED
+      status: PROCESSED
+      batch: RG-B31
   RV:
     chapters:
     - id: P1
