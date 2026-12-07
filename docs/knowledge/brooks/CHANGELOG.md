@@ -615,3 +615,23 @@ reason: 区间篇第六批：第二部分导论（支撑和阻力）、第 7 章
 evidence:
   - {kind: SOURCE, ref: "RG PDF 88-107"}
 ```
+
+## 0.21.0 — RG-B7 区间篇第七批（第 8–10 章：缺口和区间的测量运动、失败反转的信号棒、其他磁力位）
+
+```yaml
+version: 0.21.0
+date: 2026-12-06
+changes:
+  - {id: KU-EXT-RG-010, kind: ADDED}
+  - {id: KU-EXT-RG-011, kind: ADDED}
+  - {id: KU-REV-RG-014, kind: ADDED}
+  - {id: KU-LIQ-RG-006, kind: ADDED}
+  - {id: KU-PSY-RG-006, kind: ADDED}
+  - {id: KU-LIQ-RG-007, kind: ADDED}
+  - {id: KU-LIQ-RG-008, kind: ADDED}
+  - {id: KU-LIQ-RG-009, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第七批：第 8–10 章缺口和区间的测量运动、失败反转的信号棒、其他磁力位
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 108-118"}
+```
