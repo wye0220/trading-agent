@@ -386,3 +386,24 @@ reason: 蒸馏趋势篇第 22 章（趋势型交易区间日）和第 23 章（�
 evidence:
   - {kind: SOURCE, ref: "TR PDF 340-387"}
 ```
+
+## 0.12.0 — TR-B11 趋势篇第十一批（第 24–26 章）
+
+```yaml
+version: 0.12.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-TR-040, kind: ADDED}
+  - {id: KU-PSY-TR-015, kind: ADDED}
+  - {id: KU-REG-TR-009, kind: ADDED}
+  - {id: KU-FBO-TR-003, kind: ADDED}
+  - {id: KU-TRC-TR-029, kind: ADDED}
+  - {id: KU-TRC-TR-030, kind: ADDED}
+  - {id: KU-REV-TR-041, kind: ADDED}
+  - {id: KU-REV-TR-042, kind: ADDED}
+  - {id: KU-ENT-TR-020, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 蒸馏趋势篇第 24 章（反转日）、第 25 章（趋势恢复日）和第 26 章（台阶形态）。原书钟点按太平洋时间换算为 ET；逆势限价逐步加仓按已定的严格版本不采用。全部 UNVALIDATED。
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 388-405"}
+```

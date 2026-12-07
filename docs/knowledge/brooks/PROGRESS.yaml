@@ -231,24 +231,27 @@ books:
     - id: '24'
       title: 反转日
       pdf_pages: 388-393
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B11
     - id: '25'
       title: 趋势恢复日
       pdf_pages: 394-400
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（4 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B11
     - id: '26'
       title: 台阶形态：宽通道趋势
       pdf_pages: 401-405
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: TR-B11
     - id: end
       title: 作者简介与网站简介
       pdf_pages: 406-407
