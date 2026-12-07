@@ -1285,3 +1285,18 @@ reason: 反转篇第十一批：第 5 章后半（楔形图例）；第 5 章处
 evidence:
   - {kind: SOURCE, ref: "RV PDF 119-129"}
 ```
+
+## 0.57.0 — RV-B12 反转篇第十二批（第 6 章：扩张三角形，PDF 130–134；第 6 章完成）
+
+```yaml
+version: 0.57.0
+date: 2026-12-06
+changes:
+  - {id: KU-RNG-RV-004, kind: ADDED}
+  - {id: KU-EXT-RV-005, kind: ADDED}
+  - {id: KU-REV-RV-030, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十二批：第 6 章（扩张三角形）；第 6 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 130-134"}
+```
