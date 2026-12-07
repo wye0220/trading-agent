@@ -588,11 +588,11 @@ books:
     - id: '3'
       title: 重要趋势反转
       pdf_pages: 47-71
-      status: IN_PROGRESS
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（8 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
-      batch: RV-B05
+      batch: RV-B05,RV-B06
     - id: '4'
       title: 高潮反转：尖峰之后出现反向尖峰
       pdf_pages: 72-106
