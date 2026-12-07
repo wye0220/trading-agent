@@ -1213,3 +1213,21 @@ reason: 反转篇第七批：第 4 章第一部分（高潮反转）
 evidence:
   - {kind: SOURCE, ref: "RV PDF 72-83"}
 ```
+
+## 0.53.0 — RV-B08 反转篇第八批（第 4 章第二部分：高潮反转图例，PDF 84–95）
+
+```yaml
+version: 0.53.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-021, kind: ADDED}
+  - {id: KU-RNG-RV-002, kind: ADDED}
+  - {id: KU-TRC-RV-003, kind: ADDED}
+  - {id: KU-REV-RV-022, kind: ADDED}
+  - {id: KU-STR-RV-007, kind: ADDED}
+  - {id: KU-PSY-RV-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第八批：第 4 章第二部分（高潮反转图例）
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 84-95"}
+```
