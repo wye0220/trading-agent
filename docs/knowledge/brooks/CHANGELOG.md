@@ -568,3 +568,24 @@ reason: 区间篇第四批：第 5 章失败的突破、突破回撤与突破测
 evidence:
   - {kind: SOURCE, ref: "RG PDF 55-70"}
 ```
+
+## 0.19.0 — RG-B5 区间篇第五批（第 6 章：缺口）
+
+```yaml
+version: 0.19.0
+date: 2026-12-06
+changes:
+  - {id: KU-BRK-RG-011, kind: ADDED}
+  - {id: KU-EXT-RG-006, kind: ADDED}
+  - {id: KU-EXT-RG-007, kind: ADDED}
+  - {id: KU-BRK-RG-012, kind: ADDED}
+  - {id: KU-REV-RG-009, kind: ADDED}
+  - {id: KU-REV-RG-010, kind: ADDED}
+  - {id: KU-LIQ-RG-002, kind: ADDED}
+  - {id: KU-ENT-RG-006, kind: ADDED}
+  - {id: KU-STR-RG-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第五批：第 6 章缺口
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 71-87"}
+```
