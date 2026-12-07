@@ -1036,3 +1036,21 @@ reason: 区间篇第二十八批：第 28 章后半（限价单入场范例）�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 385-395"}
 ```
+
+## 0.43.0 — RG-B29 区间篇第二十九批（第 29 章：保护性止损和跟踪止损）
+
+```yaml
+version: 0.43.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RG-014, kind: ADDED}
+  - {id: KU-EXT-RG-023, kind: ADDED}
+  - {id: KU-EXT-RG-024, kind: ADDED}
+  - {id: KU-RSK-RG-015, kind: ADDED}
+  - {id: KU-RSK-RG-016, kind: ADDED}
+  - {id: KU-EXT-RG-025, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十九批：第 29 章保护性止损和跟踪止损
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 396-411"}
+```
