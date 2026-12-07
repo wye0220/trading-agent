@@ -2860,3 +2860,51 @@ rules:
     evidence: []
   units:
   - KU-STR-RG-011
+- id: R-RISK-004
+  version: 1
+  name: 交易者方程不为正：不交易
+  objective: 胜率 × 回报必须大于败率 × 风险；不满足时拒绝入场。
+  layer: RISK
+  priority: 10
+  required_inputs:
+  - est_win_prob
+  - stop_ticks
+  - target_ticks
+  context: est_win_prob：按作者口径登记的胜率估计（0–1；不确定 0.5、信心较足 0.6、大回报低概率 0.4）；stop_ticks、target_ticks：计划止损与目标距离（跳）。条件 p×目标 ≤ (1−p)×止损 等价写成 p×(目标+止损) ≤ 止损。
+  preconditions: []
+  trigger:
+  - est_win_prob * (target_ticks + stop_ticks) <= stop_ticks
+  action: FORBID_ALL
+  invalidation:
+  - 止损、目标或胜率估计在入场后被改动（另由纪律规则处理）
+  exceptions: []
+  risk: 胜率是主观估计；用户高估胜率时本规则失效，所以胜率口径由知识单元 KU-ENT-RG-025 约束，回测阶段用 Setup 统计替代。
+  expected_outcome: 交易者方程不为正的计划被拒绝。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '25'
+      locator:
+        kind: page
+        value: '327'
+      orig_page: P230
+      quote: 要想选择一笔交易，你必须相信交易者方程是有利的：胜率乘以回报的积必须要大于败率乘以风险的积。
+    - book: RG
+      chapter: '25'
+      locator:
+        kind: page
+        value: '327'
+      orig_page: P230
+      quote: 一般而言，如果你不确信，那么就假定胜率和败率都是 50%，如果你自信地认为信号看起来不错，那么就假定胜率为 60%，败率为 40%。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-RSK-RG-009
+  - KU-RSK-RG-010
