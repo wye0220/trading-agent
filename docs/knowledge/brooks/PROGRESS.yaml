@@ -433,19 +433,21 @@ books:
     - id: '19'
       title: 决斗线：向趋势线的楔形回撤
       pdf_pages: 224-227
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B15
     - id: '20'
       title: “反转”形态：双重顶和双重底，头肩顶和头肩底
       pdf_pages: 228-232
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
       - item: PDF 第 232 页
         reason: 没有可抽取的文字（空白页或整页图像）
+      batch: RG-B15
     - id: P4
       title: 第四部分 交易区间（导论）
       pdf_pages: 233-266

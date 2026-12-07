@@ -784,3 +784,20 @@ reason: 区间篇第十四批：第 18 章楔形和其他三推回撤；新增 S
 evidence:
   - {kind: SOURCE, ref: "RG PDF 214-223"}
 ```
+
+## 0.29.0 — RG-B15 区间篇第十五批（第 19 章：决斗线；第 20 章：双重顶底与头肩形态）
+
+```yaml
+version: 0.29.0
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-RG-016, kind: ADDED}
+  - {id: KU-REV-RG-022, kind: ADDED}
+  - {id: KU-TRC-RG-017, kind: ADDED}
+  - {id: KU-BRK-RG-014, kind: ADDED}
+  - {id: KU-LIQ-RG-013, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十五批：第 19 章决斗线、第 20 章双重顶底与头肩形态
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 224-232"}
+```
