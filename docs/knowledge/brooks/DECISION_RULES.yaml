@@ -2744,3 +2744,119 @@ rules:
   - KU-ENT-RG-020
   - KU-FBO-RG-011
   - KU-STR-RG-010
+- id: R-CTX-012
+  version: 1
+  name: 均线附近的区间、棒线大部分在均线下方：不做多
+  objective: 均线附近形成交易区间时，棒线大部分在均线下方，决不准备买进。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - range_near_ema
+  - share_bars_below_ema
+  context: range_near_ema：区间是否位于均线附近；share_bars_below_ema：区间内收盘在均线下方的棒线比例（0–1）。均由 Python 用收线数据算出，定义待回测。
+  preconditions: []
+  trigger:
+  - range_near_ema and share_bars_below_ema > thr.ema_side_majority
+  action: FORBID_LONG
+  invalidation:
+  - 区间突破、市场离开均线附近
+  - 棒线分布翻到均线另一侧
+  exceptions:
+  - 强趋势中向均线回撤里的高点 2／低点 2（顺势二次入场）由 Setup 规则处理，但仍受本禁止约束
+  risk: 比例门槛待回测；区间判定滞后，可能错过区间刚形成时的信号。
+  expected_outcome: 均线附近的区间里不逆着棒线所在一侧交易。
+  thresholds:
+    ema_side_majority:
+      value: 0.5
+      unit: 比例
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '22'
+        locator:
+          kind: page
+          value: '284'
+        orig_page: P203
+        quote: 一条非常好的规则是，如果有一段交易区间正在形成，而且它位于均线附近，那么，如果棒线大部分位于均线下方，就决不要准备买进，如果棒线大部分位于均线上方，就决不要准备卖空。
+      candidates:
+      - 0.5
+      - 0.6
+      - 0.67
+      note: 作者说“大部分”；取 > 0.5，待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '22'
+      locator:
+        kind: page
+        value: '284'
+      orig_page: P203
+      quote: 一条非常好的规则是，如果有一段交易区间正在形成，而且它位于均线附近，那么，如果棒线大部分位于均线下方，就决不要准备买进，如果棒线大部分位于均线上方，就决不要准备卖空。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-STR-RG-011
+- id: R-CTX-013
+  version: 1
+  name: 均线附近的区间、棒线大部分在均线上方：不做空
+  objective: 均线附近形成交易区间时，棒线大部分在均线上方，决不准备卖空。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - range_near_ema
+  - share_bars_above_ema
+  context: range_near_ema：区间是否位于均线附近；share_bars_above_ema：区间内收盘在均线上方的棒线比例（0–1）。均由 Python 用收线数据算出，定义待回测。
+  preconditions: []
+  trigger:
+  - range_near_ema and share_bars_above_ema > thr.ema_side_majority
+  action: FORBID_SHORT
+  invalidation:
+  - 区间突破、市场离开均线附近
+  - 棒线分布翻到均线另一侧
+  exceptions:
+  - 强趋势中向均线回撤里的高点 2／低点 2（顺势二次入场）由 Setup 规则处理，但仍受本禁止约束
+  risk: 比例门槛待回测；区间判定滞后，可能错过区间刚形成时的信号。
+  expected_outcome: 均线附近的区间里不逆着棒线所在一侧交易。
+  thresholds:
+    ema_side_majority:
+      value: 0.5
+      unit: 比例
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '22'
+        locator:
+          kind: page
+          value: '284'
+        orig_page: P203
+        quote: 一条非常好的规则是，如果有一段交易区间正在形成，而且它位于均线附近，那么，如果棒线大部分位于均线下方，就决不要准备买进，如果棒线大部分位于均线上方，就决不要准备卖空。
+      candidates:
+      - 0.5
+      - 0.6
+      - 0.67
+      note: 作者说“大部分”；取 > 0.5，待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '22'
+      locator:
+        kind: page
+        value: '284'
+      orig_page: P203
+      quote: 一条非常好的规则是，如果有一段交易区间正在形成，而且它位于均线附近，那么，如果棒线大部分位于均线下方，就决不要准备买进，如果棒线大部分位于均线上方，就决不要准备卖空。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-STR-RG-011
