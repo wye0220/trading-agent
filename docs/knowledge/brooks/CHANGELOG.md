@@ -1538,3 +1538,21 @@ reason: 第三部分导论前半：第一小时（开盘区间）（PDF 254–26
 evidence:
   - {kind: SOURCE, ref: "RV PDF 254-263"}
 ```
+
+## 0.71.0 — RV-B26 反转篇第二十六批（第三部分导论后半：第一小时（开盘区间），PDF 264–272；第三部分导论完成）
+
+```yaml
+version: 0.71.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-RV-013, kind: ADDED}
+  - {id: KU-STR-RV-017, kind: ADDED}
+  - {id: KU-REV-RV-043, kind: ADDED}
+  - {id: KU-ENT-RV-014, kind: ADDED}
+  - {id: KU-PSY-RV-014, kind: ADDED}
+  - {id: KU-NTC-RV-007, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第三部分导论后半：第一小时（开盘区间）（PDF 264–272），第三部分导论完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 264-272"}
+```
