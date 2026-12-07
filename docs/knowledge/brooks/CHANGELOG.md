@@ -432,3 +432,26 @@ reason: 蒸馏趋势篇卷首（术语表、序言、强势征兆、K 线计数�
 evidence:
   - {kind: SOURCE, ref: "TR PDF 6-407"}
 ```
+
+## 0.14.0 — TR-S1 趋势篇 Setup 批（四个顺势 Setup）
+
+```yaml
+version: 0.14.0
+date: 2026-12-06
+changes:
+  - {id: R-SET-009, kind: ADDED}
+  - {id: R-SET-010, kind: ADDED}
+  - {id: R-SET-011, kind: ADDED}
+  - {id: R-SET-012, kind: ADDED}
+  - {id: R-SET-013, kind: ADDED}
+  - {id: R-SET-014, kind: ADDED}
+  - {id: R-SET-015, kind: ADDED}
+  - {id: R-SET-016, kind: ADDED}
+  - {id: S-001, kind: ADDED}
+  - {id: S-002, kind: ADDED}
+  - {id: S-003, kind: ADDED}
+  - {id: S-004, kind: ADDED}
+reason: 趋势篇 12 批没有建 Setup，按 6.1 补一批：从已有条目里挑原书讲得最具体的四个顺势架构，配入场规则和测试用例；全部 UNVALIDATED，回测 NOT_RUN
+evidence:
+  - {kind: SOURCE, ref: "TR PDF 60-372"}
+```

@@ -35,7 +35,7 @@
 
 ## 6. 逐章蒸馏（每批一个 PR）
 
-- [ ] 6.1 *Trends*：按章分批写知识单元、规则、Setup 和测试用例，每批更新台账和变更记录，`knowledge validate` 通过后提 PR；每批列出 3 条以上供用户抽查出处的条目
+- [x] 6.1 *Trends*：按章分批写知识单元、规则、Setup 和测试用例，每批更新台账和变更记录，`knowledge validate` 通过后提 PR；每批列出 3 条以上供用户抽查出处的条目
 - [ ] 6.2 *Trading Ranges*：同 6.1
 - [ ] 6.3 *Reversals*：同 6.1
 - [ ] 6.4 确认三本书所有章节都是 `PROCESSED` 或带原因的 `UNPARSEABLE`；`knowledge validate` 通过
