@@ -1448,3 +1448,19 @@ reason: 反转篇第二十批：第 13 章（时间框架和图表类型）；�
 evidence:
   - {kind: SOURCE, ref: "RV PDF 206-216"}
 ```
+
+## 0.66.0 — RV-B21 反转篇第二十一批（第 14 章：全球期货交易系统、盘前、盘后和隔夜市场，PDF 217–221；第 14 章完成）
+
+```yaml
+version: 0.66.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RV-004, kind: ADDED}
+  - {id: KU-REV-RV-040, kind: ADDED}
+  - {id: KU-STR-RV-015, kind: ADDED}
+  - {id: KU-EXT-RV-010, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 14 章：全球期货交易系统、盘前、盘后和隔夜市场（PDF 217–221），第 14 章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 217-221"}
+```
