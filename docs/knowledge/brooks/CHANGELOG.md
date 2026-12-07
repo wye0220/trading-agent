@@ -1607,3 +1607,20 @@ reason: 第 19 章后半：开盘形态和反转（PDF 295–302），第 19 章
 evidence:
   - {kind: SOURCE, ref: "RV PDF 295-302"}
 ```
+
+## 0.75.0 — RV-B30 反转篇第三十批（第 20 章：缺口开盘；第四部分导论；第 21 章：详细的日内交易示例，PDF 303–316；三部分完成）
+
+```yaml
+version: 0.75.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RV-004, kind: ADDED}
+  - {id: KU-EXT-RV-015, kind: ADDED}
+  - {id: KU-PSY-RV-015, kind: ADDED}
+  - {id: KU-POS-RV-005, kind: ADDED}
+  - {id: KU-REV-RV-046, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 20 章：缺口开盘；第四部分导论；第 21 章：详细的日内交易示例（PDF 303–316），三部分完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 303-316"}
+```
