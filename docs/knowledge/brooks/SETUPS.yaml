@@ -849,3 +849,173 @@ setups:
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
     evidence: []
+- id: S-006
+  version: 1
+  name: 第一均线缺口棒
+  category: TREND_CONTINUATION
+  market_context: 强趋势（常先有 20 缺口棒和一次或多次均线测试），回撤第一次出现整根棒线完全位于均线另一侧的棒（多头：高点低于均线）。之前没有高潮或强趋势反转，趋势没有横盘成区间。
+  setup_conditions:
+  - 趋势状态为强多头（强空头）
+  - 这是该趋势中的第一根均线缺口棒
+  - 同一架构的入场次数不超过 thr.max_attempts
+  - 之前没有买进（卖出）高潮，也没有强趋势反转（KU-REV-RG-017、KU-REV-RG-016）
+  - 趋势横盘的根数小于 thr.max_sideways_bars
+  entry_zone: 均线另一侧的第一根缺口棒及随后一两根。
+  entry_trigger: 在前一根高点上方 thr.entry_offset_ticks 挂止损买单（空头镜像）；未触发则随每根新棒移到刚收盘那根的极点外 1 跳，直到成交或架构失效。
+  entry_price_calc: 触发棒前一根的高点 + 1 跳（做空：前一根低点 − 1 跳），以整数 tick 计。
+  stop_loss_calc: 初始止损在信号棒另一端外 1 跳；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只朝有利方向移动。
+  take_profit_calc: 第一目标为测试趋势极点（KU-EXT-RG-012）；首次了结不早于 thr.first_exit_r，强趋势中不早于 thr.strong_trend_first_exit_r（KU-EXT-TR-003）；部分仓位做波段。止损距离不得大于目标距离（R-RISK-001）。
+  trailing_stop_rules:
+  - 入场棒是趋势棒才把止损移到入场棒外 1 跳，小棒不收紧（KU-RSK-RG-003）。
+  - 测试极点后若反转，预期至少两条腿的调整，剩余仓位在最近回撤极点外 1 跳保护（KU-RSK-TR-009）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出；纸面评测固定 1 手、按研究风险单位计 R。不采用书中均线下方逐步加仓的做法。
+  invalidation:
+  - 之前已有强趋势反转（缺口棒属于旧趋势）
+  - 之前出现高潮
+  - 趋势横盘达到 thr.max_sideways_bars
+  - 总在场内方向翻转（R-CTX-006／007）
+  reentry_conditions:
+  - 第一次入场止损后，出现二次入场信号时可再入场一次（总次数受 thr.max_attempts 限制）
+  - 两次都失败后不再按本架构入场，市场很可能是反向通道或新趋势
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-019
+  - R-SET-020
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 准备在第一缺口棒做反向操作（在多头趋势中，如果高点低于指数均线，就在前一棒高点上方 1 个跳动处买进）。
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+      note: 头两次失败就不做第三次
+    max_sideways_bars:
+      value: 20
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '162'
+        orig_page: P132
+        quote: 棒 17 是低于均线的第一缺口棒，但多头趋势已经演变为交易
+      candidates:
+      - 20
+      - 30
+      note: 作者例子是横盘 20–30 根后第一缺口棒不再可靠；取 20 待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '14'
+      locator:
+        kind: page
+        value: '164'
+      orig_page: P133
+      quote: 如果出现一轮强趋势，而且这是该趋势中的第一条均线缺口棒，那么接下来市场通常会测试趋势极点。
+    - book: RG
+      chapter: '13'
+      locator:
+        kind: page
+        value: '159'
+      orig_page: P129-130
+      quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+    - book: RG
+      chapter: '13'
+      locator:
+        kind: page
+        value: '159'
+      orig_page: P129-130
+      quote: 但是，如果第一均线缺口棒形成于一个强趋势反转之后，那么它很可能失败，因为趋势现在已经反转，那个缺口棒是前一趋势的一个架构，而前一趋势已经结束。
+  quant_features:
+  - feature: first_ma_gap_bar
+    definition: 本趋势中第一根高点低于 EMA20（多头）或低点高于 EMA20（空头）的棒
+    basis: AUTHOR_STATED
+  - feature: ma_gap_attempt
+    definition: 同一均线缺口棒架构的第几次入场（1 起）
+    basis: AUTHOR_STATED
+  - feature: after_strong_reversal
+    definition: 缺口棒之前是否已出现强趋势反转（如强逆势尖峰加坚持到底、总在场内翻转），判定门槛待回测
+    basis: PARAMETER_TO_TEST
+  - feature: sideways_bars
+    definition: 趋势进入横盘以来的根数（如价格在一个不超过近期平均棒幅若干倍的区间内），定义待回测
+    basis: PARAMETER_TO_TEST
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - STRONG_BULL
+    - STRONG_BEAR
+    notes: EMA20 只用收线数据；“第一根”按趋势起点重置；按之前是否有 20 缺口棒分组；同一根内止损与目标先后不明按止损。
+  units:
+  - KU-ENT-RG-014
+  - KU-ENT-RG-013
+  - KU-REV-RG-017
+  - KU-ENT-RG-015
+  - KU-ENT-RG-006
+  - KU-ENT-RG-011
+  - KU-RSK-RG-003
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
