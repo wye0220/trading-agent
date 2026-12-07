@@ -2032,3 +2032,99 @@ rules:
   - KU-RNG-TR-009
   strategy_spec_refs:
   - strategy-spec#4.13
+- id: R-CTX-010
+  version: 1
+  name: 仍在较大区间内时，不在多头尖峰顶部追买
+  objective: 区间里的尖峰多是对区间边界的测试；当前价仍在左侧 20–30 根前的极点之内时，只在回撤入场，不在尖峰末端的大趋势棒收盘追。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - spike_chase_long
+  - inside_larger_range
+  context: 强多头尖峰，但当前价仍低于左侧 20–30 根前的高点。
+  preconditions: []
+  trigger:
+  - spike_chase_long and inside_larger_range
+  action: FORBID_LONG
+  invalidation:
+  - 当前价已越过左侧极点，市场形成明确趋势
+  exceptions:
+  - 回撤处的顺势入场不受本条限制
+  risk: 区间顶部追多常被反转套住，止损在尖峰底部，距离大。
+  expected_outcome: 禁止在区间内的尖峰末端追价；回撤入场不受影响。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: P1
+      locator:
+        kind: page
+        value: '7'
+      orig_page: P36
+      quote: 如果看到当前突破仍然低于 20 或 30 棒之前的高点，那么市场可能仍处于交易区间中。
+    - book: RG
+      chapter: P1
+      locator:
+        kind: page
+        value: '4'
+      orig_page: P34
+      quote: 明智的交易者们不会在屏幕顶部附近的强多头趋势棒收盘买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-RNG-RG-001
+  - KU-ENT-RG-002
+- id: R-CTX-011
+  version: 1
+  name: 仍在较大区间内时，不在空头尖峰底部追空
+  objective: 区间里的尖峰多是对区间边界的测试；当前价仍在左侧 20–30 根前的极点之内时，只在回撤入场，不在尖峰末端的大趋势棒收盘追。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - spike_chase_short
+  - inside_larger_range
+  context: 强空头尖峰，但当前价仍高于左侧 20–30 根前的低点。
+  preconditions: []
+  trigger:
+  - spike_chase_short and inside_larger_range
+  action: FORBID_SHORT
+  invalidation:
+  - 当前价已越过左侧极点，市场形成明确趋势
+  exceptions:
+  - 回撤处的顺势入场不受本条限制
+  risk: 区间顶部追多常被反转套住，止损在尖峰底部，距离大。
+  expected_outcome: 禁止在区间内的尖峰末端追价；回撤入场不受影响。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: P1
+      locator:
+        kind: page
+        value: '7'
+      orig_page: P36
+      quote: 如果看到当前突破仍然低于 20 或 30 棒之前的高点，那么市场可能仍处于交易区间中。
+    - book: RG
+      chapter: P1
+      locator:
+        kind: page
+        value: '4'
+      orig_page: P34
+      quote: 明智的交易者们不会在屏幕顶部附近的强多头趋势棒收盘买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-RNG-RG-001
+  - KU-ENT-RG-002

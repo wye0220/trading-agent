@@ -455,3 +455,37 @@ reason: 趋势篇 12 批没有建 Setup，按 6.1 补一批：从已有条目里
 evidence:
   - {kind: SOURCE, ref: "TR PDF 60-372"}
 ```
+
+## 0.15.0 — RG-B1 区间篇第一批（第一部分导论与第 1 章）
+
+```yaml
+version: 0.15.0
+date: 2026-12-06
+changes:
+  - {id: KU-BRK-RG-001, kind: ADDED}
+  - {id: KU-BRK-RG-002, kind: ADDED}
+  - {id: KU-RNG-RG-001, kind: ADDED}
+  - {id: KU-PSY-RG-001, kind: ADDED}
+  - {id: KU-FBO-RG-001, kind: ADDED}
+  - {id: KU-STR-RG-001, kind: ADDED}
+  - {id: KU-TRC-RG-001, kind: ADDED}
+  - {id: KU-REV-RG-001, kind: ADDED}
+  - {id: KU-REG-RG-001, kind: ADDED}
+  - {id: KU-BRK-RG-003, kind: ADDED}
+  - {id: KU-BRK-RG-004, kind: ADDED}
+  - {id: KU-BRK-RG-005, kind: ADDED}
+  - {id: KU-REV-RG-002, kind: ADDED}
+  - {id: KU-EXT-RG-001, kind: ADDED}
+  - {id: KU-ENT-RG-001, kind: ADDED}
+  - {id: KU-RSK-RG-001, kind: ADDED}
+  - {id: KU-ENT-RG-002, kind: ADDED}
+  - {id: KU-ENT-RG-003, kind: ADDED}
+  - {id: KU-EXT-RG-002, kind: ADDED}
+  - {id: KU-PSY-RG-002, kind: ADDED}
+  - {id: R-CTX-010, kind: ADDED}
+  - {id: R-CTX-011, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第一批：第一部分导论（突破的基本规律）与第 1 章（突破交易范例）
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 3-24"}
+```
