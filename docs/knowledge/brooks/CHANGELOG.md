@@ -489,3 +489,30 @@ reason: 区间篇第一批：第一部分导论（突破的基本规律）与第
 evidence:
   - {kind: SOURCE, ref: "RG PDF 3-24"}
 ```
+
+## 0.16.0 — RG-B2 区间篇第二批（第 2 章：突破强弱的征兆）
+
+```yaml
+version: 0.16.0
+date: 2026-12-06
+changes:
+  - {id: KU-BRK-RG-006, kind: ADDED}
+  - {id: KU-FBO-RG-002, kind: ADDED}
+  - {id: KU-BRK-RG-007, kind: ADDED}
+  - {id: KU-RNG-RG-002, kind: ADDED}
+  - {id: KU-TRC-RG-002, kind: ADDED}
+  - {id: KU-EXT-RG-003, kind: ADDED}
+  - {id: KU-ENT-RG-004, kind: ADDED}
+  - {id: KU-POS-RG-001, kind: ADDED}
+  - {id: KU-FBO-RG-003, kind: ADDED}
+  - {id: KU-STR-RG-002, kind: ADDED}
+  - {id: KU-NTC-RG-001, kind: ADDED}
+  - {id: KU-BRK-RG-008, kind: ADDED}
+  - {id: KU-TRC-RG-003, kind: ADDED}
+  - {id: R-TRG-008, kind: ADDED}
+  - {id: R-TRG-009, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二批：第 2 章突破强弱的征兆
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 25-40"}
+```

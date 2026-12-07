@@ -2128,3 +2128,111 @@ rules:
   units:
   - KU-RNG-RG-001
   - KU-ENT-RG-002
+- id: R-TRG-008
+  version: 1
+  name: 多头突破棒形成中回撤超过三分之二时不按突破方向入场
+  objective: 突破棒形成过程中回撤超过棒高的三分之二是失败征兆，不在多头突破方向入场。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - breakout_entry_long
+  - breakout_bar_retrace_pct
+  context: 在多头突破棒或其收盘处按突破方向入场的计划。
+  preconditions: []
+  trigger:
+  - breakout_entry_long and breakout_bar_retrace_pct > thr.max_breakout_bar_retrace_pct
+  action: FORBID_LONG
+  invalidation:
+  - 突破棒收盘后又出现强坚持到底棒（重新评估）
+  exceptions:
+  - 回撤处的顺势入场不受本条限制
+  risk: 失败的突破常迅速反转，止损在突破棒另一端，距离大。
+  expected_outcome: 拦截失败征兆明显的突破追入。
+  thresholds:
+    max_breakout_bar_retrace_pct:
+      value: 66.7
+      unit: '%'
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '2'
+        locator:
+          kind: page
+          value: '27'
+        orig_page: P47
+        quote: 当突破棒正在形成时，市场回撤幅度超过那一棒高度的三分之二。
+      note: 作者原文为超过棒高的三分之二
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '2'
+      locator:
+        kind: page
+        value: '27'
+      orig_page: P47
+      quote: 当突破棒正在形成时，市场回撤幅度超过那一棒高度的三分之二。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-FBO-RG-002
+  - KU-BRK-RG-007
+- id: R-TRG-009
+  version: 1
+  name: 空头突破棒形成中回撤超过三分之二时不按突破方向入场
+  objective: 突破棒形成过程中回撤超过棒高的三分之二是失败征兆，不在空头突破方向入场。
+  layer: TRIGGER
+  priority: 10
+  required_inputs:
+  - breakout_entry_short
+  - breakout_bar_retrace_pct
+  context: 在空头突破棒或其收盘处按突破方向入场的计划。
+  preconditions: []
+  trigger:
+  - breakout_entry_short and breakout_bar_retrace_pct > thr.max_breakout_bar_retrace_pct
+  action: FORBID_SHORT
+  invalidation:
+  - 突破棒收盘后又出现强坚持到底棒（重新评估）
+  exceptions:
+  - 回撤处的顺势入场不受本条限制
+  risk: 失败的突破常迅速反转，止损在突破棒另一端，距离大。
+  expected_outcome: 拦截失败征兆明显的突破追入。
+  thresholds:
+    max_breakout_bar_retrace_pct:
+      value: 66.7
+      unit: '%'
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '2'
+        locator:
+          kind: page
+          value: '27'
+        orig_page: P47
+        quote: 当突破棒正在形成时，市场回撤幅度超过那一棒高度的三分之二。
+      note: 作者原文为超过棒高的三分之二
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '2'
+      locator:
+        kind: page
+        value: '27'
+      orig_page: P47
+      quote: 当突破棒正在形成时，市场回撤幅度超过那一棒高度的三分之二。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-FBO-RG-002
+  - KU-BRK-RG-007
