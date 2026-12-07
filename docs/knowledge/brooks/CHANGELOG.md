@@ -1159,3 +1159,21 @@ reason: 反转篇第四批：第 1 章反转交易范例、第 2 章反转强弱
 evidence:
   - {kind: SOURCE, ref: "RV PDF 38-46"}
 ```
+
+## 0.50.0 — RV-B05 反转篇第五批（第 3 章前半：重要趋势反转，PDF 47–58）
+
+```yaml
+version: 0.50.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-013, kind: ADDED}
+  - {id: KU-REV-RV-014, kind: ADDED}
+  - {id: KU-REV-RV-015, kind: ADDED}
+  - {id: KU-STR-RV-003, kind: ADDED}
+  - {id: KU-ENT-RV-002, kind: ADDED}
+  - {id: KU-LIQ-RV-002, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第五批：第 3 章前半（重要趋势反转）
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 47-58"}
+```
