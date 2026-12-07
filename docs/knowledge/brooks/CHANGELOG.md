@@ -1642,3 +1642,19 @@ reason: 第 22 章：日线图、周线图和月线图（PDF 317–328），第 
 evidence:
   - {kind: SOURCE, ref: "RV PDF 317-328"}
 ```
+
+## 0.77.0 — RV-B32 反转篇第三十二批（第 23 章：期权，PDF 329–350；期权内容不收录，第 23 章完成）
+
+```yaml
+version: 0.77.0
+date: 2026-12-06
+changes:
+  - {id: KU-PSY-RV-018, kind: ADDED}
+  - {id: KU-RSK-RV-008, kind: ADDED}
+  - {id: KU-REV-RV-047, kind: ADDED}
+  - {id: KU-RNG-RV-011, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 23 章：期权（PDF 329–350）；期权内容不收录，只收与期权无关的价格行为和纪律内容，第 23 章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 329-350"}
+```
