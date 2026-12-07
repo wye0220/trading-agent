@@ -1658,3 +1658,21 @@ reason: 第 23 章：期权（PDF 329–350）；期权内容不收录，只收�
 evidence:
   - {kind: SOURCE, ref: "RV PDF 329-350"}
 ```
+
+## 0.78.0 — RV-B33 反转篇第三十三批（第 24 章第一部分：最佳交易，PDF 351–360；第 24 章进行中）
+
+```yaml
+version: 0.78.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RV-011, kind: ADDED}
+  - {id: KU-ENT-RV-018, kind: ADDED}
+  - {id: KU-RSK-RV-009, kind: ADDED}
+  - {id: KU-PSY-RV-019, kind: ADDED}
+  - {id: KU-RNG-RV-012, kind: ADDED}
+  - {id: KU-TRC-RV-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 24 章第一部分：最佳交易（PDF 351–360），第 24 章进行中。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 351-360"}
+```
