@@ -744,3 +744,23 @@ reason: 区间篇第十二批：第 17 章前半（棒线计数）；第 17 章�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 177-195"}
 ```
+
+## 0.27.0 — RG-B13 区间篇第十三批（第 17 章后半：棒线计数，PDF 196–213）
+
+```yaml
+version: 0.27.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-RG-018, kind: ADDED}
+  - {id: KU-PSY-RG-010, kind: ADDED}
+  - {id: KU-TRC-RG-014, kind: ADDED}
+  - {id: KU-FBO-RG-010, kind: ADDED}
+  - {id: KU-ENT-RG-019, kind: ADDED}
+  - {id: KU-RNG-RG-008, kind: ADDED}
+  - {id: KU-REV-RG-021, kind: ADDED}
+  - {id: KU-LIQ-RG-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十三批：第 17 章后半（棒线计数），第 17 章完成
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 196-213"}
+```
