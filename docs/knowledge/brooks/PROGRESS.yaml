@@ -263,17 +263,19 @@ books:
     - id: P1
       title: 第一部分 突破：过渡到一轮新趋势（导论）
       pdf_pages: 3-17
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B1
     - id: '1'
       title: 突破交易范例
       pdf_pages: 18-24
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B1
     - id: '2'
       title: 突破强弱的征兆
       pdf_pages: 25-40
