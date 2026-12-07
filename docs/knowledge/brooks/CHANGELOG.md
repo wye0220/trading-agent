@@ -721,3 +721,26 @@ reason: 区间篇第十一批：第 15 章关键转折时间、第 16 章腿形�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 168-176"}
 ```
+
+## 0.26.0 — RG-B12 区间篇第十二批（第 17 章前半：棒线计数，PDF 177–195）
+
+```yaml
+version: 0.26.0
+date: 2026-12-06
+changes:
+  - {id: KU-STR-RG-009, kind: ADDED}
+  - {id: KU-RNG-RG-007, kind: ADDED}
+  - {id: KU-ENT-RG-016, kind: ADDED}
+  - {id: KU-FBO-RG-009, kind: ADDED}
+  - {id: KU-LIQ-RG-011, kind: ADDED}
+  - {id: KU-NTC-RG-004, kind: ADDED}
+  - {id: KU-TRC-RG-013, kind: ADDED}
+  - {id: KU-EXT-RG-013, kind: ADDED}
+  - {id: KU-RSK-RG-004, kind: ADDED}
+  - {id: KU-PSY-RG-009, kind: ADDED}
+  - {id: KU-REV-RG-020, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十二批：第 17 章前半（棒线计数）；第 17 章仍为部分处理
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 177-195"}
+```
