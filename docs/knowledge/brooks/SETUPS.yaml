@@ -688,3 +688,164 @@ setups:
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
     evidence: []
+- id: S-005
+  version: 1
+  name: 突破回撤／突破测试
+  category: TREND_CONTINUATION
+  market_context: 刚出现强度合格的突破（总在场内方向与突破同向），随后第一次回撤回到突破区：突破点、突破入场价附近，或信号棒极点附近。当天早些时候已有同向强运动时更可靠（KU-REG-RG-003）。
+  setup_conditions:
+  - 近期出现多头（空头）突破，强势征兆多于失败征兆（KU-BRK-RG-006、KU-FBO-RG-002）
+  - 回撤极点距突破点（或突破入场价）不超过 thr.max_test_distance_ticks
+  - 回撤没有越过尖峰第一根的极点
+  - 不是通道第三推之后的回撤（KU-TRC-RG-004）
+  - 回撤处出现测试棒（潜在信号棒），顺突破方向的实体更好
+  entry_zone: 突破点到突破入场价之间的突破区。
+  entry_trigger: 测试棒高点上方 thr.entry_offset_ticks 挂止损买单（空头镜像）；该棒结束仍未触发就撤单。市场强势逼近原极点但未突破、平静回撤约 1–4 根时，按同样方式处理。
+  entry_price_calc: 测试棒高点 + 1 跳（做空：测试棒低点 − 1 跳），以整数 tick 计。
+  stop_loss_calc: 初始止损在测试棒另一端外 1 跳；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只朝有利方向移动。
+  take_profit_calc: 第一目标为突破尖峰的测量运动（KU-EXT-RG-004，先看最近的目标）；首次了结不早于 thr.first_exit_r，强趋势中不早于 thr.strong_trend_first_exit_r（KU-EXT-TR-003）。止损距离不得大于目标距离（R-RISK-001）。
+  trailing_stop_rules:
+  - 移到保本时按事先登记的品种余量设止损，之后不再下移（KU-RSK-RG-002）。
+  - 趋势恢复、价格离开测试棒后，止损移到测试棒外 1 跳；之后每个新极点移到最近回撤极点外 1 跳（KU-RSK-TR-009）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出；纸面评测固定 1 手、按研究风险单位计 R。
+  invalidation:
+  - 回撤越过尖峰第一根的极点
+  - 测试棒被反向突破并收在突破区另一侧：测试失败，预期至少两条反向腿（KU-REV-RG-007）
+  - 总在场内方向翻转（R-CTX-006／007）
+  reentry_conditions:
+  - 保本止损被测试扫出后，只在测试棒外 1 跳重新入场（KU-RSK-RG-002），总次数受 thr.max_attempts 限制
+  - 测试失败后不在同一突破区再次顺势入场
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-017
+  - R-SET-018
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '5'
+        locator:
+          kind: page
+          value: '57'
+        orig_page: P65
+        quote: 测试棒是一条潜在的信号棒，聪明的交易者会在它的上方 1 个跳动处设一张买进止损单，以防测试成功，趋势恢复。它是一种特别可靠的突破回撤架构。
+      note: 测试棒外 1 跳挂止损单
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 1
+      - 2
+      note: 原书说连续的失败相当于二次入场；同一突破区最多两次待回测
+    max_test_distance_ticks:
+      value: 4
+      unit: tick
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 2
+      - 4
+      - 8
+      note: 原书说突破回撤距入场价“只有几个跳动”即为突破测试；ES 取 4 跳待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '57'
+      orig_page: P65
+      quote: 测试棒是一条潜在的信号棒，聪明的交易者会在它的上方 1 个跳动处设一张买进止损单，以防测试成功，趋势恢复。它是一种特别可靠的突破回撤架构。
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '58'
+      orig_page: P65
+      quote: 突破回撤就是令突破反转的尝试失败。连续的失败是二次入场，所以很可能形成可获利的交易机会。
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '58'
+      orig_page: P65
+      quote: 突破回撤也被称为杯柄形态（cup and handle），它是最可靠的顺势架构之一。
+  quant_features:
+  - feature: test_distance_ticks
+    definition: 回撤极点与突破点（或突破入场价）的跳动数
+    basis: PARAMETER_TO_TEST
+  - feature: pullback_below_spike_start
+    definition: 回撤是否跌破尖峰第一根的低点（多头）
+    basis: AUTHOR_STATED
+  - feature: third_push
+    definition: 突破是否为通道中的第三次推动
+    basis: AUTHOR_STATED
+  - feature: bull_breakout
+    definition: 近期出现超越重要高点的多头突破，且强势征兆打分达到门槛（门槛待回测）
+    basis: PARAMETER_TO_TEST
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - STRONG_BULL
+    - BULL
+    - STRONG_BEAR
+    - BEAR
+    - RANGE
+    notes: 突破点按逐 bar 的波段点确定，只用收线数据；按当天早些时候是否已有同向强运动分组；同一根内止损与目标先后不明按止损。
+  units:
+  - KU-TRC-RG-005
+  - KU-BRK-RG-009
+  - KU-BRK-RG-010
+  - KU-RSK-RG-002
+  - KU-REG-RG-003
+  - KU-FBO-RG-002
+  - KU-EXT-RG-004
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []

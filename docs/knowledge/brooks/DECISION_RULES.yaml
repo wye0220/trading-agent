@@ -2236,3 +2236,127 @@ rules:
   units:
   - KU-FBO-RG-002
   - KU-BRK-RG-007
+- id: R-SET-017
+  version: 1
+  name: 多头突破后的突破测试做多
+  objective: 突破后回撤到突破区（距突破点几个跳动内）出现测试棒时，在测试棒外 1 跳顺突破方向入场。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - bull_breakout
+  - test_distance_ticks
+  - pullback_below_spike_start
+  - third_push
+  context: 刚出现多头突破，回撤回到突破点附近，没有越过尖峰起点，不是通道第三推。
+  preconditions: []
+  trigger:
+  - bull_breakout and test_distance_ticks <= thr.max_test_distance_ticks and not pullback_below_spike_start and not third_push
+  action: ENTER_LONG
+  invalidation:
+  - 回撤越过尖峰第一根的极点（KU-FBO-RG-002）
+  - 测试棒被反向突破并收在突破区另一侧
+  exceptions:
+  - 台阶形态中回撤大幅越过突破点仍是强趋势，本规则不覆盖
+  risk: 只说明形态成立；风险层、背景层的禁止压过它。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    max_test_distance_ticks:
+      value: 4
+      unit: tick
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 2
+      - 4
+      - 8
+      note: 原书说突破回撤距入场价“只有几个跳动”即为突破测试；ES 取 4 跳待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '57'
+      orig_page: P65
+      quote: 测试棒是一条潜在的信号棒，聪明的交易者会在它的上方 1 个跳动处设一张买进止损单，以防测试成功，趋势恢复。它是一种特别可靠的突破回撤架构。
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '58'
+      orig_page: P65
+      quote: 突破回撤就是令突破反转的尝试失败。连续的失败是二次入场，所以很可能形成可获利的交易机会。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-TRC-RG-005
+  - KU-BRK-RG-009
+  - KU-FBO-RG-002
+  - KU-TRC-RG-004
+- id: R-SET-018
+  version: 1
+  name: 空头突破后的突破测试做空
+  objective: 突破后回撤到突破区（距突破点几个跳动内）出现测试棒时，在测试棒外 1 跳顺突破方向入场。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - bear_breakout
+  - test_distance_ticks
+  - pullback_above_spike_start
+  - third_push
+  context: 刚出现空头突破，回撤回到突破点附近，没有越过尖峰起点，不是通道第三推。
+  preconditions: []
+  trigger:
+  - bear_breakout and test_distance_ticks <= thr.max_test_distance_ticks and not pullback_above_spike_start and not third_push
+  action: ENTER_SHORT
+  invalidation:
+  - 回撤越过尖峰第一根的极点（KU-FBO-RG-002）
+  - 测试棒被反向突破并收在突破区另一侧
+  exceptions:
+  - 台阶形态中回撤大幅越过突破点仍是强趋势，本规则不覆盖
+  risk: 只说明形态成立；风险层、背景层的禁止压过它。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    max_test_distance_ticks:
+      value: 4
+      unit: tick
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 2
+      - 4
+      - 8
+      note: 原书说突破回撤距入场价“只有几个跳动”即为突破测试；ES 取 4 跳待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '57'
+      orig_page: P65
+      quote: 测试棒是一条潜在的信号棒，聪明的交易者会在它的上方 1 个跳动处设一张买进止损单，以防测试成功，趋势恢复。它是一种特别可靠的突破回撤架构。
+    - book: RG
+      chapter: '5'
+      locator:
+        kind: page
+        value: '58'
+      orig_page: P65
+      quote: 突破回撤就是令突破反转的尝试失败。连续的失败是二次入场，所以很可能形成可获利的交易机会。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-TRC-RG-005
+  - KU-BRK-RG-009
+  - KU-FBO-RG-002
+  - KU-TRC-RG-004

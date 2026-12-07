@@ -305,10 +305,11 @@ books:
     - id: '5'
       title: 失败的突破，突破回撤，以及突破测试
       pdf_pages: 55-70
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（10 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B4
     - id: '6'
       title: 缺口
       pdf_pages: 71-87
