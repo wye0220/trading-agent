@@ -1195,3 +1195,21 @@ reason: 反转篇第六批：第 3 章后半（重要趋势反转图例）；第
 evidence:
   - {kind: SOURCE, ref: "RV PDF 59-71"}
 ```
+
+## 0.52.0 — RV-B07 反转篇第七批（第 4 章第一部分：高潮反转，PDF 72–83）
+
+```yaml
+version: 0.52.0
+date: 2026-12-06
+changes:
+  - {id: KU-STR-RV-005, kind: ADDED}
+  - {id: KU-TRC-RV-002, kind: ADDED}
+  - {id: KU-REV-RV-019, kind: ADDED}
+  - {id: KU-REV-RV-020, kind: ADDED}
+  - {id: KU-STR-RV-006, kind: ADDED}
+  - {id: KU-LIQ-RV-003, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第七批：第 4 章第一部分（高潮反转）
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 72-83"}
+```
