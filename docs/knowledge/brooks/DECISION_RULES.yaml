@@ -2360,3 +2360,173 @@ rules:
   - KU-BRK-RG-009
   - KU-FBO-RG-002
   - KU-TRC-RG-004
+- id: R-SET-019
+  version: 1
+  name: 强多头趋势中第一均线缺口棒做多
+  objective: 强趋势中第一根完全位于均线另一侧的棒出现后，在前一根极点外 1 跳顺势入场，预期测试趋势极点；同一架构最多两次。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - first_ma_gap_bar
+  - ma_gap_attempt
+  - after_buy_climax
+  - after_strong_reversal
+  - sideways_bars
+  context: 强多头趋势中出现第一根高点低于均线的棒，之前没有高潮或强趋势反转，趋势没有横盘太久。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BULL' and first_ma_gap_bar and ma_gap_attempt <= thr.max_attempts and not after_buy_climax and not after_strong_reversal and sideways_bars < thr.max_sideways_bars
+  action: ENTER_LONG
+  invalidation:
+  - 之前已出现强趋势反转（缺口棒属于已结束的旧趋势）
+  - 之前出现高潮（KU-REV-RG-017）
+  - 趋势已横盘成交易区间
+  exceptions:
+  - 没有强趋势时的均线缺口棒只做朝均线的刮头皮（KU-ENT-RG-015），本规则不覆盖
+  risk: 只说明形态成立；风险层、背景层的禁止压过它。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+      note: 头两次失败就不做第三次
+    max_sideways_bars:
+      value: 20
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '162'
+        orig_page: P132
+        quote: 棒 17 是低于均线的第一缺口棒，但多头趋势已经演变为交易
+      candidates:
+      - 20
+      - 30
+      note: 作者例子是横盘 20–30 根后第一缺口棒不再可靠；取 20 待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '14'
+      locator:
+        kind: page
+        value: '164'
+      orig_page: P133
+      quote: 如果出现一轮强趋势，而且这是该趋势中的第一条均线缺口棒，那么接下来市场通常会测试趋势极点。
+    - book: RG
+      chapter: '13'
+      locator:
+        kind: page
+        value: '159'
+      orig_page: P129-130
+      quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-RG-014
+  - KU-ENT-RG-013
+  - KU-REV-RG-017
+  - KU-ENT-RG-011
+- id: R-SET-020
+  version: 1
+  name: 强空头趋势中第一均线缺口棒做空
+  objective: 强趋势中第一根完全位于均线另一侧的棒出现后，在前一根极点外 1 跳顺势入场，预期测试趋势极点；同一架构最多两次。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - first_ma_gap_bar
+  - ma_gap_attempt
+  - after_sell_climax
+  - after_strong_reversal
+  - sideways_bars
+  context: 强空头趋势中出现第一根低点高于均线的棒（原书按多头写，空头镜像），之前没有高潮或强趋势反转，趋势没有横盘太久。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BEAR' and first_ma_gap_bar and ma_gap_attempt <= thr.max_attempts and not after_sell_climax and not after_strong_reversal and sideways_bars < thr.max_sideways_bars
+  action: ENTER_SHORT
+  invalidation:
+  - 之前已出现强趋势反转（缺口棒属于已结束的旧趋势）
+  - 之前出现高潮（KU-REV-RG-017）
+  - 趋势已横盘成交易区间
+  exceptions:
+  - 没有强趋势时的均线缺口棒只做朝均线的刮头皮（KU-ENT-RG-015），本规则不覆盖
+  risk: 只说明形态成立；风险层、背景层的禁止压过它。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+      note: 头两次失败就不做第三次
+    max_sideways_bars:
+      value: 20
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '162'
+        orig_page: P132
+        quote: 棒 17 是低于均线的第一缺口棒，但多头趋势已经演变为交易
+      candidates:
+      - 20
+      - 30
+      note: 作者例子是横盘 20–30 根后第一缺口棒不再可靠；取 20 待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '14'
+      locator:
+        kind: page
+        value: '164'
+      orig_page: P133
+      quote: 如果出现一轮强趋势，而且这是该趋势中的第一条均线缺口棒，那么接下来市场通常会测试趋势极点。
+    - book: RG
+      chapter: '13'
+      locator:
+        kind: page
+        value: '159'
+      orig_page: P129-130
+      quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-RG-014
+  - KU-ENT-RG-013
+  - KU-REV-RG-017
+  - KU-ENT-RG-011

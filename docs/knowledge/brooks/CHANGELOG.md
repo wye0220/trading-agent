@@ -683,3 +683,23 @@ reason: 区间篇第九批：第 11 章第一回撤序列、第 12 章双重顶�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 137-158"}
 ```
+
+## 0.24.0 — RG-B10 区间篇第十批（第 13 章：20 缺口棒；第 14 章：第一均线缺口棒）
+
+```yaml
+version: 0.24.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-RG-013, kind: ADDED}
+  - {id: KU-REV-RG-017, kind: ADDED}
+  - {id: KU-REG-RG-005, kind: ADDED}
+  - {id: KU-ENT-RG-014, kind: ADDED}
+  - {id: KU-ENT-RG-015, kind: ADDED}
+  - {id: R-SET-019, kind: ADDED}
+  - {id: R-SET-020, kind: ADDED}
+  - {id: S-006, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十批：第 13 章 20 缺口棒、第 14 章第一均线缺口棒；新增 Setup S-006
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 159-167"}
+```
