@@ -734,21 +734,24 @@ books:
     - id: '20'
       title: 缺口开盘：反转和延续
       pdf_pages: 303-306
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B30
     - id: P4
       title: 第四部分 融会贯通（导论）
       pdf_pages: 307-307
-      status: UNPROCESSED
+      status: PROCESSED
+      batch: RV-B30
     - id: '21'
       title: 详细的日内交易示例
       pdf_pages: 308-316
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（5 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B30
     - id: '22'
       title: 日线图、周线图和月线图
       pdf_pages: 317-328
