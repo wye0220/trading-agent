@@ -321,17 +321,19 @@ books:
     - id: P2
       title: 第二部分 磁力位：支撑和阻力（导论）
       pdf_pages: 88-97
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B6
     - id: '7'
       title: 基于第一条腿（尖峰）的测量运动
       pdf_pages: 98-107
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（5 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B6
     - id: '8'
       title: 基于缺口和交易区间的测量运动
       pdf_pages: 108-113

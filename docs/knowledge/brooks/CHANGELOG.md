@@ -589,3 +589,29 @@ reason: 区间篇第五批：第 6 章缺口
 evidence:
   - {kind: SOURCE, ref: "RG PDF 71-87"}
 ```
+
+## 0.20.0 — RG-B6 区间篇第六批（第二部分导论：支撑和阻力；第 7 章：基于尖峰的测量运动）
+
+```yaml
+version: 0.20.0
+date: 2026-12-06
+changes:
+  - {id: KU-LIQ-RG-003, kind: ADDED}
+  - {id: KU-REV-RG-011, kind: ADDED}
+  - {id: KU-REV-RG-012, kind: ADDED}
+  - {id: KU-LIQ-RG-004, kind: ADDED}
+  - {id: KU-STR-RG-005, kind: ADDED}
+  - {id: KU-LIQ-RG-005, kind: ADDED}
+  - {id: KU-PSY-RG-005, kind: ADDED}
+  - {id: KU-REV-RG-013, kind: ADDED}
+  - {id: KU-TRC-RG-006, kind: ADDED}
+  - {id: KU-EXT-RG-008, kind: ADDED}
+  - {id: KU-EXT-RG-009, kind: ADDED}
+  - {id: KU-STR-RG-006, kind: ADDED}
+  - {id: KU-ENT-RG-007, kind: ADDED}
+  - {id: KU-REG-RG-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第六批：第二部分导论（支撑和阻力）、第 7 章基于尖峰的测量运动
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 88-107"}
+```
