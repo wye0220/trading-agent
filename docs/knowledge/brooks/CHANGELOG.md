@@ -1267,3 +1267,21 @@ reason: 反转篇第十批：第 5 章前半（楔形和其他三推反转形态
 evidence:
   - {kind: SOURCE, ref: "RV PDF 107-118"}
 ```
+
+## 0.56.0 — RV-B11 反转篇第十一批（第 5 章后半：楔形图例，PDF 119–129；第 5 章完成）
+
+```yaml
+version: 0.56.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-029, kind: ADDED}
+  - {id: KU-PSY-RV-006, kind: ADDED}
+  - {id: KU-EXT-RV-004, kind: ADDED}
+  - {id: KU-STR-RV-010, kind: ADDED}
+  - {id: KU-FBO-RV-002, kind: ADDED}
+  - {id: KU-ENT-RV-005, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十一批：第 5 章后半（楔形图例）；第 5 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 119-129"}
+```
