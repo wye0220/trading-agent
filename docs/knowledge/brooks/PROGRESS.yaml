@@ -596,11 +596,11 @@ books:
     - id: '4'
       title: 高潮反转：尖峰之后出现反向尖峰
       pdf_pages: 72-106
-      status: IN_PROGRESS
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（17 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
-      batch: RV-B07,RV-B08
+      batch: RV-B07,RV-B08,RV-B09
     - id: '5'
       title: 楔形和其他三推反转形态
       pdf_pages: 107-129
