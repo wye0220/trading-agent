@@ -1503,3 +1503,20 @@ reason: 第 15 章后半：总在场内（PDF 232–241），第 15 章完成。
 evidence:
   - {kind: SOURCE, ref: "RV PDF 232-241"}
 ```
+
+## 0.69.0 — RV-B24 反转篇第二十四批（第 16 章：极端刮头皮，PDF 242–253；第 16 章完成）
+
+```yaml
+version: 0.69.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RV-005, kind: ADDED}
+  - {id: KU-REV-RV-042, kind: ADDED}
+  - {id: KU-RNG-RV-010, kind: ADDED}
+  - {id: KU-LIQ-RV-007, kind: ADDED}
+  - {id: KU-PSY-RV-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 16 章：极端刮头皮（PDF 242–253），第 16 章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 242-253"}
+```
