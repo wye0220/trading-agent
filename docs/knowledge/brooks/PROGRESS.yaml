@@ -528,10 +528,11 @@ books:
     - id: '29'
       title: 保护性止损和跟踪止损
       pdf_pages: 396-411
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（5 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B29
     - id: '30'
       title: 获利了结和利润目标
       pdf_pages: 412-417
