@@ -1520,3 +1520,21 @@ reason: 第 16 章：极端刮头皮（PDF 242–253），第 16 章完成。
 evidence:
   - {kind: SOURCE, ref: "RV PDF 242-253"}
 ```
+
+## 0.70.0 — RV-B25 反转篇第二十五批（第三部分导论前半：第一小时（开盘区间），PDF 254–263；第三部分导论未完成）
+
+```yaml
+version: 0.70.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RV-006, kind: ADDED}
+  - {id: KU-STR-RV-016, kind: ADDED}
+  - {id: KU-RSK-RV-006, kind: ADDED}
+  - {id: KU-EXT-RV-013, kind: ADDED}
+  - {id: KU-PSY-RV-013, kind: ADDED}
+  - {id: KU-LIQ-RV-008, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第三部分导论前半：第一小时（开盘区间）（PDF 254–263），第三部分导论未完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 254-263"}
+```
