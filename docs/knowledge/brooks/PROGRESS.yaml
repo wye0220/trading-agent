@@ -755,10 +755,11 @@ books:
     - id: '22'
       title: 日线图、周线图和月线图
       pdf_pages: 317-328
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（8 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RV-B31
     - id: '23'
       title: 期权
       pdf_pages: 329-350
