@@ -1318,3 +1318,20 @@ reason: 反转篇第十三批：第 7 章前半（最终旗形）
 evidence:
   - {kind: SOURCE, ref: "RV PDF 135-146"}
 ```
+
+## 0.59.0 — RV-B14 反转篇第十四批（第 7 章后半：最终旗形图例，PDF 147–157；第 7 章完成）
+
+```yaml
+version: 0.59.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-033, kind: ADDED}
+  - {id: KU-TRC-RV-005, kind: ADDED}
+  - {id: KU-ENT-RV-007, kind: ADDED}
+  - {id: KU-REV-RV-034, kind: ADDED}
+  - {id: KU-STR-RV-011, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十四批：第 7 章后半（最终旗形图例）；第 7 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 147-157"}
+```
