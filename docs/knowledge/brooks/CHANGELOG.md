@@ -1485,3 +1485,21 @@ reason: 第 15 章前半：总在场内（PDF 222–231），第 15 章未完成
 evidence:
   - {kind: SOURCE, ref: "RV PDF 222-231"}
 ```
+
+## 0.68.0 — RV-B23 反转篇第二十三批（第 15 章后半：总在场内，PDF 232–241；第 15 章完成）
+
+```yaml
+version: 0.68.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RV-002, kind: ADDED}
+  - {id: KU-TRC-RV-010, kind: ADDED}
+  - {id: KU-REV-RV-041, kind: ADDED}
+  - {id: KU-PSY-RV-011, kind: ADDED}
+  - {id: KU-AID-RV-003, kind: ADDED}
+  - {id: KU-EXT-RV-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 15 章后半：总在场内（PDF 232–241），第 15 章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 232-241"}
+```
