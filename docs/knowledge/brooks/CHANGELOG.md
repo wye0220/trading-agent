@@ -934,3 +934,22 @@ reason: 区间篇第二十二批：第 24 章刮头皮、做波段、交易和�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 308-322"}
 ```
+
+## 0.37.0 — RG-B23 区间篇第二十三批（第 25 章第一部分：交易者方程，PDF 323–336）
+
+```yaml
+version: 0.37.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RG-009, kind: ADDED}
+  - {id: KU-RSK-RG-010, kind: ADDED}
+  - {id: KU-PSY-RG-017, kind: ADDED}
+  - {id: KU-ENT-RG-025, kind: ADDED}
+  - {id: KU-PSY-RG-018, kind: ADDED}
+  - {id: KU-LIQ-RG-016, kind: ADDED}
+  - {id: R-RISK-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十三批：第 25 章第一部分（交易者方程）；新增规则 R-RISK-004；第 25 章仍为部分处理
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 323-336"}
+```
