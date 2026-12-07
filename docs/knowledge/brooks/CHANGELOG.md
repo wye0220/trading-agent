@@ -1335,3 +1335,21 @@ reason: 反转篇第十四批：第 7 章后半（最终旗形图例）；第 7 
 evidence:
   - {kind: SOURCE, ref: "RV PDF 147-157"}
 ```
+
+## 0.60.0 — RV-B15 反转篇第十五批（第 8 章：双重顶和双重底回撤，PDF 158–164；第 8 章完成）
+
+```yaml
+version: 0.60.0
+date: 2026-12-06
+changes:
+  - {id: KU-REV-RV-035, kind: ADDED}
+  - {id: KU-STR-RV-012, kind: ADDED}
+  - {id: KU-NTC-RV-001, kind: ADDED}
+  - {id: KU-RNG-RV-005, kind: ADDED}
+  - {id: KU-LIQ-RV-004, kind: ADDED}
+  - {id: KU-ENT-RV-008, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第十五批：第 8 章（双重顶和双重底回撤）；第 8 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 158-164"}
+```
