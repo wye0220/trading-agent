@@ -1464,3 +1464,24 @@ reason: 第 14 章：全球期货交易系统、盘前、盘后和隔夜市场�
 evidence:
   - {kind: SOURCE, ref: "RV PDF 217-221"}
 ```
+
+## 0.67.0 — RV-B22 反转篇第二十二批（第 15 章前半：总在场内，PDF 222–231；第 15 章未完成）
+
+```yaml
+version: 0.67.0
+date: 2026-12-06
+changes:
+  - {id: KU-AID-RV-001, kind: ADDED}
+  - {id: KU-AID-RV-002, kind: ADDED}
+  - {id: KU-PSY-RV-010, kind: ADDED}
+  - {id: KU-NTC-RV-005, kind: ADDED}
+  - {id: KU-RNG-RV-009, kind: ADDED}
+  - {id: KU-ENT-RV-012, kind: ADDED}
+  - {id: KU-EXT-RV-011, kind: ADDED}
+  - {id: KU-POS-RV-004, kind: ADDED}
+  - {id: KU-RSK-RV-004, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 15 章前半：总在场内（PDF 222–231），第 15 章未完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 222-231"}
+```
