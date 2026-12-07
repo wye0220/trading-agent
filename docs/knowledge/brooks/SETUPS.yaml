@@ -1019,3 +1019,210 @@ setups:
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
     evidence: []
+- id: S-007
+  version: 1
+  name: 楔形旗形（三推回撤）
+  category: TREND_CONTINUATION
+  market_context: 多头趋势中向下倾斜（空头趋势中向上倾斜）的回撤，有与趋势相反的三推，多数 10–20 根；外形可以不规则（三角形、尖峰加通道都算）。不是逆势的楔形反转。
+  setup_conditions:
+  - 趋势状态为多头或强多头（做多）／空头或强空头（做空）
+  - 回撤中与趋势相反的推数不少于 thr.min_pushes
+  - 回撤根数不超过 thr.max_flag_bars
+  - 第三推前后有可靠的顺势信号棒（KU-FBO-RG-011）
+  - 楔形陡峭或前两推都很强时，只做二次入场（KU-ENT-RG-020）
+  - 同一架构的入场次数不超过 thr.max_attempts
+  entry_zone: 第三推的末端，或陡峭楔形时信号棒被突破后的回撤。
+  entry_trigger: 在顺势信号棒高点上方 thr.entry_offset_ticks 挂止损买单（空头镜像）；该棒结束仍未触发就撤单；入场棒开盘已跳空越过信号棒极点时不入场（KU-ENT-RG-021）。
+  entry_price_calc: 信号棒高点 + 1 跳（做空：信号棒低点 − 1 跳），以整数 tick 计。
+  stop_loss_calc: 初始止损在信号棒另一端外 1 跳，或第三推极点外 1 跳中较远者；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只朝有利方向移动。
+  take_profit_calc: 第一目标为测试回撤起点（趋势极点）；首次了结不早于 thr.first_exit_r，强趋势中不早于 thr.strong_trend_first_exit_r（KU-EXT-TR-003）。止损距离不得大于目标距离（R-RISK-001）。
+  trailing_stop_rules:
+  - 入场棒收盘前不收紧止损（R-EXE-002）。
+  - 创出新极点后，止损移到最近回撤极点外 1 跳，只朝有利方向移动（KU-RSK-TR-009）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出；纸面评测固定 1 手、按研究风险单位计 R。不加仓。
+  invalidation:
+  - 第三推前后没有可靠信号棒，或进入紧凑区间
+  - 楔形向回撤方向突破（失败的楔形旗形，KU-FBO-RG-011）
+  - 回撤超过 thr.max_flag_bars，可能已是反转
+  - 总在场内方向翻转（R-CTX-006／007）
+  reentry_conditions:
+  - 第一次入场止损后，出现信号棒被突破后的回撤（二次入场）时可再入场一次，总次数受 thr.max_attempts 限制
+  - 两次都失败后不再按本架构入场
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-021
+  - R-SET-022
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '4'
+        locator:
+          kind: page
+          value: '114'
+        orig_page: P86
+        quote: 最好的入场方式是利用止损单在前一棒上方或下方 1 个跳动处入场，如果止损没有被击中，那么就取消订单，寻找新的位置下单。
+      note: 期货在信号棒外 1 跳挂止损单；股票作者说几个跳动，未定
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    min_pushes:
+      value: 3
+      unit: 推
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '18'
+        locator:
+          kind: page
+          value: '214'
+        orig_page: P162
+        quote: 但是拥有与趋势相反的三推，那就足以证明它是一个合格的三角形
+      note: 与趋势相反的三推
+    max_flag_bars:
+      value: 20
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '18'
+        locator:
+          kind: page
+          value: '214'
+        orig_page: P162
+        quote: 另外，楔形旗形通常是较小的形态，大多数只持续 10 到 20 棒左右。
+      candidates:
+      - 20
+      - 30
+      note: 作者说楔形旗形大多数 10–20 棒，反转通常至少 20 棒；取 20 待回测
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+      note: 头两次失败就不做第三次（第 13–14 章通则）
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 楔形回撤是一种顺势架构，交易者们可以在第一个信号入场，即在市场刚刚反转进入趋势方向时入场。
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 但是拥有与趋势相反的三推，那就足以证明它是一个合格的三角形
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 另外，楔形旗形通常是较小的形态，大多数只持续 10 到 20 棒左右。
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '220'
+      orig_page: P166
+      quote: 当第一次和第二次下推的动能都很强时，不要急切地在第二条下跌腿后的高点 2 买进。
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '223'
+      orig_page: P168
+      quote: 棒 5、7 和 9是三次下推，形成一个楔形多头旗形做多架构，但是在棒 9 前后没有形成可靠的信号棒以做多。
+  quant_features:
+  - feature: countertrend_pushes
+    definition: 回撤中与趋势相反的推数（每推以一个回撤方向的波段极点结束），波段极点识别待回测
+    basis: AUTHOR_STATED
+  - feature: wedge_bars
+    definition: 从趋势极点到第三推极点的根数
+    basis: AUTHOR_STATED
+  - feature: wedge_signal_bar_ok
+    definition: 第三推前后是否有顺势信号棒（顺势实体、收在顺势一侧），判定门槛待回测
+    basis: PARAMETER_TO_TEST
+  - feature: steep_wedge
+    definition: 楔形是否陡峭：回撤在紧凑通道内或前两推都是强趋势棒尖峰，判定门槛待回测
+    basis: PARAMETER_TO_TEST
+  - feature: second_entry
+    definition: 当前信号是否为第一个信号棒被突破后的回撤（二次入场）
+    basis: AUTHOR_STATED
+  - feature: wedge_attempt
+    definition: 同一楔形架构的第几次入场（1 起）
+    basis: AUTHOR_STATED
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - BULL
+    - STRONG_BULL
+    - BEAR
+    - STRONG_BEAR
+    notes: 波段点只用收线数据确认；按是否陡峭、是否二次入场分组；与 S-001（高点 2）重叠的信号单独标记；同一根内止损与目标先后不明按止损。
+  units:
+  - KU-TRC-RG-015
+  - KU-STR-RG-010
+  - KU-ENT-RG-020
+  - KU-FBO-RG-011
+  - KU-ENT-RG-021
+  - KU-TRC-RG-013
+  - KU-REV-TR-025
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []

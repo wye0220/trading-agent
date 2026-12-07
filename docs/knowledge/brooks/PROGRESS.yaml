@@ -425,10 +425,11 @@ books:
     - id: '18'
       title: 楔形和其他三推回撤
       pdf_pages: 214-223
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（8 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B14
     - id: '19'
       title: 决斗线：向趋势线的楔形回撤
       pdf_pages: 224-227
