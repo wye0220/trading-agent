@@ -914,3 +914,23 @@ reason: 区间篇第二十一批：第 23 章三角形、第五部分导论
 evidence:
   - {kind: SOURCE, ref: "RG PDF 302-307"}
 ```
+
+## 0.36.0 — RG-B22 区间篇第二十二批（第 24 章：刮头皮，做波段，交易和投资）
+
+```yaml
+version: 0.36.0
+date: 2026-12-06
+changes:
+  - {id: KU-RSK-RG-007, kind: ADDED}
+  - {id: KU-RSK-RG-008, kind: ADDED}
+  - {id: KU-EXT-RG-016, kind: ADDED}
+  - {id: KU-EXT-RG-017, kind: ADDED}
+  - {id: KU-PSY-RG-016, kind: ADDED}
+  - {id: KU-ENT-RG-024, kind: ADDED}
+  - {id: KU-FBO-RG-015, kind: ADDED}
+  - {id: KU-REG-RG-009, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十二批：第 24 章刮头皮、做波段、交易和投资
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 308-322"}
+```
