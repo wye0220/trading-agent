@@ -1556,3 +1556,21 @@ reason: 第三部分导论后半：第一小时（开盘区间）（PDF 264–27
 evidence:
   - {kind: SOURCE, ref: "RV PDF 264-272"}
 ```
+
+## 0.72.0 — RV-B27 反转篇第二十七批（第 17 章：与盘前相关的形态；第 18 章：与昨天相关的形态，PDF 273–286；两章完成）
+
+```yaml
+version: 0.72.0
+date: 2026-12-06
+changes:
+  - {id: KU-STR-RV-018, kind: ADDED}
+  - {id: KU-FBO-RV-006, kind: ADDED}
+  - {id: KU-STR-RV-019, kind: ADDED}
+  - {id: KU-NTC-RV-008, kind: ADDED}
+  - {id: KU-REV-RV-044, kind: ADDED}
+  - {id: KU-ENT-RV-015, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 17 章：与盘前相关的形态；第 18 章：与昨天相关的形态（PDF 273–286），两章完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 273-286"}
+```
