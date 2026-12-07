@@ -516,3 +516,28 @@ reason: 区间篇第二批：第 2 章突破强弱的征兆
 evidence:
   - {kind: SOURCE, ref: "RG PDF 25-40"}
 ```
+
+## 0.17.0 — RG-B3 区间篇第三批（第 3–4 章：初始突破与强趋势中的突破入场）
+
+```yaml
+version: 0.17.0
+date: 2026-12-06
+changes:
+  - {id: KU-PSY-RG-003, kind: ADDED}
+  - {id: KU-FBO-RG-004, kind: ADDED}
+  - {id: KU-EXT-RG-004, kind: ADDED}
+  - {id: KU-LIQ-RG-001, kind: ADDED}
+  - {id: KU-TRC-RG-004, kind: ADDED}
+  - {id: KU-PSY-RG-004, kind: ADDED}
+  - {id: KU-REV-RG-004, kind: ADDED}
+  - {id: KU-REV-RG-005, kind: ADDED}
+  - {id: KU-STR-RG-003, kind: ADDED}
+  - {id: KU-ENT-RG-005, kind: ADDED}
+  - {id: KU-EXT-RG-005, kind: ADDED}
+  - {id: KU-REG-RG-002, kind: ADDED}
+  - {id: KU-NTC-RG-002, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第三批：第 3 章初始突破、第 4 章现有强趋势中的突破入场；PDF 第 44 页为空白页
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 41-54"}
+```
