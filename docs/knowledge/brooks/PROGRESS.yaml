@@ -8,7 +8,7 @@ books:
     - id: front
       title: 本书中所用的术语列表与序言
       pdf_pages: 6-69
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（29 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
@@ -16,6 +16,7 @@ books:
         reason: 没有可抽取的文字（空白页或整页图像）
       - item: PDF 第 27 页
         reason: 没有可抽取的文字（空白页或整页图像）
+      batch: TR-B12
     - id: P1
       title: 第一部分 价格行为（导论）
       pdf_pages: 70-87
@@ -255,7 +256,8 @@ books:
     - id: end
       title: 作者简介与网站简介
       pdf_pages: 406-407
-      status: UNPROCESSED
+      status: PROCESSED
+      batch: TR-B12
   RG:
     chapters:
     - id: P1
