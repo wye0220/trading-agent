@@ -53,7 +53,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id001 []
+    evidence: []
   units:
   - KU-RSK-TR-001
   - KU-RSK-TR-002
@@ -79,7 +79,7 @@ rules:
   risk: 会错过一部分 V 形反转的早期利润。
   expected_outcome: 强空头中在多头坚持到底出现之前不做多。
   thresholds:
-    min_followthrough_bars: &id002
+    min_followthrough_bars:
       value: 2
       unit: 根同向强趋势棒
       basis: AUTHOR_STATED
@@ -127,7 +127,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id001
+    evidence: []
   units:
   - KU-REV-TR-003
   - KU-BRK-TR-001
@@ -154,7 +154,21 @@ rules:
   risk: 会错过一部分急速顶部反转。
   expected_outcome: 强多头中在空头坚持到底出现之前不做空。
   thresholds:
-    min_followthrough_bars: *id002
+    min_followthrough_bars:
+      value: 2
+      unit: 根同向强趋势棒
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '2'
+        locator:
+          kind: page
+          value: '101'
+        orig_page: P71
+      candidates:
+      - 2
+      - 3
+      note: 原文：第二条或第三条趋势棒的坚持到底
   provenance:
     origin: BOOK
     refs:
@@ -182,7 +196,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id001
+    evidence: []
   units:
   - KU-REV-TR-003
   - KU-BRK-TR-001
@@ -236,7 +250,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id001
+    evidence: []
   units:
   - KU-NTC-TR-001
 - id: R-TRG-001
@@ -275,7 +289,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id001
+    evidence: []
   units:
   - KU-ENT-TR-001
 - id: R-TRG-002
@@ -314,7 +328,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id001
+    evidence: []
   units:
   - KU-ENT-TR-001
 - id: R-EXE-001
@@ -352,7 +366,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id001
+    evidence: []
   units:
   - KU-POS-TR-001
   - KU-PSY-TR-001
@@ -400,7 +414,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id003 []
+    evidence: []
   units:
   - KU-REV-TR-006
   - KU-ENT-TR-005
@@ -447,7 +461,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id003
+    evidence: []
   units:
   - KU-REV-TR-006
   - KU-ENT-TR-005
@@ -488,7 +502,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id003
+    evidence: []
   units:
   - KU-REV-TR-008
 - id: R-SET-004
@@ -527,7 +541,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id003
+    evidence: []
   units:
   - KU-REV-TR-008
 - id: R-TRG-003
@@ -576,7 +590,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id003
+    evidence: []
   units:
   - KU-RSK-TR-003
 - id: R-TRG-004
@@ -638,7 +652,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id004 []
+    evidence: []
   units:
   - KU-REV-TR-015
   - KU-TRC-TR-009
@@ -701,7 +715,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id004
+    evidence: []
   units:
   - KU-REV-TR-015
   - KU-TRC-TR-009
@@ -752,7 +766,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id004
+    evidence: []
   units:
   - KU-TRC-TR-003
   - KU-RNG-TR-002
@@ -798,7 +812,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id004
+    evidence: []
   units:
   - KU-RNG-TR-003
   - KU-STR-TR-011
@@ -855,7 +869,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id004
+    evidence: []
   units:
   - KU-ENT-TR-009
 - id: R-SET-007
@@ -893,7 +907,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id005 []
+    evidence: []
   units:
   - KU-TRC-TR-010
 - id: R-SET-008
@@ -931,7 +945,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id005
+    evidence: []
   units:
   - KU-TRC-TR-010
 - id: R-CTX-004
@@ -954,7 +968,7 @@ rules:
   exceptions: []
   risk: 会错过 V 形反转；“大型”趋势棒的定义待补。
   expected_outcome: 强动能之后不做首次逆势做多。
-  thresholds: &id006
+  thresholds:
     momentum_bars:
       value: 4
       unit: 根连续趋势棒
@@ -1003,7 +1017,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id005
+    evidence: []
   units:
   - KU-REV-TR-021
 - id: R-CTX-005
@@ -1026,7 +1040,34 @@ rules:
   exceptions: []
   risk: 会错过 V 形反转；“大型”趋势棒的定义待补。
   expected_outcome: 强动能之后不做首次逆势做空。
-  thresholds: *id006
+  thresholds:
+    momentum_bars:
+      value: 4
+      unit: 根连续趋势棒
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '10'
+        locator:
+          kind: page
+          value: '188'
+        orig_page: P177
+      note: 原文“大约 4 条”
+    big_momentum_bars:
+      value: 2
+      unit: 根大型趋势棒
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '10'
+        locator:
+          kind: page
+          value: '188'
+        orig_page: P177
+      candidates:
+      - 2
+      - 3
+      note: 原文“两三条”；“大型”的定义待定
   provenance:
     origin: BOOK
     refs:
@@ -1048,7 +1089,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id005
+    evidence: []
   units:
   - KU-REV-TR-021
 - id: R-TRG-007
@@ -1092,7 +1133,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id005
+    evidence: []
   units:
   - KU-ENT-TR-012
 - id: R-EXE-002
@@ -1131,7 +1172,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id005
+    evidence: []
   units:
   - KU-POS-TR-005
   flag: EARLY_EXIT
@@ -1176,7 +1217,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id007 []
+    evidence: []
   units:
   - KU-AID-TR-001
   - KU-AID-TR-002
@@ -1222,7 +1263,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id007
+    evidence: []
   units:
   - KU-AID-TR-001
   - KU-AID-TR-002
@@ -1268,7 +1309,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id008 []
+    evidence: []
   units:
   - KU-TRC-TR-022
   - KU-REV-TR-035
@@ -1314,7 +1355,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id008
+    evidence: []
   units:
   - KU-TRC-TR-022
   - KU-REV-TR-035
@@ -1368,7 +1409,7 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: &id009 []
+    evidence: []
   units:
   - KU-NTC-TR-005
   - KU-TRC-TR-027
@@ -1421,7 +1462,573 @@ rules:
     effectiveness: UNVALIDATED
     reproducibility: DETERMINISTIC
     generalization: UNVALIDATED
-    evidence: *id009
+    evidence: []
   units:
   - KU-NTC-TR-005
   - KU-TRC-TR-027
+- id: R-SET-009
+  version: 1
+  name: 多头趋势中均线处的高点 2 做多
+  objective: 在多头趋势的均线回撤里，用高点 2 多头信号棒顺势买进。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - high2_long
+  - at_ema
+  - signal_bar_bull
+  - near_channel_top
+  context: 多头趋势或多头通道中出现两条腿回撤，回撤到均线。
+  preconditions: []
+  trigger:
+  - trend_state in ('BULL', 'STRONG_BULL') and high2_long and at_ema and signal_bar_bull and not near_channel_top
+  action: ENTER_LONG
+  invalidation:
+  - 信号棒低点在入场前被跌破
+  - 高点 4 也失败、跌破其低点（KU-STR-TR-022）
+  exceptions:
+  - 之前没有多头强势的高点 2 由 R-SET-007 禁止
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '15'
+      locator:
+        kind: page
+        value: '223'
+      orig_page: P222
+      quote: 最可靠的买进信号将是均线处以多头信号棒出现的高点 2，而且入场不是太靠近通道顶部。
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势中，在向均线回撤的高点 2 买进。
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '85'
+      orig_page: P51
+      quote: 对于在趋势方向上的交易，两条腿调整是一种可靠的架构。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-TR-015
+  - KU-ENT-TR-017
+  - KU-TRC-TR-001
+  - KU-STR-TR-022
+  - KU-TRC-TR-010
+  strategy_spec_refs:
+  - strategy-spec#4.12
+- id: R-SET-010
+  version: 1
+  name: 空头趋势中均线处的低点 2 做空
+  objective: 在空头趋势的均线反弹里，用低点 2 空头信号棒顺势卖出。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - low2_short
+  - at_ema
+  - signal_bar_bear
+  - near_channel_bottom
+  context: 空头趋势或空头通道中出现两条腿反弹，反弹到均线。原书按多头写，空头镜像。
+  preconditions: []
+  trigger:
+  - trend_state in ('BEAR', 'STRONG_BEAR') and low2_short and at_ema and signal_bar_bear and not near_channel_bottom
+  action: ENTER_SHORT
+  invalidation:
+  - 信号棒高点在入场前被突破
+  - 低点 4 也失败（KU-STR-TR-022）
+  exceptions:
+  - 之前没有空头强势的低点 2 由 R-SET-008 禁止
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '15'
+      locator:
+        kind: page
+        value: '223'
+      orig_page: P222
+      quote: 最可靠的买进信号将是均线处以多头信号棒出现的高点 2，而且入场不是太靠近通道顶部。
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势中，在向均线回撤的高点 2 买进。
+    - book: TR
+      chapter: P1
+      locator:
+        kind: page
+        value: '85'
+      orig_page: P51
+      quote: 对于在趋势方向上的交易，两条腿调整是一种可靠的架构。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-TR-015
+  - KU-ENT-TR-017
+  - KU-TRC-TR-001
+  - KU-STR-TR-022
+  - KU-TRC-TR-010
+  strategy_spec_refs:
+  - strategy-spec#4.12
+- id: R-SET-011
+  version: 1
+  name: 强多头趋势第一次回撤做多
+  objective: 强多头第一条腿之后的第一次回撤结束时顺势买进，预期至少测试前高。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - first_pullback
+  - pullback_ended
+  - after_buy_climax
+  context: 强多头趋势，第一条强腿之后的第一次回撤（可能只是两三根横盘棒，或第一次趋势线突破）。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BULL' and first_pullback and pullback_ended and not after_buy_climax
+  action: ENTER_LONG
+  invalidation:
+  - 回撤跌破第一条腿的起点
+  - 回撤演变成两条腿以上的深回撤（改按 S-001 看高点 2）
+  exceptions:
+  - 买进高潮之后的高点 1 不做（KU-ENT-TR-017）
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '364'
+      orig_page: P387
+      quote: 在第一条强劲腿形之后的第一个回撤入场，只是预期强势运动测试极点的交易。
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '372'
+      orig_page: P396
+      quote: 第一个趋势线突破之后很可能形成另一条趋势腿，所以是一个极好的入场
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势的强多头尖峰中，在高点 1 回撤买进，但是不要在买进高潮后买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-TR-019
+  - KU-ENT-TR-017
+  - KU-ENT-TR-005
+  - KU-TRC-TR-019
+  strategy_spec_refs:
+  - strategy-spec#3
+- id: R-SET-012
+  version: 1
+  name: 强空头趋势第一次反弹做空
+  objective: 强空头第一条腿之后的第一次反弹结束时顺势卖出，预期至少测试前低。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - first_pullback
+  - pullback_ended
+  - after_sell_climax
+  context: 强空头趋势，第一条强腿之后的第一次反弹。原书多空都有表述，此处镜像。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BEAR' and first_pullback and pullback_ended and not after_sell_climax
+  action: ENTER_SHORT
+  invalidation:
+  - 反弹突破第一条腿的起点
+  - 反弹演变成两条腿以上（改按 S-001 看低点 2）
+  exceptions:
+  - 卖出高潮之后的低点 1 不做（KU-ENT-TR-017 镜像）
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '364'
+      orig_page: P387
+      quote: 在第一条强劲腿形之后的第一个回撤入场，只是预期强势运动测试极点的交易。
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '372'
+      orig_page: P396
+      quote: 第一个趋势线突破之后很可能形成另一条趋势腿，所以是一个极好的入场
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势的强多头尖峰中，在高点 1 回撤买进，但是不要在买进高潮后买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-TR-019
+  - KU-ENT-TR-017
+  - KU-ENT-TR-005
+  - KU-TRC-TR-019
+  strategy_spec_refs:
+  - strategy-spec#3
+- id: R-SET-013
+  version: 1
+  name: 强多头 20 根以上在均线上方后，第一次触及均线做多
+  objective: 强多头长时间远离均线后，第一根收盘只略低于均线的小空头棒处顺势买进。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - bars_above_ema
+  - first_ema_touch
+  - close_below_ema_ticks
+  - pullback_bar_small_bear
+  context: 强多头趋势，至少 20 根连续棒线在均线上方，市场横盘缓慢靠近上升的均线。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BULL' and bars_above_ema >= thr.min_bars_away_from_ema and first_ema_touch and close_below_ema_ticks >= thr.min_close_beyond_ema_ticks and close_below_ema_ticks <= thr.max_close_beyond_ema_ticks
+    and pullback_bar_small_bear
+  action: ENTER_LONG
+  invalidation:
+  - 回撤棒是大空头趋势棒或收盘远低于均线
+  - 已经不是第一次触及均线
+  exceptions: []
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    min_bars_away_from_ema:
+      value: 20
+      unit: 根
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 至少 20 根连续棒线在均线同一侧
+    min_close_beyond_ema_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 回撤棒收盘只越过均线一两个跳动
+    max_close_beyond_ema_ticks:
+      value: 2
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 同上；跳动数按 ES，其他品种待定
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '132'
+      orig_page: P106
+      quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-TRC-TR-006
+  - KU-STR-TR-021
+  - KU-TRC-TR-023
+  - KU-TRC-TR-021
+- id: R-SET-014
+  version: 1
+  name: 强空头 20 根以上在均线下方后，第一次触及均线做空
+  objective: 强空头长时间远离均线后，第一根收盘只略高于均线的小多头棒处顺势卖出。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - bars_below_ema
+  - first_ema_touch
+  - close_above_ema_ticks
+  - pullback_bar_small_bull
+  context: 强空头趋势，至少 20 根连续棒线在均线下方，市场横盘缓慢靠近下降的均线。原书按多头写，空头镜像。
+  preconditions: []
+  trigger:
+  - trend_state == 'STRONG_BEAR' and bars_below_ema >= thr.min_bars_away_from_ema and first_ema_touch and close_above_ema_ticks >= thr.min_close_beyond_ema_ticks and close_above_ema_ticks <= thr.max_close_beyond_ema_ticks
+    and pullback_bar_small_bull
+  action: ENTER_SHORT
+  invalidation:
+  - 反弹棒是大多头趋势棒或收盘远高于均线
+  - 已经不是第一次触及均线
+  exceptions: []
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    min_bars_away_from_ema:
+      value: 20
+      unit: 根
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 至少 20 根连续棒线在均线同一侧
+    min_close_beyond_ema_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 回撤棒收盘只越过均线一两个跳动
+    max_close_beyond_ema_ticks:
+      value: 2
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 同上；跳动数按 ES，其他品种待定
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '132'
+      orig_page: P106
+      quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-TRC-TR-006
+  - KU-STR-TR-021
+  - KU-TRC-TR-023
+  - KU-TRC-TR-021
+- id: R-SET-015
+  version: 1
+  name: 多头微型通道第一次跌破前一棒低点后的高点 1 做多
+  objective: 多头趋势中的多头微型通道第一次被向下刺穿后，在刺穿棒高点上方顺势买进。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - bull_microchannel_bars
+  - first_microchannel_break
+  - after_buy_climax
+  - at_range_top
+  context: 多头趋势中的多头微型通道（连续多根没有跌破前一棒低点），第一次出现跌破前一棒低点的棒线。
+  preconditions: []
+  trigger:
+  - trend_state in ('BULL', 'STRONG_BULL') and bull_microchannel_bars >= thr.min_microchannel_bars and first_microchannel_break and not after_buy_climax and not at_range_top
+  action: ENTER_LONG
+  invalidation:
+  - 刺穿棒之后继续下跌、跌破刺穿棒低点
+  exceptions:
+  - 微型通道在交易区间顶部时不做（KU-RNG-TR-009）
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    min_microchannel_bars:
+      value: 3
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 2
+      - 3
+      - 5
+      note: 原书说微型趋势线约 2–10 根棒线，且棒线越多第一次回撤越难反转；门槛 3 待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '247'
+      orig_page: P250
+      quote: 多头微型通道中的棒线越多，空头突破就越不可能令多头趋势反转。
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '248'
+      orig_page: P252
+      quote: 对趋势线的突破形成一个顺势入场架构。
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '246'
+      orig_page: P249
+      quote: 棒线越多、棒线越强（比如具有与微型通道方向相同的大趋势实体的棒线）、尾线越短、微型通道越强，那么第一个回撤就越可能不会令趋势反转。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-TR-016
+  - KU-TRC-TR-019
+  - KU-ENT-TR-017
+  - KU-RNG-TR-009
+  strategy_spec_refs:
+  - strategy-spec#4.13
+- id: R-SET-016
+  version: 1
+  name: 空头微型通道第一次突破前一棒高点后的低点 1 做空
+  objective: 空头趋势中的空头微型通道第一次被向上刺穿后，在刺穿棒低点下方顺势卖出。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - bear_microchannel_bars
+  - first_microchannel_break
+  - after_sell_climax
+  - at_range_bottom
+  context: 空头趋势中的空头微型通道，第一次出现突破前一棒高点的棒线。
+  preconditions: []
+  trigger:
+  - trend_state in ('BEAR', 'STRONG_BEAR') and bear_microchannel_bars >= thr.min_microchannel_bars and first_microchannel_break and not after_sell_climax and not at_range_bottom
+  action: ENTER_SHORT
+  invalidation:
+  - 刺穿棒之后继续上涨、突破刺穿棒高点
+  exceptions:
+  - 微型通道在交易区间底部时不做（KU-RNG-TR-009）
+  risk: 只说明形态成立；风险层、背景层的禁止压过它（R-RISK-001、R-CTX-003、R-CTX-006／007 等）。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    min_microchannel_bars:
+      value: 3
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 2
+      - 3
+      - 5
+      note: 原书说微型趋势线约 2–10 根棒线，且棒线越多第一次回撤越难反转；门槛 3 待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '247'
+      orig_page: P250
+      quote: 多头微型通道中的棒线越多，空头突破就越不可能令多头趋势反转。
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '248'
+      orig_page: P252
+      quote: 对趋势线的突破形成一个顺势入场架构。
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '246'
+      orig_page: P249
+      quote: 棒线越多、棒线越强（比如具有与微型通道方向相同的大趋势实体的棒线）、尾线越短、微型通道越强，那么第一个回撤就越可能不会令趋势反转。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-ENT-TR-016
+  - KU-TRC-TR-019
+  - KU-ENT-TR-017
+  - KU-RNG-TR-009
+  strategy_spec_refs:
+  - strategy-spec#4.13

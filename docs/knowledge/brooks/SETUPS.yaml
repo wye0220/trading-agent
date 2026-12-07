@@ -1,1 +1,690 @@
-setups: []
+setups:
+- id: S-001
+  version: 1
+  name: 趋势中均线处的高点 2／低点 2
+  category: TREND_CONTINUATION
+  market_context: 多头趋势或多头通道中，两条腿回撤到均线；空头镜像。总在场内方向与交易方向一致，之前有同向强势（高点 1 腿突破趋势线或强趋势棒）。
+  setup_conditions:
+  - trend_state 为 BULL 或 STRONG_BULL（做多）／BEAR 或 STRONG_BEAR（做空）
+  - 回撤计数为高点 2（低点 2），即回撤中第二次出现高点超过前一棒高点的棒线（KU-STR-TR-022）
+  - 信号棒在均线处，且是多头（空头）实体
+  - 入场位置不太靠近通道顶部（底部）
+  - 之前有同向强势，否则 R-SET-007／008 禁止
+  entry_zone: 均线附近，两条腿回撤的末端。
+  entry_trigger: 在高点 2 信号棒高点上方 thr.entry_offset_ticks 挂止损买单（低点 2 镜像）；该棒结束仍未触发就撤单（KU-ENT-TR-006）。
+  entry_price_calc: 信号棒高点 + 1 跳（做空：信号棒低点 − 1 跳），以整数 tick 计。
+  stop_loss_calc: 初始止损在信号棒另一端外 1 跳（KU-RSK-TR-004 的算法用于顺势入场）；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只能朝有利方向移动。
+  take_profit_calc: 首次了结不早于 thr.first_exit_r（1R）；trend_state 为 STRONG_* 时不早于 thr.strong_trend_first_exit_r（2R），除非出现强反向入场形态（KU-EXT-TR-003）。止损距离不得大于目标距离（R-RISK-001）。剩余仓位按移动止损管理。
+  trailing_stop_rules:
+  - 初始止损先不动：强趋势里不要在新极点之前把止损移到保本（KU-RSK-TR-010）；入场棒收盘前不收紧止损（R-EXE-002）。
+  - 价格回到入场区后又创出新极点，再把止损移到最近回撤极点外 1 跳，此后每个新极点照此上移，只朝有利方向移动（KU-RSK-TR-009）。
+  - 达到首次了结目标后只了结一部分，剩余仓位止损在保本或更有利处，没有反向入场形态之前不清仓（KU-POS-TR-001、R-EXE-001）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出（结构止损太远就减手数，仍超预算就不做，KU-RSK-TR-005／007）；纸面评测固定 1 手、按研究风险单位计 R。
+  invalidation:
+  - 入场前信号棒的另一端被突破
+  - 高点 4／低点 4 也失败：不再是原趋势的回撤（KU-STR-TR-022）
+  - 总在场内方向翻转（R-CTX-006／007）
+  reentry_conditions:
+  - 止损后只在出现新的计数（高点 3 楔形旗形、高点 4）且仍满足背景条件时再入场，次数受 thr.max_attempts 限制
+  - 同一回撤里不因为“价格更便宜”而重复买进；二次入场价格优于首次时按 R-TRG-007 不做
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-009
+  - R-SET-010
+  - R-SET-007
+  - R-SET-008
+  - R-TRG-007
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '4'
+        locator:
+          kind: page
+          value: '114'
+        orig_page: P86
+        quote: 最好的入场方式是利用止损单在前一棒上方或下方 1 个跳动处入场，如果止损没有被击中，那么就取消订单，寻找新的位置下单。
+      note: 期货在信号棒外 1 跳挂止损单；股票作者说几个跳动，未定
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+      note: 一般至少 1R；强趋势 2R 见 strong_trend_first_exit_r
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 1
+      - 2
+      note: 原书没有给出同一 Setup 的尝试上限；取 2 是参照 KU-STR-TR-020（市场常两次尝试，两次失败就反向），待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '15'
+      locator:
+        kind: page
+        value: '223'
+      orig_page: P222
+      quote: 最可靠的买进信号将是均线处以多头信号棒出现的高点 2，而且入场不是太靠近通道顶部。
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势中，在向均线回撤的高点 2 买进。
+    - book: TR
+      chapter: '7'
+      locator:
+        kind: page
+        value: '180'
+      orig_page: P167
+      quote: 单独一个高点 2 并不成为一个架构。首先必须有早期的强势，通常是高点1 腿突破趋势线的形式，或者至少先前有一条强多头趋势棒。
+    - book: TR
+      chapter: front
+      locator:
+        kind: page
+        value: '68'
+      orig_page: P33
+      quote: 在多头趋势或交易区间中，回撤已经结束的可靠信号是当前棒线的高点至少比前一棒线的高点高出了 1 个跳动。
+  quant_features:
+  - feature: trend_state
+    definition: STRONG_BULL／BULL／RANGE／BEAR／STRONG_BEAR，强弱按 KU-STR-TR-021 的征兆清单打分划分，分界待回测
+    basis: PARAMETER_TO_TEST
+  - feature: at_ema
+    definition: 信号棒的低点（多头）或高点（空头）距 20 根 EMA 不超过若干跳；原书只说“均线处”，距离待回测
+    basis: PARAMETER_TO_TEST
+  - feature: high2_long
+    definition: 按 KU-STR-TR-022 计数：回撤中第二次出现高点比前一棒高至少 1 跳的棒线
+    basis: AUTHOR_STATED
+  - feature: signal_bar_bull
+    definition: 收盘高于开盘；实体占比门槛待回测
+    basis: PARAMETER_TO_TEST
+  - feature: near_channel_top
+    definition: 入场价距通道线（或当日高点）的距离占当日平均区间的比例低于门槛；原书只说“不太靠近”
+    basis: PARAMETER_TO_TEST
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - STRONG_BULL
+    - BULL
+    - STRONG_BEAR
+    - BEAR
+    notes: 逐 bar 计算高点／低点计数，只用信号棒收盘时已可得的数据；入场按 STOP_LIMIT_NEXT_BAR，同一根内止损与目标先后不明按止损；按 trend_state 分组统计。
+  units:
+  - KU-ENT-TR-015
+  - KU-ENT-TR-017
+  - KU-TRC-TR-001
+  - KU-TRC-TR-010
+  - KU-STR-TR-022
+  - KU-ENT-TR-006
+  - KU-EXT-TR-003
+  - KU-RSK-TR-009
+  strategy_spec_refs:
+  - strategy-spec#4.12
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+- id: S-002
+  version: 1
+  name: 强趋势第一次回撤（第一次趋势线突破）
+  category: TREND_CONTINUATION
+  market_context: 强趋势（尖峰或开盘起趋势），第一条强腿之后的第一次回撤；回撤可能只是两三根横盘棒。大多数强势运动至少有两条腿。
+  setup_conditions:
+  - trend_state 为 STRONG_BULL（做多）或 STRONG_BEAR（做空）
+  - 这是第一条强腿之后的第一次回撤，或第一次趋势线突破
+  - 回撤结束：出现高点超过前一棒高点（做多）的棒线
+  - 不是刚出现买进高潮（卖出高潮）之后
+  entry_zone: 第一次回撤的末端，常在前一棒低点附近或均线之上。
+  entry_trigger: 回撤结束棒高点上方 thr.entry_offset_ticks 挂止损买单（做空镜像）；未触发即撤单。强趋势里不挑信号棒强弱（KU-ENT-TR-005）。
+  entry_price_calc: 回撤结束棒高点 + 1 跳（做空：低点 − 1 跳）。
+  stop_loss_calc: 初始止损在信号棒另一端外 1 跳（KU-RSK-TR-004 的算法用于顺势入场）；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只能朝有利方向移动。
+  take_profit_calc: 首次了结不早于 thr.first_exit_r（1R）；trend_state 为 STRONG_* 时不早于 thr.strong_trend_first_exit_r（2R），除非出现强反向入场形态（KU-EXT-TR-003）。止损距离不得大于目标距离（R-RISK-001）。剩余仓位按移动止损管理。预期至少测试第一条腿的极点（KU-ENT-TR-019）。
+  trailing_stop_rules:
+  - 初始止损先不动：强趋势里不要在新极点之前把止损移到保本（KU-RSK-TR-010）；入场棒收盘前不收紧止损（R-EXE-002）。
+  - 价格回到入场区后又创出新极点，再把止损移到最近回撤极点外 1 跳，此后每个新极点照此上移，只朝有利方向移动（KU-RSK-TR-009）。
+  - 达到首次了结目标后只了结一部分，剩余仓位止损在保本或更有利处，没有反向入场形态之前不清仓（KU-POS-TR-001、R-EXE-001）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出（结构止损太远就减手数，仍超预算就不做，KU-RSK-TR-005／007）；纸面评测固定 1 手、按研究风险单位计 R。
+  invalidation:
+  - 回撤跌破第一条腿起点
+  - 出现反向强腿并突破重要趋势线后，不再按第一次回撤处理
+  reentry_conditions:
+  - 第一次回撤入场止损后，不再按“第一次回撤”入场；之后的回撤按 S-001 的高点 2 或 S-003 判断
+  - 错过第一次回撤时，不改做逆势（KU-NTC-TR-005）
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-011
+  - R-SET-012
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '4'
+        locator:
+          kind: page
+          value: '114'
+        orig_page: P86
+        quote: 最好的入场方式是利用止损单在前一棒上方或下方 1 个跳动处入场，如果止损没有被击中，那么就取消订单，寻找新的位置下单。
+      note: 期货在信号棒外 1 跳挂止损单；股票作者说几个跳动，未定
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+      note: 一般至少 1R；强趋势 2R 见 strong_trend_first_exit_r
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 1
+      - 2
+      note: 原书没有给出同一 Setup 的尝试上限；取 2 是参照 KU-STR-TR-020（市场常两次尝试，两次失败就反向），待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '364'
+      orig_page: P387
+      quote: 在第一条强劲腿形之后的第一个回撤入场，只是预期强势运动测试极点的交易。
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '365'
+      orig_page: P388
+      quote: 市场具有惯性，首次尝试结束趋势通道失败。
+    - book: TR
+      chapter: '23'
+      locator:
+        kind: page
+        value: '372'
+      orig_page: P396
+      quote: 第一个趋势线突破之后很可能形成另一条趋势腿，所以是一个极好的入场
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势的强多头尖峰中，在高点 1 回撤买进，但是不要在买进高潮后买进。
+  quant_features:
+  - feature: trend_state
+    definition: STRONG_BULL／BULL／RANGE／BEAR／STRONG_BEAR，强弱按 KU-STR-TR-021 的征兆清单打分划分，分界待回测
+    basis: PARAMETER_TO_TEST
+  - feature: first_pullback
+    definition: 第一条强腿（尖峰）之后第一次出现不创新极值的棒线起算的回撤
+    basis: PARAMETER_TO_TEST
+  - feature: pullback_ended
+    definition: 回撤中第一次出现高点超过前一棒高点的棒线（做多）
+    basis: AUTHOR_STATED
+  - feature: after_buy_climax
+    definition: 买进高潮的判定（连续大趋势棒、通道线过冲等）门槛待回测
+    basis: PARAMETER_TO_TEST
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - STRONG_BULL
+    - BULL
+    - STRONG_BEAR
+    - BEAR
+    notes: 与 strategy-spec 第三节的 Spike／回调定义对照回测；只用已收线数据；按 trend_state 和开盘后时段分组。
+  units:
+  - KU-ENT-TR-019
+  - KU-ENT-TR-017
+  - KU-ENT-TR-005
+  - KU-TRC-TR-019
+  - KU-ENT-TR-006
+  - KU-EXT-TR-003
+  - KU-RSK-TR-010
+  strategy_spec_refs:
+  - strategy-spec#3
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+- id: S-003
+  version: 1
+  name: 均线缺口：强趋势远离均线 20 根后第一次触及均线
+  category: TREND_CONTINUATION
+  market_context: 强趋势中至少 20 根连续棒线在均线同一侧，市场横盘缓慢靠近均线。午后（14:30 ET 后）出现时常是可靠的顺势机会（KU-TRC-TR-021）。
+  setup_conditions:
+  - trend_state 为 STRONG_BULL（做多）或 STRONG_BEAR（做空）
+  - 连续在均线同一侧的根数 ≥ thr.min_bars_away_from_ema（20，作者给出）
+  - 这是第一次触及均线
+  - 回撤棒是小的逆势趋势棒，收盘只越过均线 thr.min_close_beyond_ema_ticks～thr.max_close_beyond_ema_ticks（1～2 跳，作者给出）
+  entry_zone: 均线处。
+  entry_trigger: 回撤棒高点上方 thr.entry_offset_ticks 挂止损买单（做空镜像）。原书也允许在该棒收盘时买进；这里取止损单入场这一保守做法。
+  entry_price_calc: 回撤棒高点 + 1 跳（做空：低点 − 1 跳）。
+  stop_loss_calc: 初始止损在信号棒另一端外 1 跳（KU-RSK-TR-004 的算法用于顺势入场）；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只能朝有利方向移动。
+  take_profit_calc: 首次了结不早于 thr.first_exit_r（1R）；trend_state 为 STRONG_* 时不早于 thr.strong_trend_first_exit_r（2R），除非出现强反向入场形态（KU-EXT-TR-003）。止损距离不得大于目标距离（R-RISK-001）。剩余仓位按移动止损管理。
+  trailing_stop_rules:
+  - 初始止损先不动：强趋势里不要在新极点之前把止损移到保本（KU-RSK-TR-010）；入场棒收盘前不收紧止损（R-EXE-002）。
+  - 价格回到入场区后又创出新极点，再把止损移到最近回撤极点外 1 跳，此后每个新极点照此上移，只朝有利方向移动（KU-RSK-TR-009）。
+  - 达到首次了结目标后只了结一部分，剩余仓位止损在保本或更有利处，没有反向入场形态之前不清仓（KU-POS-TR-001、R-EXE-001）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出（结构止损太远就减手数，仍超预算就不做，KU-RSK-TR-005／007）；纸面评测固定 1 手、按研究风险单位计 R。
+  invalidation:
+  - 回撤棒是大逆势趋势棒或收盘远越过均线
+  - 已不是第一次触及均线
+  - 出现两根连续趋势棒收在均线两侧，强趋势征兆减弱（KU-STR-TR-021）
+  reentry_conditions:
+  - 第一次触及均线的入场止损后，不再按本 Setup 入场；之后的回撤按 S-001 判断
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-013
+  - R-SET-014
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '4'
+        locator:
+          kind: page
+          value: '114'
+        orig_page: P86
+        quote: 最好的入场方式是利用止损单在前一棒上方或下方 1 个跳动处入场，如果止损没有被击中，那么就取消订单，寻找新的位置下单。
+      note: 期货在信号棒外 1 跳挂止损单；股票作者说几个跳动，未定
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+      note: 一般至少 1R；强趋势 2R 见 strong_trend_first_exit_r
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 1
+      - 2
+      note: 原书没有给出同一 Setup 的尝试上限；取 2 是参照 KU-STR-TR-020（市场常两次尝试，两次失败就反向），待回测
+    min_bars_away_from_ema:
+      value: 20
+      unit: 根
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 至少 20 根连续棒线在均线同一侧
+    min_close_beyond_ema_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 回撤棒收盘只越过均线一两个跳动
+    max_close_beyond_ema_ticks:
+      value: 2
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '6'
+        locator:
+          kind: page
+          value: '132'
+        orig_page: P106
+        quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+      note: 同上；跳动数按 ES，其他品种待定
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '6'
+      locator:
+        kind: page
+        value: '132'
+      orig_page: P106
+      quote: 如果有一轮强多头趋势，而且至少 20 条连续棒线已经位于均线上方，市场横盘缓慢靠近上升的均线，那么就要准备在收盘价仅低于均线一两个跳动的第一条小型空头趋势棒收盘后买进。
+    - book: TR
+      chapter: front
+      locator:
+        kind: page
+        value: '60'
+      orig_page: P26
+      quote: 下面是通常发现于强趋势中的一些特征：
+    - book: TR
+      chapter: '17'
+      locator:
+        kind: page
+        value: '266'
+      orig_page: P273
+      quote: 它们形成于上午 11:30 之后，在那个时间常常形成很强的逆势运动，把交易者套出趋势，套入错误方向。
+  quant_features:
+  - feature: trend_state
+    definition: STRONG_BULL／BULL／RANGE／BEAR／STRONG_BEAR，强弱按 KU-STR-TR-021 的征兆清单打分划分，分界待回测
+    basis: PARAMETER_TO_TEST
+  - feature: bars_above_ema
+    definition: 连续收盘在 20 根 EMA 上方（空头为下方）的根数；作者门槛 20
+    basis: AUTHOR_STATED
+  - feature: close_below_ema_ticks
+    definition: 回撤棒收盘低于 EMA 的跳动数；作者给出 1～2 跳（ES）
+    basis: AUTHOR_STATED
+  - feature: pullback_bar_small_bear
+    definition: 实体为空头、全幅不大于近期平均棒幅；“小”的门槛待回测
+    basis: PARAMETER_TO_TEST
+  - feature: first_ema_touch
+    definition: 本段连续远离之后第一次有棒线触及 EMA
+    basis: AUTHOR_STATED
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - STRONG_BULL
+    - BULL
+    - STRONG_BEAR
+    - BEAR
+    notes: EMA 周期按项目统一定义（20）；逐 bar 计数，只用收线数据；按 trend_state 和是否 14:30 ET 后分组。
+  units:
+  - KU-TRC-TR-006
+  - KU-STR-TR-021
+  - KU-TRC-TR-023
+  - KU-TRC-TR-021
+  - KU-ENT-TR-006
+  - KU-EXT-TR-003
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+- id: S-004
+  version: 1
+  name: 微型通道第一次突破：高点 1／低点 1
+  category: TREND_CONTINUATION
+  market_context: 趋势中的顺向微型通道（多根棒线贴着同一条微型趋势线，没有跌破前一棒低点），第一次出现反向刺穿前一棒极点的棒线。买家远多于卖家，第一次刺穿通常走不远。
+  setup_conditions:
+  - trend_state 为 BULL／STRONG_BULL（做多）或 BEAR／STRONG_BEAR（做空），总在场内方向与通道同向
+  - 微型通道根数 ≥ thr.min_microchannel_bars（待回测）
+  - 这是通道第一次被反向刺穿
+  - 不是刚出现买进（卖出）高潮之后（KU-ENT-TR-017）
+  - 微型通道不在交易区间顶部（做多）／底部（做空）（KU-RNG-TR-009）
+  entry_zone: 刺穿棒附近。
+  entry_trigger: 刺穿棒高点上方 thr.entry_offset_ticks 挂止损买单（做空镜像）；未触发即撤单。
+  entry_price_calc: 刺穿棒高点 + 1 跳（做空：低点 − 1 跳）。
+  stop_loss_calc: 初始止损在信号棒另一端外 1 跳（KU-RSK-TR-004 的算法用于顺势入场）；结构止损超出单笔预算时减手数，仍超出就不做（KU-RSK-TR-005／007）。止损只能朝有利方向移动。
+  take_profit_calc: 首次了结不早于 thr.first_exit_r（1R）；trend_state 为 STRONG_* 时不早于 thr.strong_trend_first_exit_r（2R），除非出现强反向入场形态（KU-EXT-TR-003）。止损距离不得大于目标距离（R-RISK-001）。剩余仓位按移动止损管理。
+  trailing_stop_rules:
+  - 初始止损先不动：强趋势里不要在新极点之前把止损移到保本（KU-RSK-TR-010）；入场棒收盘前不收紧止损（R-EXE-002）。
+  - 价格回到入场区后又创出新极点，再把止损移到最近回撤极点外 1 跳，此后每个新极点照此上移，只朝有利方向移动（KU-RSK-TR-009）。
+  - 达到首次了结目标后只了结一部分，剩余仓位止损在保本或更有利处，没有反向入场形态之前不清仓（KU-POS-TR-001、R-EXE-001）。
+  position_sizing:
+    method: RISK_BUDGET_COMPUTED_BY_PYTHON
+    note: 人工计划的手数由 Python 按账户预算和止损距离算出（结构止损太远就减手数，仍超预算就不做，KU-RSK-TR-005／007）；纸面评测固定 1 手、按研究风险单位计 R。
+  invalidation:
+  - 刺穿后继续反向、越过刺穿棒另一端
+  - 微型通道位于交易区间顶部或均线下方的空头旗形中（做多时）
+  reentry_conditions:
+  - 高点 1 失败后不立刻重复买进；等两条腿回撤后的高点 2（S-001）
+  max_attempts: thr.max_attempts
+  no_trade_conditions:
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  rules:
+  - R-SET-015
+  - R-SET-016
+  - R-RISK-001
+  - R-CTX-003
+  - R-CTX-006
+  - R-CTX-007
+  thresholds:
+    entry_offset_ticks:
+      value: 1
+      unit: tick
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '4'
+        locator:
+          kind: page
+          value: '114'
+        orig_page: P86
+        quote: 最好的入场方式是利用止损单在前一棒上方或下方 1 个跳动处入场，如果止损没有被击中，那么就取消订单，寻找新的位置下单。
+      note: 期货在信号棒外 1 跳挂止损单；股票作者说几个跳动，未定
+    first_exit_r:
+      value: 1
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '283'
+        orig_page: P293
+        quote: 大多数交易者永远不应该让所冒的风险大于自己的回报。
+      note: 一般至少 1R；强趋势 2R 见 strong_trend_first_exit_r
+    strong_trend_first_exit_r:
+      value: 2
+      unit: R
+      basis: AUTHOR_STATED
+      source:
+        book: TR
+        chapter: '18'
+        locator:
+          kind: page
+          value: '292'
+        orig_page: P303
+        quote: 只要趋势强劲，那么就要拒绝获利了结，直到利润至少达到初始风险的两倍，这一直是最好的选择。
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 1
+      - 2
+      note: 原书没有给出同一 Setup 的尝试上限；取 2 是参照 KU-STR-TR-020（市场常两次尝试，两次失败就反向），待回测
+    min_microchannel_bars:
+      value: 3
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      candidates:
+      - 2
+      - 3
+      - 5
+      note: 原书说微型趋势线约 2–10 根棒线，且棒线越多第一次回撤越难反转；门槛 3 待回测
+  provenance:
+    origin: BOOK
+    refs:
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '247'
+      orig_page: P250
+      quote: 多头微型通道中的棒线越多，空头突破就越不可能令多头趋势反转。
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '248'
+      orig_page: P252
+      quote: 对趋势线的突破形成一个顺势入场架构。
+    - book: TR
+      chapter: '16'
+      locator:
+        kind: page
+        value: '246'
+      orig_page: P249
+      quote: 棒线越多、棒线越强（比如具有与微型通道方向相同的大趋势实体的棒线）、尾线越短、微型通道越强，那么第一个回撤就越可能不会令趋势反转。
+    - book: TR
+      chapter: '18'
+      locator:
+        kind: page
+        value: '279'
+      orig_page: P289
+      quote: 多头趋势的强多头尖峰中，在高点 1 回撤买进，但是不要在买进高潮后买进。
+  quant_features:
+  - feature: trend_state
+    definition: STRONG_BULL／BULL／RANGE／BEAR／STRONG_BEAR，强弱按 KU-STR-TR-021 的征兆清单打分划分，分界待回测
+    basis: PARAMETER_TO_TEST
+  - feature: bull_microchannel_bars
+    definition: 连续没有棒线跌破前一棒低点的根数；作者描述约 2–10 根，门槛待回测
+    basis: PARAMETER_TO_TEST
+  - feature: first_microchannel_break
+    definition: 通道形成后第一根低点低于前一棒低点的棒线
+    basis: AUTHOR_STATED
+  - feature: at_range_top
+    definition: 价格位于当日交易区间上部的判定，门槛待回测
+    basis: PARAMETER_TO_TEST
+  backtest_params:
+    timeframes:
+    - 5m
+    session: RTH
+    regime_groups:
+    - STRONG_BULL
+    - BULL
+    - STRONG_BEAR
+    - BEAR
+    notes: 与 strategy-spec 4.13（非 Spike 背景的 H1／L1）对照；只用收线数据；按 trend_state 和通道根数分组。
+  units:
+  - KU-ENT-TR-016
+  - KU-TRC-TR-019
+  - KU-ENT-TR-017
+  - KU-RNG-TR-009
+  - KU-ENT-TR-006
+  - KU-EXT-TR-003
+  strategy_spec_refs:
+  - strategy-spec#4.13
+  backtest_results: NOT_RUN
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
