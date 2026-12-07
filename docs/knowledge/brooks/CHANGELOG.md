@@ -635,3 +635,28 @@ reason: 区间篇第七批：第 8–10 章缺口和区间的测量运动、失�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 108-118"}
 ```
+
+## 0.22.0 — RG-B8 区间篇第八批（第三部分导论：回撤）
+
+```yaml
+version: 0.22.0
+date: 2026-12-06
+changes:
+  - {id: KU-RNG-RG-003, kind: ADDED}
+  - {id: KU-TRC-RG-007, kind: ADDED}
+  - {id: KU-PSY-RG-007, kind: ADDED}
+  - {id: KU-REV-RG-015, kind: ADDED}
+  - {id: KU-REV-RG-016, kind: ADDED}
+  - {id: KU-TRC-RG-008, kind: ADDED}
+  - {id: KU-FBO-RG-007, kind: ADDED}
+  - {id: KU-ENT-RG-008, kind: ADDED}
+  - {id: KU-ENT-RG-009, kind: ADDED}
+  - {id: KU-AID-RG-002, kind: ADDED}
+  - {id: KU-EXT-RG-012, kind: ADDED}
+  - {id: KU-TRC-RG-009, kind: ADDED}
+  - {id: KU-ENT-RG-010, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第八批：第三部分导论（回撤：趋势转变为交易区间）
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 119-136"}
+```
