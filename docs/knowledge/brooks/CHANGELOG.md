@@ -844,3 +844,20 @@ reason: 区间篇第十七批：第四部分导论后半（交易区间），第
 evidence:
   - {kind: SOURCE, ref: "RG PDF 250-266"}
 ```
+
+## 0.32.0 — RG-B18 区间篇第十八批（第 21 章：交易区间交易范例）
+
+```yaml
+version: 0.32.0
+date: 2026-12-06
+changes:
+  - {id: KU-RNG-RG-014, kind: ADDED}
+  - {id: KU-RSK-RG-006, kind: ADDED}
+  - {id: KU-REG-RG-008, kind: ADDED}
+  - {id: KU-EXT-RG-014, kind: ADDED}
+  - {id: KU-LIQ-RG-015, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十八批：第 21 章交易区间交易范例
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 267-275"}
+```
