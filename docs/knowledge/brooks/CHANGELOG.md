@@ -988,3 +988,19 @@ reason: 区间篇第二十五批：第 25 章第三部分（方向概率与失�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 351-363"}
 ```
+
+## 0.40.0 — RG-B26 区间篇第二十六批（第 26 章：做一笔交易需要两个理由；第 27 章：使用止损单入场）
+
+```yaml
+version: 0.40.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-RG-027, kind: ADDED}
+  - {id: KU-REV-RG-027, kind: ADDED}
+  - {id: KU-NTC-RG-008, kind: ADDED}
+  - {id: KU-ENT-RG-028, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十六批：第 26 章两个理由、第 27 章止损单入场
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 364-372"}
+```
