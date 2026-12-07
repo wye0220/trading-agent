@@ -971,3 +971,20 @@ reason: 区间篇第二十四批：第 25 章第二部分（交易者方程的�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 337-350"}
 ```
+
+## 0.39.0 — RG-B25 区间篇第二十五批（第 25 章第三部分：方向概率与失衡，PDF 351–363）
+
+```yaml
+version: 0.39.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RG-010, kind: ADDED}
+  - {id: KU-ENT-RG-026, kind: ADDED}
+  - {id: KU-RSK-RG-013, kind: ADDED}
+  - {id: KU-EXT-RG-021, kind: ADDED}
+  - {id: KU-REG-RG-011, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十五批：第 25 章第三部分（方向概率与失衡）；第 25 章处理完毕
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 351-363"}
+```
