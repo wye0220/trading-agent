@@ -1,6 +1,6 @@
 # 知识库元数据。version 是语义版本，每次发布在 CHANGELOG.md 记一条。
 # 实际生效的版本标识 kb_version = <version>+<内容摘要前 12 位>，由 `knowledge validate` 算出。
 name: brooks-price-action
-version: 0.22.0
+version: 0.23.0
 author_scope: Al Brooks, Trading Price Action 三部曲
 dev_visible_through: 2024-12-31   # 测试用例只能用合成数据；这条只作提示

@@ -660,3 +660,26 @@ reason: 区间篇第八批：第三部分导论（回撤：趋势转变为交易
 evidence:
   - {kind: SOURCE, ref: "RG PDF 119-136"}
 ```
+
+## 0.23.0 — RG-B9 区间篇第九批（第 11 章：第一回撤序列；第 12 章：双重顶空头旗形和双重底多头旗形）
+
+```yaml
+version: 0.23.0
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-RG-010, kind: ADDED}
+  - {id: KU-ENT-RG-011, kind: ADDED}
+  - {id: KU-PSY-RG-008, kind: ADDED}
+  - {id: KU-RNG-RG-004, kind: ADDED}
+  - {id: KU-TRC-RG-011, kind: ADDED}
+  - {id: KU-TRC-RG-012, kind: ADDED}
+  - {id: KU-FBO-RG-008, kind: ADDED}
+  - {id: KU-RSK-RG-003, kind: ADDED}
+  - {id: KU-STR-RG-007, kind: ADDED}
+  - {id: KU-RNG-RG-005, kind: ADDED}
+  - {id: KU-ENT-RG-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第九批：第 11 章第一回撤序列、第 12 章双重顶空头旗形和双重底多头旗形
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 137-158"}
+```

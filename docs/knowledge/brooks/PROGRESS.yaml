@@ -369,17 +369,19 @@ books:
     - id: '11'
       title: 第一回撤序列：棒线、微型趋势线、均线、均线缺口、主要趋势线
       pdf_pages: 137-143
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（2 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B9
     - id: '12'
       title: 双重顶空头旗形和双重底多头旗形
       pdf_pages: 144-158
-      status: UNPROCESSED
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（7 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
+      batch: RG-B9
     - id: '13'
       title: 20 缺口棒
       pdf_pages: 159-163
