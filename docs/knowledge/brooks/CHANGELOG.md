@@ -861,3 +861,22 @@ reason: 区间篇第十八批：第 21 章交易区间交易范例
 evidence:
   - {kind: SOURCE, ref: "RG PDF 267-275"}
 ```
+
+## 0.33.0 — RG-B19 区间篇第十九批（第 22 章前半：紧凑交易区间，PDF 276–288）
+
+```yaml
+version: 0.33.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RG-006, kind: ADDED}
+  - {id: KU-EXT-RG-015, kind: ADDED}
+  - {id: KU-PSY-RG-014, kind: ADDED}
+  - {id: KU-RNG-RG-015, kind: ADDED}
+  - {id: KU-STR-RG-011, kind: ADDED}
+  - {id: R-CTX-012, kind: ADDED}
+  - {id: R-CTX-013, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十九批：第 22 章前半（紧凑交易区间）；新增规则 R-CTX-012／013；第 22 章仍为部分处理
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 276-288"}
+```
