@@ -801,3 +801,26 @@ reason: 区间篇第十五批：第 19 章决斗线、第 20 章双重顶底与�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 224-232"}
 ```
+
+## 0.30.0 — RG-B16 区间篇第十六批（第四部分导论前半：交易区间，PDF 233–249）
+
+```yaml
+version: 0.30.0
+date: 2026-12-06
+changes:
+  - {id: KU-RNG-RG-010, kind: ADDED}
+  - {id: KU-RNG-RG-011, kind: ADDED}
+  - {id: KU-LIQ-RG-014, kind: ADDED}
+  - {id: KU-BRK-RG-015, kind: ADDED}
+  - {id: KU-PSY-RG-011, kind: ADDED}
+  - {id: KU-RNG-RG-012, kind: ADDED}
+  - {id: KU-NTC-RG-005, kind: ADDED}
+  - {id: KU-RNG-RG-013, kind: ADDED}
+  - {id: KU-RSK-RG-005, kind: ADDED}
+  - {id: KU-ENT-RG-022, kind: ADDED}
+  - {id: KU-PSY-RG-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十六批：第四部分导论前半（交易区间）；第四部分导论仍为部分处理
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 233-249"}
+```
