@@ -824,3 +824,23 @@ reason: 区间篇第十六批：第四部分导论前半（交易区间）；第
 evidence:
   - {kind: SOURCE, ref: "RG PDF 233-249"}
 ```
+
+## 0.31.0 — RG-B17 区间篇第十七批（第四部分导论后半：交易区间，PDF 250–266）
+
+```yaml
+version: 0.31.0
+date: 2026-12-06
+changes:
+  - {id: KU-REG-RG-007, kind: ADDED}
+  - {id: KU-ENT-RG-023, kind: ADDED}
+  - {id: KU-REV-RG-023, kind: ADDED}
+  - {id: KU-REV-RG-024, kind: ADDED}
+  - {id: KU-FBO-RG-012, kind: ADDED}
+  - {id: KU-AID-RG-003, kind: ADDED}
+  - {id: KU-TRC-RG-018, kind: ADDED}
+  - {id: KU-PSY-RG-013, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十七批：第四部分导论后半（交易区间），第四部分导论完成
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 250-266"}
+```
