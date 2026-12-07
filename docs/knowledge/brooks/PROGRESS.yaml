@@ -500,7 +500,7 @@ books:
       unparseable_items:
       - item: 图表图像（3 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
-      batch: RG-B23
+      batch: RG-B23,RG-B24
     - id: '26'
       title: 做一笔交易需要两个理由
       pdf_pages: 364-370

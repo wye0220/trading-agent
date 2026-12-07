@@ -953,3 +953,21 @@ reason: 区间篇第二十三批：第 25 章第一部分（交易者方程）�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 323-336"}
 ```
+
+## 0.38.0 — RG-B24 区间篇第二十四批（第 25 章第二部分：交易者方程的管理，PDF 337–350）
+
+```yaml
+version: 0.38.0
+date: 2026-12-06
+changes:
+  - {id: KU-EXT-RG-018, kind: ADDED}
+  - {id: KU-PSY-RG-019, kind: ADDED}
+  - {id: KU-EXT-RG-019, kind: ADDED}
+  - {id: KU-EXT-RG-020, kind: ADDED}
+  - {id: KU-RSK-RG-011, kind: ADDED}
+  - {id: KU-RSK-RG-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十四批：第 25 章第二部分（交易者方程的管理）；第 25 章仍为部分处理
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 337-350"}
+```
