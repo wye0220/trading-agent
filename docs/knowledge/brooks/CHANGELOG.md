@@ -1143,3 +1143,19 @@ reason: 反转篇第三批：第一部分导论后段（图例）；第一部分
 evidence:
   - {kind: SOURCE, ref: "RV PDF 27-37"}
 ```
+
+## 0.49.0 — RV-B04 反转篇第四批（第 1 章反转交易范例、第 2 章反转强弱的征兆）
+
+```yaml
+version: 0.49.0
+date: 2026-12-06
+changes:
+  - {id: KU-PSY-RV-003, kind: ADDED}
+  - {id: KU-REV-RV-010, kind: ADDED}
+  - {id: KU-REV-RV-011, kind: ADDED}
+  - {id: KU-REV-RV-012, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 反转篇第四批：第 1 章反转交易范例、第 2 章反转强弱的征兆
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 38-46"}
+```
