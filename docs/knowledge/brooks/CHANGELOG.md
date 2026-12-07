@@ -1004,3 +1004,20 @@ reason: 区间篇第二十六批：第 26 章两个理由、第 27 章止损单�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 364-372"}
 ```
+
+## 0.41.0 — RG-B27 区间篇第二十七批（第 28 章前半：使用限价单入场，PDF 373–384）
+
+```yaml
+version: 0.41.0
+date: 2026-12-06
+changes:
+  - {id: KU-ENT-RG-029, kind: ADDED}
+  - {id: KU-FBO-RG-016, kind: ADDED}
+  - {id: KU-REV-RG-028, kind: ADDED}
+  - {id: KU-TRC-RG-022, kind: ADDED}
+  - {id: KU-EXT-RG-022, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第二十七批：第 28 章前半（限价单入场）；第 28 章仍为部分处理
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 373-384"}
+```
