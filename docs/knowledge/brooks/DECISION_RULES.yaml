@@ -2530,3 +2530,217 @@ rules:
   - KU-ENT-RG-013
   - KU-REV-RG-017
   - KU-ENT-RG-011
+- id: R-SET-021
+  version: 1
+  name: 多头趋势中楔形多头旗形做多
+  objective: 趋势中的回撤出现与趋势相反的三推后，在第一个顺势信号入场；楔形陡峭时只在二次入场；同一架构最多两次。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - countertrend_pushes
+  - wedge_bars
+  - wedge_signal_bar_ok
+  - steep_wedge
+  - second_entry
+  - wedge_attempt
+  context: 多头趋势中向下倾斜的回撤出现三次下推，第三推后出现可靠的多头信号棒，回撤不超过约 20 根。
+  preconditions: []
+  trigger:
+  - trend_state in ('BULL', 'STRONG_BULL') and countertrend_pushes >= thr.min_pushes and wedge_bars <= thr.max_flag_bars and wedge_signal_bar_ok and (not steep_wedge or second_entry) and wedge_attempt <=
+    thr.max_attempts
+  action: ENTER_LONG
+  invalidation:
+  - 第三推前后没有可靠信号棒（KU-FBO-RG-011）
+  - 回撤持续太久，可能是反转而不是旗形
+  - 楔形向回撤方向突破
+  exceptions:
+  - 逆势的楔形反转不由本规则覆盖，按二次入场处理（KU-TRC-RG-015、R-SET-001）
+  risk: 只说明形态成立；风险层、背景层的禁止压过它。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    min_pushes:
+      value: 3
+      unit: 推
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '18'
+        locator:
+          kind: page
+          value: '214'
+        orig_page: P162
+        quote: 但是拥有与趋势相反的三推，那就足以证明它是一个合格的三角形
+      note: 与趋势相反的三推
+    max_flag_bars:
+      value: 20
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '18'
+        locator:
+          kind: page
+          value: '214'
+        orig_page: P162
+        quote: 另外，楔形旗形通常是较小的形态，大多数只持续 10 到 20 棒左右。
+      candidates:
+      - 20
+      - 30
+      note: 作者说楔形旗形大多数 10–20 棒，反转通常至少 20 棒；取 20 待回测
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+      note: 头两次失败就不做第三次（第 13–14 章通则）
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 楔形回撤是一种顺势架构，交易者们可以在第一个信号入场，即在市场刚刚反转进入趋势方向时入场。
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 但是拥有与趋势相反的三推，那就足以证明它是一个合格的三角形
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '220'
+      orig_page: P166
+      quote: 当第一次和第二次下推的动能都很强时，不要急切地在第二条下跌腿后的高点 2 买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-TRC-RG-015
+  - KU-ENT-RG-020
+  - KU-FBO-RG-011
+  - KU-STR-RG-010
+- id: R-SET-022
+  version: 1
+  name: 空头趋势中楔形空头旗形做空
+  objective: 趋势中的回撤出现与趋势相反的三推后，在第一个顺势信号入场；楔形陡峭时只在二次入场；同一架构最多两次。
+  layer: SETUP
+  priority: 10
+  required_inputs:
+  - trend_state
+  - countertrend_pushes
+  - wedge_bars
+  - wedge_signal_bar_ok
+  - steep_wedge
+  - second_entry
+  - wedge_attempt
+  context: 空头趋势中向上倾斜的反弹出现三次上推，第三推后出现可靠的空头信号棒，回撤不超过约 20 根。
+  preconditions: []
+  trigger:
+  - trend_state in ('BEAR', 'STRONG_BEAR') and countertrend_pushes >= thr.min_pushes and wedge_bars <= thr.max_flag_bars and wedge_signal_bar_ok and (not steep_wedge or second_entry) and wedge_attempt <=
+    thr.max_attempts
+  action: ENTER_SHORT
+  invalidation:
+  - 第三推前后没有可靠信号棒（KU-FBO-RG-011）
+  - 回撤持续太久，可能是反转而不是旗形
+  - 楔形向回撤方向突破
+  exceptions:
+  - 逆势的楔形反转不由本规则覆盖，按二次入场处理（KU-TRC-RG-015、R-SET-001）
+  risk: 只说明形态成立；风险层、背景层的禁止压过它。
+  expected_outcome: 给出顺势入场候选，由 Python 计算入场价、止损和手数；有效性 UNVALIDATED。
+  thresholds:
+    min_pushes:
+      value: 3
+      unit: 推
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '18'
+        locator:
+          kind: page
+          value: '214'
+        orig_page: P162
+        quote: 但是拥有与趋势相反的三推，那就足以证明它是一个合格的三角形
+      note: 与趋势相反的三推
+    max_flag_bars:
+      value: 20
+      unit: 根
+      basis: PARAMETER_TO_TEST
+      source:
+        book: RG
+        chapter: '18'
+        locator:
+          kind: page
+          value: '214'
+        orig_page: P162
+        quote: 另外，楔形旗形通常是较小的形态，大多数只持续 10 到 20 棒左右。
+      candidates:
+      - 20
+      - 30
+      note: 作者说楔形旗形大多数 10–20 棒，反转通常至少 20 棒；取 20 待回测
+    max_attempts:
+      value: 2
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: '13'
+        locator:
+          kind: page
+          value: '159'
+        orig_page: P129-130
+        quote: 如果第一次入场失败，那么就在第二次入场买进，前提上出现二次入场。像所有架构一样，如果头两个架构失败，那么不值得在第三次买进，因为市场此时很可能是在通道之中，而不是在形成反转。
+      note: 头两次失败就不做第三次（第 13–14 章通则）
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 楔形回撤是一种顺势架构，交易者们可以在第一个信号入场，即在市场刚刚反转进入趋势方向时入场。
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '214'
+      orig_page: P162
+      quote: 但是拥有与趋势相反的三推，那就足以证明它是一个合格的三角形
+    - book: RG
+      chapter: '18'
+      locator:
+        kind: page
+        value: '220'
+      orig_page: P166
+      quote: 当第一次和第二次下推的动能都很强时，不要急切地在第二条下跌腿后的高点 2 买进。
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-TRC-RG-015
+  - KU-ENT-RG-020
+  - KU-FBO-RG-011
+  - KU-STR-RG-010

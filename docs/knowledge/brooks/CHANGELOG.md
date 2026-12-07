@@ -764,3 +764,23 @@ reason: 区间篇第十三批：第 17 章后半（棒线计数），第 17 章�
 evidence:
   - {kind: SOURCE, ref: "RG PDF 196-213"}
 ```
+
+## 0.28.0 — RG-B14 区间篇第十四批（第 18 章：楔形和其他三推回撤）
+
+```yaml
+version: 0.28.0
+date: 2026-12-06
+changes:
+  - {id: KU-TRC-RG-015, kind: ADDED}
+  - {id: KU-STR-RG-010, kind: ADDED}
+  - {id: KU-ENT-RG-020, kind: ADDED}
+  - {id: KU-FBO-RG-011, kind: ADDED}
+  - {id: KU-ENT-RG-021, kind: ADDED}
+  - {id: R-SET-021, kind: ADDED}
+  - {id: R-SET-022, kind: ADDED}
+  - {id: S-007, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 区间篇第十四批：第 18 章楔形和其他三推回撤；新增 Setup S-007 楔形旗形
+evidence:
+  - {kind: SOURCE, ref: "RG PDF 214-223"}
+```
