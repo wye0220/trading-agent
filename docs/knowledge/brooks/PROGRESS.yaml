@@ -779,4 +779,5 @@ books:
     - id: '25'
       title: 交易指引
       pdf_pages: 410-421
-      status: UNPROCESSED
+      status: PROCESSED
+      batch: RV-B39

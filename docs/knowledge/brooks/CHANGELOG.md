@@ -1761,3 +1761,22 @@ reason: 第 24 章最后部分：最佳交易（PDF 401–409），第 24 章完
 evidence:
   - {kind: SOURCE, ref: "RV PDF 401-409"}
 ```
+
+## 0.84.0 — RV-B39 反转篇第三十九批（第 25 章：交易指引，PDF 410–421；《反转》全书完成）
+
+```yaml
+version: 0.84.0
+date: 2026-12-06
+changes:
+  - {id: KU-NTC-RV-016, kind: ADDED}
+  - {id: KU-AID-RV-005, kind: ADDED}
+  - {id: KU-RSK-RV-012, kind: ADDED}
+  - {id: KU-NTC-RV-017, kind: ADDED}
+  - {id: KU-PSY-RV-022, kind: ADDED}
+  - {id: KU-ENT-RV-022, kind: ADDED}
+  - {id: KU-PSY-RV-023, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 25 章：交易指引（PDF 410–421），第 25 章完成，《反转》全书完成。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 410-421"}
+```
