@@ -47,6 +47,8 @@
 - `stop_ticks_planned`
 - `adverse_ticks_beyond_planned_stop`
 
+已由人工轨计划预检计算的（2026-12-08，定义见 `docs/scan-plan-watch.md`「知识库提醒」）：`stops_same_direction_today`、`new_second_entry_setup`。预检只对登记的规则子集求值、只提醒，不用总结论；其余输入尚未计算。
+
 ## Knowledge Dependencies
 
 - 知识单元：`KU-PSY-RV-016`、`KU-RSK-RG-019`、`KU-RSK-RG-014`、`KU-RSK-RG-007`、`KU-RSK-RV-012`、`KU-PSY-RV-020`、`KU-EXT-RG-016`、`KU-ENT-RG-029`、`KU-ENT-RG-027`

@@ -1134,7 +1134,7 @@ def _plan(args, settings, con, scope, registry) -> int:
                                snapshot_fetched_at=_snapshot_time(con, p["account_id"]))
             text = (f"{r['plan_id']} 已激活，已预留风险预算。" if r["status"] == "ACTIVE" else
                     f"{r['plan_id']} 没有激活，保持 DRAFT：{r['check']['risk_reason'] or r['check']['conclusion']}。")
-            _emit(r, args.json, text + "\n" + r["check"]["summary"])
+            _emit(r, args.json, text + "\n" + r["check"]["summary"] + _knowledge_lines(r))
             return 0 if r["status"] == "ACTIVE" else 1
         account = _account(args, manual_cfg)
         if not account:
@@ -1148,12 +1148,26 @@ def _plan(args, settings, con, scope, registry) -> int:
                          risk_cfg=risk_for_account(settings.project_root, account, base=risk_cfg),
                          manual_cfg=manual_cfg, now_utc=now, snapshot_fetched_at=_snapshot_time(con, account))
         text = (f"计划 {r['plan_id']}（DRAFT，未预留预算）：{inp.instrument_root} 解析为实际合约 {r['contract_id']}。\n"
-                f"{r['check']['summary']}\n激活：python -m trading_agent plan --activate {r['plan_id']}")
+                f"{r['check']['summary']}{_knowledge_lines(r)}\n激活：python -m trading_agent plan --activate {r['plan_id']}")
         _emit(r, args.json, text)
         return 0
     except (plans.PlanError, ConfigError) as e:
         _emit({"status": "ERROR", "error": "PLAN", "message": str(e)}, args.json, f"错误：{e}")
         return 2
+
+
+def _knowledge_lines(r: dict) -> str:
+    """计划输出里的知识库提醒（UNVALIDATED，只提醒）。没有知识库部分时为空。"""
+    k = r.get("knowledge")
+    if not k:
+        return ""
+    if k["status"] != "OK":
+        return f"\n知识库提醒：不可用（{k.get('error')}），预检结论不受影响。"
+    insufficient = [x["id"] for x in k["rules"] if x["status"] == "INSUFFICIENT_INPUT"]
+    head = (f"\n知识库提醒（{k['kb_version']}，UNVALIDATED，只提醒，不改结论）：" +
+            (f"{len(k['reminders'])} 条" if k["reminders"] else "没有") +
+            (f"；输入不足 {'、'.join(insufficient)}" if insufficient else ""))
+    return head + "".join(f"\n- {m['text']}" for m in k["reminders"])
 
 
 def _broker_adapter(settings, account):
