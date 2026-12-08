@@ -135,6 +135,8 @@ def kb(tmp_path):
          "reason": "合成", "evidence": [{"kind": "STRUCTURAL", "ref": "tests"}]}, allow_unicode=True) + "```\n",
                                     encoding="utf-8")
     (d / "ARCHIVE.jsonl").write_text("", encoding="utf-8")          # 归档也清空：真实归档指向的条目在夹具里不存在
+    for name in ("KNOWLEDGE_MAP.md", "MENTAL_MODELS.md", "CONFLICT_MATRIX.md", "VALIDATION_REPORT.md"):
+        (d / name).unlink(missing_ok=True)       # 这些综合文档引用真实条目，夹具里不存在
     write_jsonl(d / "KNOWLEDGE_BASE.jsonl", [UNIT])
     (d / "DECISION_RULES.yaml").write_text(yaml.safe_dump({"rules": RULES}, allow_unicode=True), encoding="utf-8")
     (d / "SETUPS.yaml").write_text(yaml.safe_dump({"setups": [SETUP]}, allow_unicode=True), encoding="utf-8")
