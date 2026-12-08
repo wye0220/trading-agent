@@ -2,6 +2,7 @@
 # UNPARSEABLE 必须写 reason；某章里个别图表无法提取，记在该章的 unparseable_items。
 # 章节表按 PDF 目录建立，pdf_pages 是 PDF 物理页范围；P<n> 是各部分的导论，front／end 是前言和书后内容。
 # 文字由 pypdf 抽取（不 OCR）；译者用红色标出的存疑术语在抽取后看不出颜色，蒸馏时遇到生僻译名要对照英文原书页码。
+# batch 记处理该章的批次；多批用逗号列出，超过 40 个字符时写成区间 `<首批>..<末批>`（含两端，如 RV-B33..RV-B38）。
 books:
   TR:
     chapters:

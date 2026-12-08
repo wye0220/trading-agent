@@ -1780,3 +1780,23 @@ reason: 第 25 章：交易指引（PDF 410–421），第 25 章完成，《反
 evidence:
   - {kind: SOURCE, ref: "RV PDF 410-421"}
 ```
+
+## 0.85.0 — KB-6.4 三本书完整性检查与遗留修正
+
+```yaml
+version: 0.85.0
+date: 2026-12-07
+changes:
+  - {id: KU-TRC-RG-013, kind: MODIFIED}
+  - {id: KU-REV-RV-003, kind: MODIFIED}
+  - {id: KU-POS-RG-002, kind: MODIFIED}
+  - {id: KU-REV-RV-017, kind: MODIFIED}
+  - {id: KU-RNG-RV-001, kind: MODIFIED}
+  - {id: KU-ENT-RV-006, kind: MODIFIED}
+  - {id: KU-REV-RV-029, kind: MODIFIED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 三本书全部章节为 PROCESSED；按原书 P 标记改正 5 处原书页码；2 处可量化门槛补登为待回测参数；写明台账 batch 字段的区间写法。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 17, 36, 68, 125-127, 140-144；RG PDF 178, 305-309"}
+  - {kind: STRUCTURAL, ref: "PROGRESS.yaml 头部注释"}
+```
