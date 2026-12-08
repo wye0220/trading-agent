@@ -332,7 +332,7 @@ rules:
   units:
   - KU-ENT-TR-001
 - id: R-EXE-001
-  version: 1
+  version: 2
   name: 没有离场理由就提前卖出时提醒
   objective: 针对“盈利单过早卖出”：止损、目标都没到，也没有反向入场形态时想离场，给出 EARLY_EXIT 提醒。
   layer: EXECUTION
@@ -343,15 +343,17 @@ rules:
   - stop_hit
   - target_hit
   - opposite_signal
-  context: 持仓中，交易者提出离场；opposite_signal 表示出现了反向入场形态。
+  - countertrend_position
+  context: 持仓中，交易者提出离场；opposite_signal 表示出现了反向入场形态。 countertrend_position：持仓方向与原趋势相反（逆势单）。
   preconditions: []
   trigger:
-  - in_position and exit_requested and not stop_hit and not target_hit and not opposite_signal
+  - in_position and exit_requested and not stop_hit and not target_hit and not opposite_signal and not countertrend_position
   action: FLAG
   invalidation:
   - 止损或目标已触及
   - 出现反向入场形态
-  exceptions: []
+  exceptions:
+  - 逆势单只是刮头皮，早走是原书的要求，不算提前离场（见 CONFLICT_MATRIX C-007）
   risk: 只是提醒，不阻止离场；对真实风险变化（如新闻）可能误报。
   expected_outcome: 提前离场被标记，供复盘核对。
   thresholds: {}
@@ -370,6 +372,8 @@ rules:
   units:
   - KU-POS-TR-001
   - KU-PSY-TR-001
+  - KU-EXT-RV-001
+  - KU-POS-RV-007
   flag: EARLY_EXIT
 - id: R-SET-001
   version: 1
@@ -2908,3 +2912,494 @@ rules:
   units:
   - KU-RSK-RG-009
   - KU-RSK-RG-010
+- id: R-RISK-005
+  version: 1
+  name: 止损后再入场须有新的二次入场架构，且只再试一次
+  objective: 防止止损后在同一方向、同一品种上反复尝试（下跌中反复抄底的主要形式）。
+  layer: RISK
+  priority: 10
+  required_inputs:
+  - stops_same_direction_today
+  - new_second_entry_setup
+  context: stops_same_direction_today：本账户本交易日在同一品种、同一方向上被止损的次数，由 Python 从账本统计；new_second_entry_setup：本次计划是否登记了止损之后新形成的二次入场架构。
+  preconditions: []
+  trigger:
+  - (stops_same_direction_today > 0 and not new_second_entry_setup) or stops_same_direction_today > thr.max_retries_after_stop
+  action: FORBID_ALL
+  invalidation:
+  - 进入下一个交易日
+  - 换了品种或方向（另按其规则判断）
+  exceptions:
+  - 原书说的是同一只股票；本规则按同一品种、同一方向理解（ES 与 MES 视为同一品种）
+  risk: 会错过止损后立刻恢复的走势。
+  expected_outcome: 同向止损后，没有新的二次入场架构不再入场；有也只再试一次。
+  thresholds:
+    max_retries_after_stop:
+      value: 1
+      unit: 次
+      basis: AUTHOR_STATED
+      source:
+        book: RV
+        chapter: '22'
+        locator:
+          kind: page
+          value: '317'
+        orig_page: P225
+        quote: 如果入场失败，你的止损被击中，那么就要观察别的地方，如果出现二次买进架构，就只能再做一次尝试。不要把太多时间花在走势与你的预期不同的股票上，因为那样你会赔钱。
+      note: 原文“如果出现二次买进架构，就只能再做一次尝试”
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RV
+      chapter: '22'
+      locator:
+        kind: page
+        value: '317'
+      orig_page: P225
+    - book: RG
+      chapter: '31'
+      locator:
+        kind: page
+        value: '419'
+      orig_page: P284
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-PSY-RV-016
+  - KU-RSK-RG-019
+  - KU-PSY-RG-014
+- id: R-RISK-006
+  version: 1
+  name: 上月人工轨净亏损时不做反转交易
+  objective: 亏损期先停掉最难的一类交易（反转），减少抄底和摸顶。
+  layer: RISK
+  priority: 10
+  required_inputs:
+  - prev_month_net_r
+  - reversal_plan
+  context: prev_month_net_r：上一个自然月人工轨已平仓交易的净 R，由 Python 统计；reversal_plan：本次计划是否为反转（逆当前趋势）类。
+  preconditions: []
+  trigger:
+  - reversal_plan and prev_month_net_r < 0
+  action: FORBID_ALL
+  invalidation:
+  - 新的一个月且上月净 R 不为负
+  exceptions:
+  - 上月没有任何已平仓交易时 prev_month_net_r 记 0，不触发
+  risk: 会错过亏损月之后的真正反转。
+  expected_outcome: 上月净亏损时反转类计划被拒绝，顺势计划不受影响。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RV
+      chapter: '25'
+      locator:
+        kind: page
+        value: '420'
+      orig_page: P286
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-NTC-RV-016
+- id: R-CTX-014
+  version: 1
+  name: 近 10 根中 7 根以上收在均线下方时不做多
+  objective: 防止在均线一侧占优的走势里逆向入场（下跌中抄底、上涨中摸顶）。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - bars_below_ema_last10
+  context: bars_below_ema_last10：最近 10 根已收线 K 线中收盘在 EMA20 下方的根数，由 Python 计算。
+  preconditions: []
+  trigger:
+  - bars_below_ema_last10 >= thr.min_bars_one_side
+  action: FORBID_LONG
+  invalidation:
+  - 近 10 根中该侧根数降到 7 根以下
+  exceptions:
+  - 原文没有给例外；强反转架构也不豁免（反转另需 R-SET-001／002 的前提）
+  risk: 趋势刚反转时会晚几根才放行。
+  expected_outcome: 均线下方占优时，做多计划被禁止。
+  thresholds:
+    min_bars_one_side:
+      value: 7
+      unit: 根（共 10 根）
+      basis: AUTHOR_STATED
+      source:
+        book: RV
+        chapter: '25'
+        locator:
+          kind: page
+          value: '420'
+        orig_page: P286
+        quote: 如果过去 10 棒中有 7 棒差不多都在均线下方，那么不要准备买进。相反地，应该只准备做空。
+      note: 原文“差不多都在均线下方”；按收盘位置计数是本项目的取法
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RV
+      chapter: '25'
+      locator:
+        kind: page
+        value: '420'
+      orig_page: P286
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-NTC-RV-016
+  - KU-NTC-RV-011
+- id: R-CTX-015
+  version: 1
+  name: 近 10 根中 7 根以上收在均线上方时不做空
+  objective: 防止在均线一侧占优的走势里逆向入场（下跌中抄底、上涨中摸顶）。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - bars_above_ema_last10
+  context: bars_above_ema_last10：最近 10 根已收线 K 线中收盘在 EMA20 上方的根数，由 Python 计算。
+  preconditions: []
+  trigger:
+  - bars_above_ema_last10 >= thr.min_bars_one_side
+  action: FORBID_SHORT
+  invalidation:
+  - 近 10 根中该侧根数降到 7 根以下
+  exceptions:
+  - 原文没有给例外；强反转架构也不豁免（反转另需 R-SET-001／002 的前提）
+  risk: 趋势刚反转时会晚几根才放行。
+  expected_outcome: 均线上方占优时，做空计划被禁止。
+  thresholds:
+    min_bars_one_side:
+      value: 7
+      unit: 根（共 10 根）
+      basis: AUTHOR_STATED
+      source:
+        book: RV
+        chapter: '25'
+        locator:
+          kind: page
+          value: '420'
+        orig_page: P286
+        quote: 如果过去 10 棒中有 7 棒差不多都在均线下方，那么不要准备买进。相反地，应该只准备做空。
+      note: 原文“差不多都在均线下方”；按收盘位置计数是本项目的取法
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RV
+      chapter: '25'
+      locator:
+        kind: page
+        value: '420'
+      orig_page: P286
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-NTC-RV-016
+  - KU-NTC-RV-011
+- id: R-CTX-016
+  version: 1
+  name: 紧凑交易区间里不交易
+  objective: 紧凑交易区间里止损入场会重复亏损，任何漂亮的信号都不做，等突破。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - in_tight_trading_range
+  context: in_tight_trading_range：Python 判定当前处于紧凑交易区间（判定方法另行登记，原书按 ES 平均日区间 10–15 点时高度约 3 点以内，应按 ATR 比例换算，属待回测参数）。
+  preconditions: []
+  trigger:
+  - in_tight_trading_range
+  action: FORBID_ALL
+  invalidation:
+  - 出现强突破（另按突破规则判断）
+  exceptions:
+  - 稳定获利之后原书仍建议等待，不设例外
+  risk: 判定依赖 Python 的紧凑区间定义；定义过宽会拦掉正常的区间交易。
+  expected_outcome: 紧凑交易区间内的计划一律不交易。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '22'
+      locator:
+        kind: page
+        value: '278'
+      orig_page: P200
+    - book: RV
+      chapter: '24'
+      locator:
+        kind: page
+        value: '382'
+      orig_page: P263
+    - book: RV
+      chapter: '24'
+      locator:
+        kind: page
+        value: '383'
+      orig_page: P263
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-NTC-RG-006
+  - KU-NTC-RV-014
+  - KU-NTC-RV-012
+- id: R-CTX-017
+  version: 1
+  name: 一天中段且价格在当日区间中部时不交易
+  objective: 避开一天里最容易反复亏损的时间和位置。
+  layer: CONTEXT
+  priority: 10
+  required_inputs:
+  - time_et_minutes
+  - position_in_day_range
+  context: time_et_minutes：信号 K 收线时刻（美东），从 0 点起的分钟数；position_in_day_range：收盘在当日 RTH 区间中的位置，0 为最低、1 为最高。
+  preconditions: []
+  trigger:
+  - time_et_minutes >= thr.midday_start_min and time_et_minutes <= thr.midday_end_min and position_in_day_range >= thr.mid_band_low and position_in_day_range <= thr.mid_band_high
+  action: FORBID_ALL
+  invalidation:
+  - 价格测试当日高点或低点（离开中部）
+  exceptions:
+  - 趋势明显的交易日（原书说的是“趋势不明显的交易日”；趋势日判定由 Python 给出时可在上游排除）
+  risk: 中部的三分之一是候选值，未经回测。
+  expected_outcome: 中段时间里、当日区间中部的计划不交易。
+  thresholds:
+    midday_start_min:
+      value: 690
+      unit: 分钟（美东 11:30）
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: P4
+        locator:
+          kind: page
+          value: '243'
+        orig_page: P181
+        quote: 在一天的中间三分之一时段，从太平洋标准时间上午8点30分到10点30分，在趋势不明显个交易日里（换句话说，大部分交易日中），交易者们可能很难操作。
+      note: 原文为太平洋时间 8:30，按用户决定加 3 小时
+    midday_end_min:
+      value: 810
+      unit: 分钟（美东 13:30）
+      basis: AUTHOR_STATED
+      source:
+        book: RG
+        chapter: P4
+        locator:
+          kind: page
+          value: '243'
+        orig_page: P181
+        quote: 在一天的中间三分之一时段，从太平洋标准时间上午8点30分到10点30分，在趋势不明显个交易日里（换句话说，大部分交易日中），交易者们可能很难操作。
+      note: 原文为太平洋时间 10:30，按用户决定加 3 小时
+    mid_band_low:
+      value: 0.33
+      unit: 当日区间比例
+      basis: PARAMETER_TO_TEST
+      note: 原书只说“当日交易区间的中部”，取中间三分之一为候选
+    mid_band_high:
+      value: 0.67
+      unit: 当日区间比例
+      basis: PARAMETER_TO_TEST
+      note: 同上
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: P4
+      locator:
+        kind: page
+        value: '243'
+      orig_page: P181
+    - book: RG
+      chapter: P4
+      locator:
+        kind: page
+        value: '244'
+      orig_page: P181
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-NTC-RG-005
+  - KU-NTC-RV-002
+  - KU-REG-RV-001
+- id: R-EXE-003
+  version: 1
+  name: 入场后把止损改远时提醒
+  objective: 防止亏损扩大：入场后放大止损是延迟止损的开始。
+  layer: EXECUTION
+  priority: 10
+  required_inputs:
+  - in_position
+  - stop_ticks_current
+  - stop_ticks_planned
+  context: stop_ticks_current：当前保护止损距入场价的跳数；stop_ticks_planned：计划登记的止损跳数。
+  preconditions: []
+  trigger:
+  - in_position and stop_ticks_current > stop_ticks_planned
+  action: FLAG
+  invalidation:
+  - 平仓
+  exceptions:
+  - 按计划把止损移向有利方向（收紧或移到保本）不算
+  risk: 只比较跳数；按新结构重新登记计划后再移动的止损也会被提醒，需人工确认。
+  expected_outcome: 止损比计划远时标 STOP_WIDENED。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '24'
+      locator:
+        kind: page
+        value: '308'
+      orig_page: P219
+    - book: RG
+      chapter: '24'
+      locator:
+        kind: page
+        value: '308'
+      orig_page: P219
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-RSK-RG-007
+  - KU-PSY-TR-012
+  - KU-RSK-RG-014
+  flag: STOP_WIDENED
+- id: R-EXE-004
+  version: 1
+  name: 价格越过计划止损仍持仓时提醒
+  objective: 防止延迟止损：止损必须真实有效，不把亏损交易变成“投资”。
+  layer: EXECUTION
+  priority: 10
+  required_inputs:
+  - in_position
+  - adverse_ticks_beyond_planned_stop
+  context: adverse_ticks_beyond_planned_stop：价格越过计划止损价的跳数（未越过为 0 或负数），由 Python 按最新已收线 K 线计算。
+  preconditions: []
+  trigger:
+  - in_position and adverse_ticks_beyond_planned_stop > 0
+  action: FLAG
+  invalidation:
+  - 平仓
+  exceptions:
+  - 跳空越过止损、止损单已触发正在成交时不算
+  risk: 按已收线 K 线判断，盘中刺穿又收回的情形不提醒。
+  expected_outcome: 价格越过计划止损而仍持仓时标 STOP_DELAYED。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: '29'
+      locator:
+        kind: page
+        value: '396'
+      orig_page: P270
+    - book: RG
+      chapter: '24'
+      locator:
+        kind: page
+        value: '308'
+      orig_page: P219
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-RSK-RG-014
+  - KU-RSK-RG-007
+  - KU-PSY-RV-011
+  flag: STOP_DELAYED
+- id: R-EXE-005
+  version: 1
+  name: 逆势持仓遇到顺原趋势的第二次入场信号时离场
+  objective: 逆势单只是刮头皮：趋势第二次尝试恢复时离场，不等更远的止损。
+  layer: EXECUTION
+  priority: 10
+  required_inputs:
+  - in_position
+  - countertrend_position
+  - with_trend_second_entry_signal
+  context: countertrend_position：持仓方向与原趋势（总在场内方向）相反；with_trend_second_entry_signal：出现顺原趋势的第二次入场信号（空头趋势里是低点 2 或低点 3 做空信号被触发）。
+  preconditions: []
+  trigger:
+  - in_position and countertrend_position and with_trend_second_entry_signal
+  action: EXIT
+  invalidation:
+  - 趋势已明确反转（总在场内方向已翻转，持仓不再是逆势）
+  exceptions:
+  - 原书：除非趋势已经明确反转
+  risk: 会把少数成为真正反转的逆势单提前了结。
+  expected_outcome: 逆势持仓在顺势二次入场信号处离场。
+  thresholds: {}
+  provenance:
+    origin: BOOK
+    refs:
+    - book: RG
+      chapter: P3
+      locator:
+        kind: page
+        value: '132'
+      orig_page: P113
+    - book: RG
+      chapter: '17'
+      locator:
+        kind: page
+        value: '189'
+      orig_page: P148
+    - book: RV
+      chapter: '21'
+      locator:
+        kind: page
+        value: '309'
+      orig_page: P220
+  validation:
+    logic: LOGIC_CHECKED
+    source_fidelity: UNREVIEWED
+    effectiveness: UNVALIDATED
+    reproducibility: DETERMINISTIC
+    generalization: UNVALIDATED
+    evidence: []
+  units:
+  - KU-REV-RG-015
+  - KU-EXT-RG-013
+  - KU-EXT-RV-001
+  - KU-POS-RV-005

@@ -1800,3 +1800,25 @@ evidence:
   - {kind: SOURCE, ref: "RV PDF 17, 36, 68, 125-127, 140-144；RG PDF 178, 305-309"}
   - {kind: STRUCTURAL, ref: "PROGRESS.yaml 头部注释"}
 ```
+
+## 0.86.0 — KB-7.2 冲突矩阵与规则候选
+
+```yaml
+version: 0.86.0
+date: 2026-12-07
+changes:
+  - {id: R-RISK-005, kind: ADDED}
+  - {id: R-RISK-006, kind: ADDED}
+  - {id: R-CTX-014, kind: ADDED}
+  - {id: R-CTX-015, kind: ADDED}
+  - {id: R-CTX-016, kind: ADDED}
+  - {id: R-CTX-017, kind: ADDED}
+  - {id: R-EXE-003, kind: ADDED}
+  - {id: R-EXE-004, kind: ADDED}
+  - {id: R-EXE-005, kind: ADDED}
+  - {id: R-EXE-001, kind: MODIFIED}
+reason: 7.2：把蒸馏中积累的规则候选写成规则（止损后再入场、上月亏损不做反转、均线一侧占优、紧凑区间、中段区间中部、止损改远、越过止损仍持仓、逆势单在顺势二次信号离场）；R-EXE-001 不再把逆势单的离场当作提前离场（C-007）。
+evidence:
+  - {kind: SOURCE, ref: "出处取自所引知识单元：KU-PSY-RV-016、KU-NTC-RV-016、KU-NTC-RG-005、KU-NTC-RG-006、KU-NTC-RV-014、KU-RSK-RG-007、KU-RSK-RG-014、KU-REV-RG-015、KU-EXT-RG-013、KU-POS-RV-005"}
+  - {kind: STRUCTURAL, ref: "CONFLICT_MATRIX.md C-007"}
+```
