@@ -152,7 +152,7 @@ def register(settings: Settings, con: sqlite3.Connection, scope: Scope, candidat
 
 
 def registration(con: sqlite3.Connection, candidate_id: str) -> dict:
-    r = con.execute("SELECT * FROM evaluation_registrations WHERE candidate_id=? ORDER BY created_at_utc DESC LIMIT 1",
+    r = con.execute("SELECT * FROM evaluation_registrations WHERE candidate_id=? ORDER BY created_at_utc DESC, rowid DESC LIMIT 1",
                     (candidate_id,)).fetchone()
     if r is None:
         raise EvalError("NOT_REGISTERED", f"候选 {candidate_id} 没有登记过评测")
@@ -573,7 +573,7 @@ def labels(settings: Settings, con: sqlite3.Connection, candidate_id: str, path:
 # ---------------------------------------------------------------- 状态
 def status(con: sqlite3.Connection, scope: Scope, research_cfg: ResearchConfig) -> dict:
     regs = []
-    for r in con.execute("SELECT * FROM evaluation_registrations WHERE scope=? ORDER BY created_at_utc, registration_id",
+    for r in con.execute("SELECT * FROM evaluation_registrations WHERE scope=? ORDER BY created_at_utc, rowid",
                          (str(scope),)):
         stages = {s["stage"]: s["status"] for s in con.execute(
             "SELECT stage, status FROM evaluation_runs WHERE candidate_id=? AND protocol_id=?",
