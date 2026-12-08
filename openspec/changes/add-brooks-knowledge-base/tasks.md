@@ -45,7 +45,7 @@
 - [x] 7.1 写 `KNOWLEDGE_MAP.md`（书、章节结构、主题依赖、作者假设和适用范围）和 `MENTAL_MODELS.md`（用户列的 12 个问题，每条带出处）；校验通过
 - [x] 7.2 写 `CONFLICT_MATRIX.md`：三本书之间的分歧、书与 `docs/strategy-spec.md` 第三节（v1.0）和第四节（13 条草案）的分歧，无法解决的标 `UNRESOLVED`；不改 strategy-spec；校验通过
 - [x] 7.3 补全 `MASTER_SYSTEM_PROMPT.md`、`EXECUTION_WORKFLOW.md` 和 8 个 Skill 的规则依赖、执行步骤、失败模式与测试用例；`discipline-guard` 的规则映射到已有纪律事件和 watch 规则名；校验通过
-- [ ] 7.4 写 `VALIDATION_REPORT.md`：每条规则和 Setup 的五维状态统计，写明实际有效性全部 `UNVALIDATED`、回测全部 `NOT_RUN`，列出值得另开 change 做回放的候选 Setup；`uv run pytest` 全量通过后提 PR、合并
+- [x] 7.4 写 `VALIDATION_REPORT.md`：每条规则和 Setup 的五维状态统计，写明实际有效性全部 `UNVALIDATED`、回测全部 `NOT_RUN`，列出值得另开 change 做回放的候选 Setup；`uv run pytest` 全量通过后提 PR、合并
 
 ## Workflow follow-up
 

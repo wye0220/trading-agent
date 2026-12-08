@@ -1848,3 +1848,15 @@ reason: 三本书蒸馏完成后补全提示词、执行流程和 8 个 Skill �
 evidence:
   - {kind: STRUCTURAL, ref: "DECISION_RULES.yaml、SETUPS.yaml、TEST_CASES.jsonl、CONFLICT_MATRIX.md、MENTAL_MODELS.md"}
 ```
+
+## 0.88.0 — KB-7.4 验证报告
+
+```yaml
+version: 0.88.0
+date: 2026-12-07
+changes:
+  - {id: VALIDATION_REPORT, kind: STRUCTURAL}
+reason: 汇总规则和 Setup 的五维验证状态、阈值来源和测试覆盖；实际有效性全部 UNVALIDATED，回测全部 NOT_RUN；列出值得另开 change 回放的候选 Setup 顺序。
+evidence:
+  - {kind: STRUCTURAL, ref: "DECISION_RULES.yaml、SETUPS.yaml、TEST_CASES.jsonl、KNOWLEDGE_BASE.jsonl"}
+```
