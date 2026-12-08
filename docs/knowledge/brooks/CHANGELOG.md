@@ -1834,3 +1834,17 @@ reason: 用户决定保留 1m 精细入场周期；C-010 改为 USER_DECIDED，�
 evidence:
   - {kind: STRUCTURAL, ref: "CONFLICT_MATRIX.md C-010"}
 ```
+
+## 0.87.0 — KB-7.3 系统提示词、执行流程和 8 个 Skill
+
+```yaml
+version: 0.87.0
+date: 2026-12-07
+changes:
+  - {id: MASTER_SYSTEM_PROMPT, kind: STRUCTURAL}
+  - {id: EXECUTION_WORKFLOW, kind: STRUCTURAL}
+  - {id: SKILLS, kind: STRUCTURAL}
+reason: 三本书蒸馏完成后补全提示词、执行流程和 8 个 Skill 的规则依赖、执行步骤、失败模式与测试用例；discipline-guard 的规则映射到已有纪律事件和 watch 规则名；写入 C-001（15／60 分钟只作说明）和 C-010（1m 只细化入场时机）的边界。
+evidence:
+  - {kind: STRUCTURAL, ref: "DECISION_RULES.yaml、SETUPS.yaml、TEST_CASES.jsonl、CONFLICT_MATRIX.md、MENTAL_MODELS.md"}
+```
