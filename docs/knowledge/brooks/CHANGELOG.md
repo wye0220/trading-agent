@@ -1676,3 +1676,21 @@ reason: 第 24 章第一部分：最佳交易（PDF 351–360），第 24 章进
 evidence:
   - {kind: SOURCE, ref: "RV PDF 351-360"}
 ```
+
+## 0.79.0 — RV-B34 反转篇第三十四批（第 24 章第二部分：最佳交易，PDF 361–370；第 24 章进行中）
+
+```yaml
+version: 0.79.0
+date: 2026-12-06
+changes:
+  - {id: KU-PSY-RV-020, kind: ADDED}
+  - {id: KU-EXT-RV-016, kind: ADDED}
+  - {id: KU-REV-RV-048, kind: ADDED}
+  - {id: KU-TRC-RV-013, kind: ADDED}
+  - {id: KU-NTC-RV-012, kind: ADDED}
+  - {id: KU-RSK-RV-010, kind: ADDED}
+  - {id: PROGRESS, kind: STRUCTURAL}
+reason: 第 24 章第二部分：最佳交易（PDF 361–370），第 24 章进行中。
+evidence:
+  - {kind: SOURCE, ref: "RV PDF 361-370"}
+```
