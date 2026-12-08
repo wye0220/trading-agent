@@ -67,6 +67,8 @@ def build_parser() -> argparse.ArgumentParser:
                             help="只检查该交易日 ES、NQ 的已存文件是否覆盖了全部 RTH 5 分钟线（不取数、不写数据）")
             sp.add_argument("--from-tvfeed", action="store_true",
                             help="读 trading-desk price-feed 存在本地的 TradingView 5 分钟线（盘中主来源，只读，来源 tvfeed）")
+            sp.add_argument("--from-alpaca", action="store_true",
+                            help="取 SPY、QQQ 的 IEX 5 分钟线（Alpaca 行情接口，只读，只取 RTH，来源 alpaca_iex）")
             sp.add_argument("--need-webull", action="store_true",
                             help="此刻要不要取 Webull 备用线：要则退出码 0，不要则 1（盘中脚本用）")
             sp.add_argument("--mcp-request", action="store_true",
@@ -378,6 +380,18 @@ def main(argv: list[str] | None = None, *, settings=None, adapter=None, registry
                 return 1
             text = (f"本地 TradingView 线（tvfeed）：读 {r['files_read']} 个文件，新 {r['new_bars']} 根、修订 {r['revisions']} 根，"
                     f"已有 {r['existing']}；没走完 {r['unclosed']}、放行首日之前 {r['not_live']}、到期周 {r['roll_window']} 根没写。")
+            _emit(r, args.json, text)
+            return 0
+        if args.command == "collect" and args.from_alpaca:
+            from . import equity_bars
+            r = equity_bars.collect(settings, con)
+            if not r["ok"]:
+                why = r.get("status") or r.get("error")
+                _emit(r, args.json, f"SPY/QQQ 5 分钟线（alpaca_iex）没有取到：{why} {r.get('message') or ''}".strip())
+                return 1
+            text = (f"SPY/QQQ 5 分钟线（alpaca_iex，{'、'.join(r['symbols'])}，自 {r['from_day']}）：新 {r['new_bars']} 根、"
+                    f"修订 {r['revisions']} 根，已有 {r['existing']}；没走完 {r['unclosed']}、RTH 之外 {r['outside']}、"
+                    f"放行窗口之外 {r['not_live']} 根没写；价格取整 {r['rounded_prices']} 个。")
             _emit(r, args.json, text)
             return 0
         if args.command == "collect" and args.mcp_request:

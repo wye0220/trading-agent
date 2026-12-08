@@ -40,7 +40,7 @@ launchctl bootout gui/$(id -u)/com.wenye.trading-agent-daily      # 停用
 
 **断流和迟到**：盘中应已到却没到的 5 分钟线（收线后再等 90 秒）超过 2 根记 CRITICAL `DATA_STALE`，1–2 根记 WARN `LATE_BAR`。
 
-**盘中数据来源**（2026-11-24 起）：每轮先等 price-feed 这一轮的收据，读本地 TradingView 线（`collect --from-tvfeed`，只读，主来源）；只有本地线当天没有任何 RTH 线（price-feed 没跑，或到期周）才起 `claude -p` 会话取 Webull（备用），那天记 WARN `BACKUP_SOURCE_IN_USE`。见 `docs/data-contract.md`。
+**盘中数据来源**（2026-11-24 起）：每轮先等 price-feed 这一轮的收据，读本地 TradingView 线（`collect --from-tvfeed`，只读，主来源）；接着取 SPY、QQQ 的 IEX 5 分钟线（`collect --from-alpaca`，2026-12-08 起，只读，只 RTH，失败记 WARN `EQUITY_BARS_FETCH_FAILED` 和日志"SPY/QQQ 5 分钟线没有取到"，不影响后面的步骤；手动补取就再跑一次这个命令，它会从库里最后一个交易日起回补）；只有本地线当天没有任何 RTH 线（price-feed 没跑，或到期周）才起 `claude -p` 会话取 Webull（备用），那天记 WARN `BACKUP_SOURCE_IN_USE`。见 `docs/data-contract.md`。
 
 **开销**：平时不起 `claude -p` 会话；只有用 Webull 备用时，每 5 分钟一个。取不到数时节拍照样运行，只会多出迟到告警，不会产生错误信号。
 

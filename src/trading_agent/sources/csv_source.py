@@ -50,10 +50,16 @@ def read(lines: list[bytes], name: str, instruments: dict, start_row: int = 0) -
             start = parse_utc(row["bar_start_utc"])
             if start % TIMEFRAME_SECONDS[tf]:
                 raise ValueError("bar_start_utc 没有对齐到周期边界")
-            cid = contracts.normalize(row["contract_id"].strip(),
-                                      datetime.fromtimestamp(start, timezone.utc).date())
-            if contracts.parse(cid)[0] != root:
-                raise ValueError(f"contract_id {cid} 不属于 {root}")
+            if not inst.months:
+                # 股票类品种（没有合约月、不换月）：合约标识就是代码本身
+                cid = row["contract_id"].strip().upper()
+                if cid != root:
+                    raise ValueError(f"股票类品种的 contract_id 必须是代码本身：{cid} ≠ {root}")
+            else:
+                cid = contracts.normalize(row["contract_id"].strip(),
+                                          datetime.fromtimestamp(start, timezone.utc).date())
+                if contracts.parse(cid)[0] != root:
+                    raise ValueError(f"contract_id {cid} 不属于 {root}")
             vol = int(float(row["volume"] or 0))
             fetched = parse_utc(row["fetched_at_utc"]) if (row.get("fetched_at_utc") or "").strip() else None
             fixture = name_fixture or (row.get("fixture") or "").strip().lower() in ("1", "true", "yes", "fixture")
