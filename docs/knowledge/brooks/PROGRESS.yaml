@@ -771,11 +771,11 @@ books:
     - id: '24'
       title: 最佳交易：把所有内容融合在一起
       pdf_pages: 351-409
-      status: IN_PROGRESS
+      status: PROCESSED
       unparseable_items:
       - item: 图表图像（24 页含图）
         reason: 图表本身是图像，没有逐张识别；图表含义取自正文对该图的讲解（“图 N.N 所示……”）。只有正文讲解过的图表才能作出处。
-      batch: RV-B33,RV-B34,RV-B35,RV-B36,RV-B37
+      batch: RV-B33..RV-B38
     - id: '25'
       title: 交易指引
       pdf_pages: 410-421
