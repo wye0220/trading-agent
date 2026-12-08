@@ -29,7 +29,7 @@ uv run python -m trading_agent evaluate --incident-list          # 回归库条�
 uv run python -m trading_agent evaluate --incident-check ALL     # 试着独立重放草稿，不收录
 uv run python -m trading_agent evaluate --incident-confirm inc_… # 确认一份草稿并收进回归库
 uv run python -m trading_agent evaluate --isolation-check        # 隔离验收
-uv run python -m trading_agent evaluate --digests                # 评测器和引擎的代码摘要
+uv run python -m trading_agent evaluate --digests                # 代码摘要与受保护清单的只读比对（任何身份都能看）
 uv run python -m trading_agent evaluate --accept-digests         # 把摘要写进受保护的清单（只有评测身份能做）
 ```
 
@@ -228,8 +228,10 @@ zsh ops/isolation/as-evaluator.sh --accept-digests
 
 ```bash
 uv run python -m trading_agent evaluate --isolation-check   # 四条路径都应是"挡住"，结论 PASS
-uv run python -m trading_agent evaluate --digests           # 摘要与清单一致
+uv run python -m trading_agent evaluate --digests           # 清单：MATCH（只读比对，不检查身份）
 ```
+
+`--digests` 只读比对当前代码摘要和清单，显示 `MATCH`、`DIGEST_MISMATCH`（列出不符的项）或 `MANIFEST_MISSING`，作者身份也能看；签收（`--accept-digests`）和评测真实窗口仍会对作者身份报 `AUTHOR_IDENTITY`。
 
 之后评测真实窗口一律用 `zsh ops/isolation/as-evaluator.sh <evaluate 的参数>`。评测器或发布服务的代码改动之后，要你 review，再用第 3 步重新签收。
 
