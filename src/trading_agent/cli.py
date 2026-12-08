@@ -194,6 +194,23 @@ def _emit(obj: dict, as_json: bool, text: str | None = None):
         print(text)
 
 
+def _manifest_view(settings) -> dict:
+    """只读比对：当前代码摘要与受保护清单是否一致。任何身份都能看，不改清单。
+    作者身份不能评测真实窗口，也不能签收；那两件仍由 guard.verify／guard.accept 的身份检查把守。"""
+    from .evaluation import guard
+    r = guard.digests(settings)
+    p = guard.manifest_path(settings)
+    try:
+        man = json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {**r, "manifest": "MANIFEST_MISSING", "mismatched": []}
+    except (OSError, ValueError):
+        return {**r, "manifest": "MANIFEST_UNREADABLE", "mismatched": []}
+    bad = [k for k in r if man.get(k) != r[k]]
+    return {**r, "manifest": "DIGEST_MISMATCH" if bad else "MATCH", "mismatched": bad,
+            "accepted_by": man.get("accepted_by"), "accepted_at_utc": man.get("accepted_at_utc")}
+
+
 def main(argv: list[str] | None = None, *, settings=None, adapter=None, registry=None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -871,13 +888,11 @@ def _evaluate(args, settings, con, scope, registry) -> int:
         elif args.digests or args.accept_digests:
             if args.accept_digests:
                 guard.accept(settings, cfg)
-            r = guard.digests(settings)
-            try:
-                r["manifest"] = guard.verify(settings, cfg) and "MATCH"
-            except guard.GuardError as e:
-                r["manifest"] = e.reason
+            r = _manifest_view(settings)
             text = (f"评测器摘要 {r['evaluator_sha256'][:16]}…　引擎摘要 {r['engine_sha256'][:16]}…　"
-                    f"发布服务摘要 {r['release_sha256'][:16]}…　清单：{r['manifest']}")
+                    f"发布服务摘要 {r['release_sha256'][:16]}…　清单：{r['manifest']}"
+                    + (f"（不符：{'、'.join(r['mismatched'])}）" if r["mismatched"] else "")
+                    + (f"，{r['accepted_by']} 签收" if r.get("accepted_by") else ""))
         else:
             r = ev.status(con, scope, load_research(settings.project_root))
             c = r["capsules"]

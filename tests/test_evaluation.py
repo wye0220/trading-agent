@@ -466,7 +466,21 @@ def test_cli_evaluate(env, capsys, tmp_path):
     code, out = run("--incident-list")
     assert code == 0 and out == {"ok": True, "library": [], "drafts": []}
     code, out = run("--digests")
-    assert code == 0 and out["manifest"] in ("MANIFEST_MISSING", "AUTHOR_IDENTITY") and len(out["evaluator_sha256"]) == 64
+    assert code == 0 and out["manifest"] == "MANIFEST_MISSING" and len(out["evaluator_sha256"]) == 64
+    # 只读比对不看身份：作者身份也能看到清单是否一致（签收和评测仍由身份检查把守）
+    man = s.holdout_root / "protected" / "evaluator-manifest.json"
+    man.parent.mkdir(parents=True)
+    signed = {k: out[k] for k in ("evaluator_sha256", "engine_sha256", "release_sha256")}
+    man.write_text(json.dumps({**signed, "accepted_by": "trading-eval", "accepted_at_utc": 1}), encoding="utf-8")
+    code, out = run("--digests")
+    assert code == 0 and out["manifest"] == "MATCH" and out["mismatched"] == [] and out["accepted_by"] == "trading-eval"
+    man.write_text(json.dumps({**signed, "engine_sha256": "0" * 64}), encoding="utf-8")
+    code, out = run("--digests")
+    assert code == 0 and out["manifest"] == "DIGEST_MISMATCH" and out["mismatched"] == ["engine_sha256"]
+    with pytest.raises(GD.GuardError) as e:
+        GD.accept(s, dataclasses.replace(CFG, author_users=("author_x",)), user="author_x")
+    assert e.value.reason == "AUTHOR_IDENTITY"
+    man.unlink()
     code, out = run("--isolation-check")
     assert code == 1 and out["result"] in ("FAIL", "NOT_APPLICABLE")
     code, out = run("--register", "cand_x")
