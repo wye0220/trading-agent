@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
 
+import re
+
 import yaml
 
 from ..config import ConfigError
@@ -13,6 +15,16 @@ from ..sessions import parse_utc
 RULES = ("NAKED_POSITION", "STOP_MOVED_AWAY", "REENTRY_IN_COOLDOWN", "UNPLANNED_ENTRY", "COUNTERTREND_ADD",
          "DAILY_LOSS_NEAR_LIMIT")
 LEVELS = {"NAKED_POSITION": "CRITICAL"}
+_RULE_ID = re.compile(r"^R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}$")
+
+
+@dataclass(frozen=True)
+class KnowledgeConfig:
+    """计划预检里的知识库提醒。规则 ID 是否存在于知识库在预检时核对（知识库坏了不能拖垮配置加载）。"""
+    enabled: bool = False
+    rules: tuple[str, ...] = ()
+    tight_range_bars: int = 10              # PARAMETER_TO_TEST
+    tight_range_adr_fraction: float = 0.25  # AUTHOR_STATED（KU-NTC-RG-006）
 
 
 @dataclass(frozen=True)
@@ -26,6 +38,7 @@ class ManualConfig:
     daily_loss_warn_fraction: float
     strategy_state_max_age_bars: int
     rules: Mapping[str, bool]
+    knowledge: KnowledgeConfig = KnowledgeConfig()
 
 
 def _pos(v, name, lo=1) -> int:
@@ -38,6 +51,29 @@ def _frac(v, name) -> float:
     if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v <= 1:
         raise ConfigError(f"{name} 应在 0 到 1 之间：{v!r}")
     return float(v)
+
+
+def _knowledge(raw) -> KnowledgeConfig:
+    if raw is None:
+        return KnowledgeConfig()
+    if not isinstance(raw, Mapping):
+        raise ConfigError("knowledge 应为一组设置")
+    enabled = raw.get("enabled", False)
+    if not isinstance(enabled, bool):
+        raise ConfigError(f"knowledge.enabled 应为布尔值：{enabled!r}")
+    rules = raw.get("rules") or []
+    if not isinstance(rules, list) or any(not isinstance(r, str) or not _RULE_ID.match(r) for r in rules):
+        raise ConfigError(f"knowledge.rules 应为规则 ID 列表（如 R-CTX-014）：{rules!r}")
+    if len(set(rules)) != len(rules):
+        raise ConfigError("knowledge.rules 有重复的规则 ID")
+    if enabled and not rules:
+        raise ConfigError("knowledge.enabled 为 true 时 knowledge.rules 不能为空")
+    tr = raw.get("tight_range") or {}
+    if not isinstance(tr, Mapping):
+        raise ConfigError("knowledge.tight_range 应为一组设置")
+    return KnowledgeConfig(enabled=enabled, rules=tuple(rules),
+                           tight_range_bars=_pos(tr.get("bars", 10), "knowledge.tight_range.bars", 2),
+                           tight_range_adr_fraction=_frac(tr.get("adr_fraction", 0.25), "knowledge.tight_range.adr_fraction"))
 
 
 def parse_manual(raw: Mapping) -> ManualConfig:
@@ -57,7 +93,7 @@ def parse_manual(raw: Mapping) -> ManualConfig:
             stop_tolerance_ticks=_pos(raw["stop_tolerance_ticks"], "stop_tolerance_ticks", 0),
             daily_loss_warn_fraction=_frac(raw["daily_loss_warn_fraction"], "daily_loss_warn_fraction"),
             strategy_state_max_age_bars=_pos(raw["strategy_state_max_age_bars"], "strategy_state_max_age_bars"),
-            rules=rules)
+            rules=rules, knowledge=_knowledge(raw.get("knowledge")))
     except KeyError as e:
         raise ConfigError(f"人工轨配置缺少字段：{e}") from None
 

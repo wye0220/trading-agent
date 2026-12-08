@@ -150,6 +150,31 @@ uv run python -m trading_agent plan --list
 
 给模型的上下文可以带知识摘要（`context` 里的 `knowledge`：ID、名称、结论、验证状态，不含原书引用），它排在裁剪顺序的最前面。知识库只供解释和纪律提醒，不影响 `strategy_alignment`、账户风险和结论的合成。
 
+### 知识库提醒（2026-12-08）
+
+`config/manual.yaml` 的 `knowledge.enabled` 为真时，预检多做第四部分：用 Python 算出知识库规则的输入，把 `knowledge.rules` 登记的规则（首版 `R-RISK-005`、`R-RISK-006`、`R-CTX-014`–`R-CTX-017`）交给 `knowledge/infer.decide()` 求值。**只提醒**：结论、`strategy_alignment`、账户风险、`discipline_flags` 和风险预留都不受影响（用户决定，2026-12-08）。
+
+- 每条规则记 `FIRED`、`NOT_FIRED` 或 `INSUFFICIENT_INPUT`（附缺失的输入名）。只用 `decide()` 的命中和缺失，不用它的总结论。
+- 命中且禁止计划方向的规则（`FORBID_ALL`，或同向的 `FORBID_LONG`／`FORBID_SHORT`）生成一条提醒：规则 ID、规则名、实际输入值、阈值，标 `UNVALIDATED`。命中但方向无关的只记 `FIRED`。
+- 有提醒时 `PretradeCheck` 带 `knowledge_refs`：本次加载的 `kb_version`，加上提醒规则的 ID 和它们引用的知识单元（去重保序，最多 20 个）。没有提醒时不带。
+- 全部结果存进 `pretrade_json` 的 `knowledge`：`status`（`OK`／`UNAVAILABLE`）、`kb_version`、`rules`、`inputs`、`evidence`（来源、合约、最近一根收线时刻、RTH 高低、ADR10 等依据）、`reminders`、`refs`。
+- 知识库加载或求值失败、配置里的规则 ID 在知识库里不存在时，`status` 为 `UNAVAILABLE` 并写原因，预检照常。
+- 命令行输出在摘要后加"知识库提醒（…，UNVALIDATED，只提醒，不改结论）"几行；`--json` 原样带 `knowledge`。
+
+输入（`src/trading_agent/knowledge/inputs.py`，只读；算不出为缺失，不猜测、不用替代量）：
+
+| 输入 | 定义 | 缺失的情形 |
+| --- | --- | --- |
+| `bars_below_ema_last10`／`bars_above_ema_last10` | 最近 10 根已收线 5 分钟线里，收盘严格低于／高于该根 EMA20 的根数；等于不计 | 行情过期；EMA20 未就绪 |
+| `time_et_minutes` | 预检时刻的美东分钟数 | 不会缺 |
+| `position_in_day_range` | （最新收盘 − 当日 RTH 低）÷（RTH 高 − 低），截到 0–1 | 行情过期；当日还没有 RTH K 线；高等于低 |
+| `in_tight_trading_range` | 最近 `tight_range.bars` 根 RTH K 线总高度 ≤ `tight_range.adr_fraction` × ADR10 | 行情过期；RTH K 线不足；ADR10 不可用 |
+| `stops_same_direction_today` | 同账户、同交易日、同品种根、同仓位方向、预检之前以止损出场的平仓笔数（未隔离） | 不会缺 |
+| `new_second_entry_setup` | 策略一致性为 `ALIGNED` 且信号标签是同向的 H2／L2 | 策略状态不可用；股票类品种 |
+| `prev_month_net_r` | 人工成交没有 R | 恒缺失，所以 `R-RISK-006` 恒为 `INSUFFICIENT_INPUT` |
+
+K 线取法与扫描一致：当日实际合约（现行换月规则）、当日扫描所用来源（盘前还没有 RTH K 线时，按同一来源优先级从当日已可见的 K 线里选），预检时刻已收线、已可见的最高 revision，最近 120 根（含 ETH）。最近一根收线早于预检时刻超过 `strategy_state_max_age_bars` 根时，K 线类输入全部缺失。股票类品种没有 5 分钟行情，知识库部分全部为 `INSUFFICIENT_INPUT`。这些输入只在计划预检里用，不进策略、引擎、研究、基线、聚合和评测。
+
 样例（牛 Spike 的回调中计划做空，由测试生成并逐字比对）：
 
 ```text
@@ -339,6 +364,10 @@ ESZ2025 多仓 1 手，已 61 秒没有对应的保护止损单（规则 NAKED_P
 | `daily_loss_warn_fraction` | 0.8 | 日损提醒的比例 |
 | `strategy_state_max_age_bars` | 2 | 策略状态落后几根 K 就视为不可用 |
 | `rules` | 全开 | `watch` 各条规则的开关 |
+| `knowledge.enabled` | 缺这一段时为关；本仓库配置为开 | 预检是否加知识库提醒。回退时改成 `false` |
+| `knowledge.rules` | 6 条 | 只对这些规则求值；ID 须存在于知识库，否则知识库部分为 `UNAVAILABLE` |
+| `knowledge.tight_range.bars` | 10 | 紧凑区间看几根 RTH K 线，`PARAMETER_TO_TEST` |
+| `knowledge.tight_range.adr_fraction` | 0.25 | 紧凑区间高度上限占 ADR10 的比例，`AUTHOR_STATED`（`KU-NTC-RG-006`） |
 
 ---
 
@@ -397,3 +426,5 @@ uv run python -m trading_agent ingest --alpaca            # 导入 Alpaca 的订
 10. **`watch` 的"新开仓"和"加仓"靠前后两次快照比较**。两次采集之间开了又平的仓位看不到；首次运行时已有的持仓会被当作新出现的。
 11. **日损提醒里的已实现亏损**来自导入的成交，不是来自快照。
 12. **纠正的命令行入口**留给阶段 10。
+13. **紧凑区间的量化定义（2026-12-08）**：最近 10 根已收线 RTH K 线总高度 ≤ 0.25 × ADR10。0.25 取自 `KU-NTC-RG-006` 原书"约为日均区间的 1/4–1/5"较宽的一端；10 根是本项目提出的，标 `PARAMETER_TO_TEST`。只看高度，不看重叠度和十字星比例：原书没有给出重叠度的数，加进来就要多一个无依据的参数。
+14. **"新的二次入场形态"（2026-12-08）**：认现有策略当前给出的、与计划同方向、仍在有效期内的 H2／L2 信号（复用预检里策略一致性的结果，不另起一次策略求值）。策略状态不可用时记缺失，不当作"没有"。

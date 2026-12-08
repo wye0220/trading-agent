@@ -200,13 +200,109 @@ def precheck(settings: Settings, con: sqlite3.Connection, *, plan_id: str, accou
         "risk_reason": risk_reason, "discipline_flags": flags, "observable_conditions": conditions[:10],
         "data_as_of_utc": sessions.iso(now_utc), "summary": summary[:800],
     }
-    errs = llm.schema_errors(settings.project_root, "PretradeCheck", check)
+    # 4) 知识库提醒：只提醒，不改上面的结论、标记和风险（失败时记 UNAVAILABLE，预检照常）
+    kb, knowledge = None, None
+    if manual_cfg.knowledge.enabled:
+        kb, knowledge = knowledge_part(
+            settings, con, account_id=account_id, inp=inp, now_utc=now_utc, cfg=manual_cfg, equity=no_strategy,
+            strategy_available=view is not None, alignment=alignment if view is not None else None,
+            label=align_ev.get("label"))
+        if knowledge.get("refs"):
+            check["knowledge_refs"] = knowledge["refs"]
+    errs = llm.schema_errors(settings.project_root, "PretradeCheck", check, kb=kb)
     if errs:                                             # 确定性代码生成的对象不该不合格；不合格就是缺陷
         raise PlanError("预检结果不符合 PretradeCheck schema：" + "；".join(errs[:3]))
-    return {"check": check, "risk": {"quantity_allowed": dec.quantity, "risk_per_contract_usd": str(dec.risk_per_contract_usd),
+    out = {"check": check, "risk": {"quantity_allowed": dec.quantity, "risk_per_contract_usd": str(dec.risk_per_contract_usd),
                                      "detail": dec.detail, "account_version": st.version,
                                      "snapshot_fetched_at_utc": snapshot_fetched_at},
             "alignment_evidence": align_ev}
+    if knowledge is not None:
+        out["knowledge"] = knowledge
+    return out
+
+
+# ---------------------------------------------------------------- 知识库提醒
+_RELEVANT = {"FORBID_ALL": {"LONG", "SHORT"}, "FORBID_LONG": {"LONG"}, "FORBID_SHORT": {"SHORT"}}
+MAX_REFS = 20
+
+
+def _reminder_text(rule: dict, inputs: dict, thr: dict, side: str, extra: dict) -> str:
+    rid, side_zh = rule["id"], "做多" if side == "LONG" else "做空"
+    if rid == "R-CTX-014":
+        why = f"最近 10 根有 {inputs['bars_below_ema_last10']} 根收在 EMA20 下方（阈值 {thr['min_bars_one_side']}），计划{side_zh}"
+    elif rid == "R-CTX-015":
+        why = f"最近 10 根有 {inputs['bars_above_ema_last10']} 根收在 EMA20 上方（阈值 {thr['min_bars_one_side']}），计划{side_zh}"
+    elif rid == "R-CTX-016":
+        why = (f"最近 {extra['bars']} 根 RTH K 线总高度 {extra['height_ticks']} tick，不超过 ADR10（{extra['adr10_ticks']} tick）"
+               f"的 {extra['adr_fraction']:g} 倍（本项目定义，根数待测）")
+    elif rid == "R-CTX-017":
+        m = inputs["time_et_minutes"]
+        why = (f"美东 {m // 60:02d}:{m % 60:02d} 在午间时段，价格位于当日 RTH 区间的 "
+               f"{inputs['position_in_day_range']:.0%}（中部 {thr['mid_band_low']:.0%}–{thr['mid_band_high']:.0%}）")
+    elif rid == "R-RISK-005":
+        why = (f"当日同品种同方向已止损 {inputs['stops_same_direction_today']} 次，"
+               f"新的二次入场形态（同向 H2／L2）：{'有' if inputs['new_second_entry_setup'] else '无'}"
+               f"（止损后最多再试 {thr['max_retries_after_stop']} 次）")
+    else:
+        why = "，".join(f"{k}={inputs.get(k)}" for k in rule["required_inputs"])
+    return f"{rid} {rule['name']}：{why}。规则未经验证（UNVALIDATED），只提醒，不改预检结论。"
+
+
+def knowledge_part(settings: Settings, con: sqlite3.Connection, *, account_id: str, inp: PlanInput, now_utc: int,
+                   cfg: ManualConfig, equity: bool, strategy_available: bool, alignment: str | None,
+                   label: str | None):
+    """对登记的规则求值，逐条给状态，只为禁止计划方向的命中生成提醒。返回 (kb 或 None, knowledge 字典)。"""
+    from .. import knowledge as kb_mod
+    from ..knowledge import infer, inputs as kin
+    kcfg = cfg.knowledge
+    try:
+        kb = kb_mod.load_default(settings.project_root)
+        unknown = [r for r in kcfg.rules if r not in kb.rules]
+        if unknown:
+            raise LookupError("知识库里没有这些规则：" + "、".join(unknown))
+        rules = [kb.rules[r] for r in kcfg.rules]
+        feats, evidence = kin.compute(
+            con, settings, account_id=account_id, root=inp.instrument_root, side=inp.side, now_utc=now_utc,
+            equity=equity, strategy_available=strategy_available, alignment=alignment, label=label,
+            max_age_bars=cfg.strategy_state_max_age_bars, tight_bars=kcfg.tight_range_bars,
+            tight_adr_fraction=kcfg.tight_range_adr_fraction)
+        dec = infer.decide(rules, feats)
+    except Exception as e:                      # 知识库坏了不拖垮预检
+        return None, {"status": "UNAVAILABLE", "error": f"{type(e).__name__}: {e}"[:300], "rules": [], "reminders": []}
+    statuses, reminders, ids = [], [], []
+    for r in rules:
+        if r["id"] in dec.fired:
+            st = "FIRED"
+        elif r["id"] in dec.insufficient:
+            st = "INSUFFICIENT_INPUT"
+        else:
+            st = "NOT_FIRED"
+        statuses.append({"id": r["id"], "status": st,
+                         "missing": [n for n in r["required_inputs"] if feats.get(n) is None]})
+        if st == "FIRED" and inp.side in _RELEVANT.get(r["action"], set()):
+            thr = {k: v["value"] for k, v in (r.get("thresholds") or {}).items()}
+            used = {k: feats[k] for k in r["required_inputs"]}
+            extra = {}
+            if "in_tight_trading_range" in used:
+                extra = {"bars": kcfg.tight_range_bars, "adr_fraction": kcfg.tight_range_adr_fraction,
+                         "height_ticks": evidence.get("tight_range_height_ticks"), "adr10_ticks": evidence.get("adr10_ticks")}
+            reminders.append({"rule_id": r["id"], "name": r["name"], "action": r["action"], "inputs": used,
+                              "thresholds": thr, **({"definition": extra} if extra else {}),
+                              "effectiveness": (r.get("validation") or {}).get("effectiveness", "UNVALIDATED"),
+                              "text": _reminder_text(r, used, thr, inp.side, extra)})
+            for i in [r["id"], *(r.get("units") or [])]:
+                if i not in ids:
+                    ids.append(i)
+    out = {"status": "OK", "kb_version": kb.version, "rules": statuses, "inputs": feats, "evidence": evidence,
+           "reminders": reminders}
+    if ids:
+        refs = {"kb_version": kb.version, "ids": ids[:MAX_REFS]}
+        errs = llm.knowledge_ref_errors(settings.project_root, refs, kb=kb)
+        if errs:                                 # 引用不合格就不带，提醒照留
+            out["refs_error"] = "；".join(errs[:3])
+        else:
+            out["refs"] = refs
+    return kb, out
 
 
 def create(settings: Settings, con: sqlite3.Connection, *, account_id: str, scope: Scope, strategy, inp: PlanInput,
