@@ -3,6 +3,7 @@ import copy
 import dataclasses
 import json
 import sqlite3
+import time
 
 import pytest
 import yaml
@@ -239,10 +240,11 @@ def test_full_protocol_flow(tmp_path):
     e, d, rc, base = eval_env(tmp_path)
     c1, c2, c3 = (add_candidate(e, base, to) for to in (2, 3, 4))
     me = GD.current_user()
+    t0 = int(time.time())       # 两次登记用同一秒：排序不能依赖随机的 registration_id
 
     # 预登记
     assert refused(EV.screen, e.settings, e.con, e.scope, TR.REG, c1, cfg=CFG, research_cfg=rc) == "NOT_REGISTERED"
-    r1 = EV.register(e.settings, e.con, e.scope, [c1], cfg=CFG, research_cfg=rc, eligibility={})
+    r1 = EV.register(e.settings, e.con, e.scope, [c1], cfg=CFG, research_cfg=rc, eligibility={}, now=t0)
     assert r1["screen_window"]["capsules"] == [1] and r1["confirm_window"]["capsules"] == [2, 3]
     assert r1["confirm_window"]["valid_days"] == 4 and r1["registrations"][0]["power_eligibility"] == "UNKNOWN"
     assert refused(EV.register, e.settings, e.con, e.scope, [c1], cfg=CFG, research_cfg=rc) == "ALREADY_REGISTERED"
@@ -302,7 +304,7 @@ def test_full_protocol_flow(tmp_path):
     assert refused(stage, EV.confirm, e, c1, rc) == "ALREADY_VIEWED"
 
     # 第二个候选：盲筛窗 1 已经披露，不再分配；退回的 2、3 可以用
-    r2 = EV.register(e.settings, e.con, e.scope, [c2], cfg=CFG, research_cfg=rc, eligibility=ELIG)
+    r2 = EV.register(e.settings, e.con, e.scope, [c2], cfg=CFG, research_cfg=rc, eligibility=ELIG, now=t0)
     assert r2["screen_window"]["capsules"] == [2] and r2["confirm_window"]["capsules"] == [3, 4]
     body = json.loads(e.con.execute("SELECT body_json FROM candidates WHERE candidate_id=?", (c2,)).fetchone()[0])
     changed = copy.deepcopy(body)
