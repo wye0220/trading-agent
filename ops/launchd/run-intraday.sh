@@ -28,6 +28,9 @@ for (( i = 0; i < WAIT; i += 2 )); do [[ -f "$RECEIPT" ]] && break; sleep 2; don
 [[ -f "$RECEIPT" ]] || echo "[$(date '+%F %T')] 本地线这一轮（$RND）没有等到，用上一轮的数据" >>"$LOG"
 "$UV" run python -m trading_agent collect --from-tvfeed >>"$LOG" 2>&1 || echo "[$(date '+%F %T')] 本地线读取失败" >>"$LOG"
 
+# 1b) SPY、QQQ 的 IEX 5 分钟线（Alpaca 行情接口，只读，只取 RTH）：供人工轨的计划预检；失败只记日志，不影响后面
+"$UV" run python -m trading_agent collect --from-alpaca >>"$LOG" 2>&1 || echo "[$(date '+%F %T')] SPY/QQQ 5 分钟线没有取到" >>"$LOG"
+
 # 2) Webull（备用）：只有本地线当天没有 RTH 线（price-feed 没跑，或到期周不用本地线）才起 claude 会话
 if "$UV" run python -m trading_agent collect --need-webull >>"$LOG" 2>&1; then
   REQ=$("$UV" run python -m trading_agent collect --mcp-request 2>>"$LOG") || { echo "算不出请求参数" >>"$LOG"; REQ=""; }

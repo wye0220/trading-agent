@@ -193,7 +193,10 @@ def collect(settings: Settings, con: sqlite3.Connection, cutoff: date | None) ->
         "SELECT source, contract_id, timeframe, COUNT(*) days, MIN(trading_day) first_day, MAX(trading_day) last_day,"
         " SUM(bar_count) bars FROM withheld_coverage GROUP BY source, contract_id, timeframe ORDER BY 1, 5, 2")]
     wd = []
+    from .equity_days import is_equity_root
     for root in settings.instruments:
+        if is_equity_root(settings, root):
+            continue                       # 股票类品种只有放行窗口内的 RTH 线，不按换月核对截止日之后的覆盖
         inst = settings.instrument(root)
         for r in con.execute(
                 "SELECT trading_day, source, contract_id, SUM(bar_count) bars, MAX(rth_slots_present) slots"

@@ -244,8 +244,13 @@ def test_alpaca_code_is_read_only():
     manual = (src / "manual" / "alpaca.py").read_text(encoding="utf-8")
     assert re.findall(r'method="(\w+)"', rest) == ["GET"]                   # 只有一处请求，方法是 GET
     assert alpaca_rest.PAPER_HOST == "paper-api.alpaca.markets" and "api.alpaca.markets/" not in rest.replace("paper-api", "")
-    for path, _ in alpaca_rest.ENDPOINTS.values():
-        assert path in ("/v2/positions", "/v2/orders", "/v2/account/activities/FILL")
+    for name, (host, path, _) in alpaca_rest.ENDPOINTS.items():
+        assert host in alpaca_rest.HOSTS
+        assert (host, path) in ((alpaca_rest.PAPER_HOST, "/v2/positions"), (alpaca_rest.PAPER_HOST, "/v2/orders"),
+                                (alpaca_rest.PAPER_HOST, "/v2/account/activities/FILL"),
+                                (alpaca_rest.DATA_HOST, "/v2/stocks/bars"))
+    assert alpaca_rest.HOSTS == ("paper-api.alpaca.markets", "data.alpaca.markets")
+    assert rest.count("urlopen(") == 1                                       # 只有一处网络请求
     banned = re.compile(r"POST|DELETE|PATCH|PUT\b|data=|place_|submit_order|cancel_order|replace_order|close_position", re.I)
     assert not banned.search(rest) and not banned.search(manual.replace("orders_open", "").replace("orders_all", ""))
     assert not re.search(r"urllib|requests|http\.client|socket", manual)   # 人工轨模块本身没有网络代码

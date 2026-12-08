@@ -3,7 +3,7 @@
 只供人工轨的计划预检使用（提醒），不进入策略、引擎、研究、基线、聚合或评测。只读，不写库。
 每个输入有固定定义；算不出时为 None（缺失），不猜测，也不用替代量。
 
-K 线类输入（期货品种，当日来源 + 当日实际合约，取 t 时已收线、已可见的最高 revision）：
+K 线类输入（当日来源 + 当日实际合约，股票类品种的合约就是代码；取 t 时已收线、已可见的最高 revision）：
 - bars_below_ema_last10 / bars_above_ema_last10：最近 10 根收盘严格低于／高于该根 EMA20 的根数，等于不计。
 - time_et_minutes：t 的美东分钟数（0–1439），只依赖时钟。
 - position_in_day_range：(最新收盘 − 当日 RTH 低) ÷ (当日 RTH 高 − 低)，截到 0–1。
@@ -19,7 +19,7 @@ import sqlite3
 from fractions import Fraction
 from typing import Any
 
-from .. import context, contracts, features, sessions
+from .. import context, features, sessions
 from ..strategies.base import FIXED_SCALE
 
 LOOKBACK_BARS = 120          # 与扫描一致：含 ETH 的同一实际合约 K 线，够 EMA20 预热和最近 10 根计数
@@ -46,7 +46,8 @@ def bar_inputs(con: sqlite3.Connection, settings, root: str, now_utc: int, *, ma
         ev["why"] = "不在任何交易日内"
         return out, ev
     day_s = day.isoformat()
-    cid = contracts.active_contract(settings.instrument(root), day, settings.roll_rules)
+    from ..manual.common import active_contract       # 股票类品种的合约就是代码本身
+    cid = active_contract(settings, settings.instrument(root), day)
     row = context.day_row(con, root, day_s)
     source = row["source"] if row is not None else None
     if source is None:
@@ -132,12 +133,10 @@ def new_second_entry_setup(side: str, alignment: str | None, label: str | None, 
 def compute(con: sqlite3.Connection, settings, *, account_id: str, root: str, side: str, now_utc: int,
             equity: bool, strategy_available: bool, alignment: str | None, label: str | None,
             max_age_bars: int, tight_bars: int, tight_adr_fraction: float) -> tuple[dict, dict]:
-    """全部输入（缺失为 None）及其依据。股票类品种没有 5 分钟行情和正式策略：K 线类和二次入场都缺失。"""
-    if equity:
-        bars, ev = {k: None for k in BAR_INPUTS}, {"why": "股票类品种没有 5 分钟行情，知识库输入不计算"}
-    else:
-        bars, ev = bar_inputs(con, settings, root, now_utc, max_age_bars=max_age_bars, tight_bars=tight_bars,
-                              tight_adr_fraction=tight_adr_fraction)
+    """全部输入（缺失为 None）及其依据。股票类品种（2026-12-08 起有 alpaca_iex 的 RTH 线）同样计算 K 线类输入；
+    它们没有正式策略，二次入场为缺失。"""
+    bars, ev = bar_inputs(con, settings, root, now_utc, max_age_bars=max_age_bars, tight_bars=tight_bars,
+                          tight_adr_fraction=tight_adr_fraction)
     out = {
         **bars,
         "time_et_minutes": time_et_minutes(now_utc),
