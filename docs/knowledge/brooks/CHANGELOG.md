@@ -1822,3 +1822,15 @@ evidence:
   - {kind: SOURCE, ref: "出处取自所引知识单元：KU-PSY-RV-016、KU-NTC-RV-016、KU-NTC-RG-005、KU-NTC-RG-006、KU-NTC-RV-014、KU-RSK-RG-007、KU-RSK-RG-014、KU-REV-RG-015、KU-EXT-RG-013、KU-POS-RV-005"}
   - {kind: STRUCTURAL, ref: "CONFLICT_MATRIX.md C-007"}
 ```
+
+## 0.86.1 — 冲突矩阵 C-010 用户决定
+
+```yaml
+version: 0.86.1
+date: 2026-12-07
+changes:
+  - {id: CONFLICT_MATRIX, kind: STRUCTURAL}
+reason: 用户决定保留 1m 精细入场周期；C-010 改为 USER_DECIDED，并写明边界：信号和反转只认 5 分钟图，1m 只在已成立的 5 分钟架构里细化入场时机，不产生入场理由、不改止损。
+evidence:
+  - {kind: STRUCTURAL, ref: "CONFLICT_MATRIX.md C-010"}
+```
