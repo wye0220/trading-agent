@@ -18,7 +18,7 @@
 
 - [x] 4.1 更新 `docs/scan-plan-watch.md` 预检一节（知识库提醒、输入定义、紧凑区间的待测参数）、`src/trading_agent/knowledge/infer.py` 文档串、`docs/knowledge/brooks/SKILLS/discipline-guard/SKILL.md` 的输入说明；在 `docs/scan-plan-watch.md` 的“假设”节记下 design 第 5、6 条
 - [x] 4.2 `knowledge validate --check-sources` 和完整 `uv run pytest` 通过
-- [ ] 4.3 合并后在主目录用一份 ES 草稿计划（不激活）实际跑一次预检，核对提醒和 `knowledge_refs`，再取消该计划
+- [x] 4.3 合并后在主目录用一份 ES 草稿计划（不激活）实际跑一次预检，核对提醒和 `knowledge_refs`，再取消该计划
 
 ## Workflow follow-up
 
