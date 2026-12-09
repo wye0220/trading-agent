@@ -46,10 +46,11 @@
   - `docs/ops-runbook.md`：盘中任务多一步，以及失败时怎么查；
   - `CLAUDE.md`：实时放行一句补上 SPY、QQQ 和 `alpaca_iex`。
 - [x] 5.2 `knowledge validate --check-sources`、`openspec validate`、完整 `uv run pytest` 通过；`evaluate --digests` 在 worktree 里仍为 `MATCH`
-- [ ] 5.3 合并后在主目录：
+- [x] 5.3 合并后在主目录：
   - 运行 `collect --from-alpaca` 完成回补，核对 SPY、QQQ 的交易日状态、取整计数和缺口；
   - 盘中再看一轮定时任务日志；
   - 用一份 QQQ 草稿计划实际预检（不激活），核对知识库输入和提醒，然后取消。
+  - 结果（2026-12-08／12-09）：回补 1,488 根，20 个交易日全部完整、无异常；12-09 盘中 8 轮全部成功、0 失败，可用时点比收线晚 40–42 秒（整点那轮 132 秒）；QQQ 做多草稿 `plan_3f140dd6636e` 4 个 K 线类输入中 3 个有值（`in_tight_trading_range` 因当日 RTH 只有 7 根，少于 10 根，按规格缺失），R-CTX-015 触发但只禁做空、做多不提醒；做空镜像草稿 `plan_6e9f34f90855` 出 R-CTX-015 提醒，`knowledge_refs` 一致；两份都已取消。
 
 ## Workflow follow-up
 
