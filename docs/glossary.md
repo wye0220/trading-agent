@@ -108,6 +108,7 @@
 - **隔离（quarantine）**：没有成交号且无法唯一去重的成交，不参与任何统计。
 - **纪律事件**：`UNPLANNED`、`COUNTERTREND_BEFORE_CONFIRMATION`、`RETRY_WITHOUT_NEW_SETUP`、`EARLY_EXIT`、`STOP_WIDENED`、`STOP_DELAYED`、`MISSING_EVIDENCE`。
 - **纪律提醒**：`watch` 的六条规则：`NAKED_POSITION`、`STOP_MOVED_AWAY`、`REENTRY_IN_COOLDOWN`、`UNPLANNED_ENTRY`、`COUNTERTREND_ADD`、`DAILY_LOSS_NEAR_LIMIT`。
+- **知识库提醒（`KNOWLEDGE_REMINDER`）**：`watch` 在新开仓、加仓、新挂入场单时对照知识库规则发出的 `INFO` 提醒。规则未经验证，只提醒；不算纪律提醒，不进纪律指标，复盘里单列。
 - **保护止损单**：与持仓同合约、方向相反、止损类型、数量不小于持仓的挂单。
 - **`plan_coverage`**：有事前已激活计划关联的开仓数 ÷ 全部开仓数。人工轨的第一指标。
 - **账户快照**：只读适配器取回的持仓、挂单和当日成交，带取数时刻。

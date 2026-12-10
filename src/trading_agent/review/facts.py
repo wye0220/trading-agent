@@ -9,7 +9,7 @@ from .. import sessions
 from ..config import Scope, Settings
 from ..engine.config import RiskConfig
 from ..manual import discipline
-from ..manual.config import ManualConfig
+from ..manual.config import KNOWLEDGE_REMINDER, ManualConfig
 from ..research import metrics
 from .seal import day_window
 
@@ -87,13 +87,16 @@ def _manual(con, account_id: str, ds: str, cfg: ManualConfig | None, session_end
                   account_id, ds)
     devents = rows("SELECT * FROM discipline_events WHERE account_id=? AND trading_day=? ORDER BY action_time_utc,"
                    " event_id", account_id, ds)
-    alerts = rows("SELECT * FROM discipline_alerts WHERE account_id=? AND trading_day=? ORDER BY created_at_utc,"
-                  " alert_id", account_id, ds)
+    all_alerts = rows("SELECT * FROM discipline_alerts WHERE account_id=? AND trading_day=? ORDER BY created_at_utc,"
+                      " alert_id", account_id, ds)
+    # 知识库提醒单列：不当成纪律提醒回顾，不生成 WATCH_ALERT_* 观察
+    alerts = [a for a in all_alerts if a["rule"] != KNOWLEDGE_REMINDER]
+    kb_reminders = [a for a in all_alerts if a["rule"] == KNOWLEDGE_REMINDER]
     plans = rows("SELECT plan_id, contract_id, side, status, entry_ticks, stop_ticks, target_ticks, quantity,"
                  " submitted_at_utc, activated_at_utc FROM trader_plans WHERE account_id=? AND submitted_at_utc>=?"
                  " AND submitted_at_utc<? ORDER BY submitted_at_utc", account_id, session_end - 86400, session_end + 3600)
-    ids = {t["trade_id"] for t in trades} | {e["event_id"] for e in devents} | {a["alert_id"] for a in alerts}
+    ids = {t["trade_id"] for t in trades} | {e["event_id"] for e in devents} | {a["alert_id"] for a in all_alerts}
     notes = [n for n in rows("SELECT * FROM trader_notes ORDER BY created_at_utc, note_id") if n["event_id"] in ids]
-    return {"account_id": account_id, "trades": trades, "discipline_events": devents, "alerts": alerts, "plans": plans,
+    return {"account_id": account_id, "trades": trades, "discipline_events": devents, "alerts": alerts, "knowledge_reminders": kb_reminders, "plans": plans,
             "notes": notes, "ids": sorted(ids),
             "kpis": None if cfg is None else discipline.session_kpis(con, cfg, account_id, ds, session_end)}

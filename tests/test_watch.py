@@ -31,7 +31,9 @@ def quiet(**off):
     return dataclasses.replace(M.MAN, rules={**M.MAN.rules, **{k: False for k in off}})
 
 
-ONLY = lambda *keep: dataclasses.replace(M.MAN, rules={r: r in keep for r in M.MAN.rules})    # noqa: E731
+ONLY = lambda *keep: dataclasses.replace(                                                      # noqa: E731
+    M.MAN, rules={r: r in keep for r in M.MAN.rules},
+    knowledge=dataclasses.replace(M.MAN.knowledge, watch="KNOWLEDGE_REMINDER" in keep))       # 只测一条规则时也关掉知识库提醒
 
 
 # ---------------------------------------------------------------- 5.1 适配器

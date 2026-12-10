@@ -58,6 +58,13 @@ def markdown(review: dict, detail: dict) -> str:
                 L.append(f"- {sessions.et(a['raised_at_utc']).strftime('%H:%M')} `{a['rule']}`：{a.get('message') or ''} "
                          f"处理：{took}；之后同一规则又触发 {a['repeated_after']} 次。[{a['alert_id']}]")
             L.append("")
+        if man.get("knowledge_reminders"):
+            L += ["知识库提醒（watch，规则未经验证，只提醒，不计入纪律指标）：", ""]
+            trig = {"OPEN": "新开仓", "ADD": "加仓", "ENTRY_ORDER": "新挂入场单"}
+            for a in man["knowledge_reminders"]:
+                L.append(f"- {sessions.et(a['raised_at_utc']).strftime('%H:%M')} {trig.get(a['trigger'], a['trigger'])} "
+                         f"`{a['kb_rule_id']}`：{a.get('message') or ''} [{a['alert_id']}]")
+            L.append("")
     L += ["## 六、归因", ""]
     counts = detail["attribution_counts"]
     L.append("、".join(f"{CAT[k]} {counts[k]}" for k in CAT if counts.get(k)) or "没有可归因的结果。")
