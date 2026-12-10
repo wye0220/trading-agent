@@ -15,7 +15,8 @@ rules:                         # watch 的规则开关
   COUNTERTREND_ADD: true
   DAILY_LOSS_NEAR_LIMIT: true
 knowledge:                     # 计划预检里的 Brooks 知识库提醒：只提醒，不改预检结论；规则都是 UNVALIDATED。缺这一段时视为关闭
-  enabled: true                # 回退：改成 false 即不计算、不写 knowledge
+  enabled: true                # 回退：改成 false 即不计算、不写 knowledge（预检和 watch 都不求值）
+  watch: true                  # watch 在新开仓、加仓、新挂入场单时也对照这些规则，命中发 INFO 提醒 KNOWLEDGE_REMINDER；改成 false 只关 watch 这部分
   rules: [R-RISK-005, R-RISK-006, R-CTX-014, R-CTX-015, R-CTX-016, R-CTX-017]   # 只对这些规则求值
   tight_range:                 # R-CTX-016 的 in_tight_trading_range：最近 bars 根已收线 RTH K 线总高度 ≤ adr_fraction × ADR10
     bars: 10                   # PARAMETER_TO_TEST：本项目提出，待回测

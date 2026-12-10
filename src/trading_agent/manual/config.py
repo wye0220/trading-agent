@@ -14,7 +14,8 @@ from ..sessions import parse_utc
 
 RULES = ("NAKED_POSITION", "STOP_MOVED_AWAY", "REENTRY_IN_COOLDOWN", "UNPLANNED_ENTRY", "COUNTERTREND_ADD",
          "DAILY_LOSS_NEAR_LIMIT")
-LEVELS = {"NAKED_POSITION": "CRITICAL"}
+KNOWLEDGE_REMINDER = "KNOWLEDGE_REMINDER"     # watch 的知识库提醒：不是可开关的纪律规则（开关在 knowledge.watch），不进纪律指标
+LEVELS = {"NAKED_POSITION": "CRITICAL", KNOWLEDGE_REMINDER: "INFO"}
 _RULE_ID = re.compile(r"^R-(RISK|CTX|SET|TRG|EXE)-[0-9]{3}$")
 
 
@@ -25,6 +26,7 @@ class KnowledgeConfig:
     rules: tuple[str, ...] = ()
     tight_range_bars: int = 10              # PARAMETER_TO_TEST
     tight_range_adr_fraction: float = 0.25  # AUTHOR_STATED（KU-NTC-RG-006）
+    watch: bool = True                      # watch 在新开仓、加仓、新入场挂单时也求值（enabled 为 false 时不求值）
 
 
 @dataclass(frozen=True)
@@ -68,10 +70,13 @@ def _knowledge(raw) -> KnowledgeConfig:
         raise ConfigError("knowledge.rules 有重复的规则 ID")
     if enabled and not rules:
         raise ConfigError("knowledge.enabled 为 true 时 knowledge.rules 不能为空")
+    watch = raw.get("watch", True)
+    if not isinstance(watch, bool):
+        raise ConfigError(f"knowledge.watch 应为布尔值：{watch!r}")
     tr = raw.get("tight_range") or {}
     if not isinstance(tr, Mapping):
         raise ConfigError("knowledge.tight_range 应为一组设置")
-    return KnowledgeConfig(enabled=enabled, rules=tuple(rules),
+    return KnowledgeConfig(enabled=enabled, rules=tuple(rules), watch=watch,
                            tight_range_bars=_pos(tr.get("bars", 10), "knowledge.tight_range.bars", 2),
                            tight_range_adr_fraction=_frac(tr.get("adr_fraction", 0.25), "knowledge.tight_range.adr_fraction"))
 

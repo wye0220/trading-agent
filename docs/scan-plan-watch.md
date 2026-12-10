@@ -317,6 +317,30 @@ uv run python -m trading_agent watch --account U123 --interval 300
 
 规则可以在 `config/manual.yaml` 的 `rules` 里逐条关闭。`REENTRY_IN_COOLDOWN` 要靠导入的成交和订单事件才知道"刚止损过"。
 
+### 知识库提醒 `KNOWLEDGE_REMINDER`（2026-12-09）
+
+不登记计划直接下单时，知识库也会提醒（用户决定，2026-12-09）。`watch` 在三种情况下，用计划预检的同一组规则（`knowledge.rules`）、同一套输入、同一个求值函数对照一次：
+
+| 触发 | 判定 | 方向 |
+| --- | --- | --- |
+| 新开仓 | 上一轮这个 `账户:合约:方向` 没有持仓 | 持仓方向 |
+| 加仓 | 持仓绝对数量变大 | 持仓方向 |
+| 新挂入场单 | 上一轮没见过的挂单，且该合约没有反向持仓（`BUY` 时没有空仓，`SELL` 时没有多仓） | `BUY` 做多、`SELL` 做空 |
+
+- 平仓方向的挂单（保护止损、止盈）不触发。上一轮挂单记录不存在或已超过过期阈值（watch 每天 09:25 重启、或断了一段）时，这一轮的挂单只记录不提醒，所以隔夜挂单不会在开盘前被提醒一遍。
+- 命中且禁止这个方向的规则各发一条 `KNOWLEDGE_REMINDER`，级别 `INFO`，和其他提醒一样进 `alerts` 表、推到 Telegram。文字写明触发、规则 ID、实际输入值和阈值，标明 `UNVALIDATED`、只提醒。`detail_json` 里有 `kb_version`、`kb_rule_id`、`trigger`（`OPEN`／`ADD`／`ENTRY_ORDER`）、`order_id`、`inputs`、`thresholds`、`knowledge_refs`。
+- 去重键是 `账户:合约:方向:规则ID`，静默窗口与其他规则相同。所以挂单时提醒过，几分钟后成交不会再提醒。
+- ES 用该 scope 纸面运行的策略状态判断"新的二次入场形态"（`R-RISK-005`），挂单用挂单价，持仓用均价；其他期货品种和股票没有对应的策略状态，这项缺失。
+- 行情过期（K 线类输入缺失）时规则是 `INSUFFICIENT_INPUT`，不提醒。知识库求值出错时本轮 `unknown` 里记一条，其他规则照常。
+- 不进纪律指标（用户决定）：不计入第六节的 `alerts`，复盘里单列一节"知识库提醒"，不当成待处理的提醒回顾，也不生成 `WATCH_ALERT_*` 观察。只有知识库提醒、没有成交的交易日，盘后仍是 `NO_ACTIVITY`。
+- 关闭：`knowledge.watch: false`（或 `knowledge.enabled: false`，预检的知识库提醒一起关）。
+
+样例（由测试比对关键片段）：
+
+```text
+R-CTX-014 近 10 根中 7 根以上收在均线下方时不做多：最近 10 根有 10 根收在 EMA20 下方（阈值 7），新挂 ESZ2025 买单 B1。规则未经验证（UNVALIDATED），只提醒（watch 知识库提醒）。
+```
+
 ### 提醒
 
 - 写进 `discipline_alerts`（带快照 ID、关联计划、持仓键）和通用的 `alerts` 表。
@@ -344,7 +368,7 @@ ESZ2025 多仓 1 手，已 61 秒没有对应的保护止损单（规则 NAKED_P
 | `opens_planned`、`opens_unplanned`、`opens_link_unknown` | 开仓按关联状态分列 |
 | `adherence_decidable`、`adherence_unknown`、`adherence_violations` | 平仓按 `plan_adherence` 分列。可判定和未知分开 |
 | `discipline_events` | 每类纪律事件的次数 |
-| `alerts` | 每类提醒：次数、已解除数、从触发到解除的中位秒数、仍未解除的比例 |
+| `alerts` | 每类提醒：次数、已解除数、从触发到解除的中位秒数、仍未解除的比例。不含知识库提醒 `KNOWLEDGE_REMINDER` |
 | `quarantined_trades` | 被隔离的成交数 |
 
 ---
@@ -364,7 +388,8 @@ ESZ2025 多仓 1 手，已 61 秒没有对应的保护止损单（规则 NAKED_P
 | `daily_loss_warn_fraction` | 0.8 | 日损提醒的比例 |
 | `strategy_state_max_age_bars` | 2 | 策略状态落后几根 K 就视为不可用 |
 | `rules` | 全开 | `watch` 各条规则的开关 |
-| `knowledge.enabled` | 缺这一段时为关；本仓库配置为开 | 预检是否加知识库提醒。回退时改成 `false` |
+| `knowledge.enabled` | 缺这一段时为关；本仓库配置为开 | 预检是否加知识库提醒。回退时改成 `false`（watch 的知识库提醒一起关） |
+| `knowledge.watch` | 缺省为开 | `watch` 在新开仓、加仓、新挂入场单时是否对照知识库规则 |
 | `knowledge.rules` | 6 条 | 只对这些规则求值；ID 须存在于知识库，否则知识库部分为 `UNAVAILABLE` |
 | `knowledge.tight_range.bars` | 10 | 紧凑区间看几根 RTH K 线，`PARAMETER_TO_TEST` |
 | `knowledge.tight_range.adr_fraction` | 0.25 | 紧凑区间高度上限占 ADR10 的比例，`AUTHOR_STATED`（`KU-NTC-RG-006`） |
@@ -429,3 +454,5 @@ uv run python -m trading_agent ingest --alpaca            # 导入 Alpaca 的订
 12. **纠正的命令行入口**留给阶段 10。
 13. **紧凑区间的量化定义（2026-12-08）**：最近 10 根已收线 RTH K 线总高度 ≤ 0.25 × ADR10。0.25 取自 `KU-NTC-RG-006` 原书"约为日均区间的 1/4–1/5"较宽的一端；10 根是本项目提出的，标 `PARAMETER_TO_TEST`。只看高度，不看重叠度和十字星比例：原书没有给出重叠度的数，加进来就要多一个无依据的参数。
 14. **"新的二次入场形态"（2026-12-08）**：认现有策略当前给出的、与计划同方向、仍在有效期内的 H2／L2 信号（复用预检里策略一致性的结果，不另起一次策略求值）。策略状态不可用时记缺失，不当作"没有"。
+15. **watch 的"新挂入场单"（2026-12-09）**：靠前后两轮挂单号比较。上一轮挂单记录不存在或早于过期阈值时只记录、不提醒（避免每天重启时把隔夜挂单当新的）；两轮之间挂了又撤的单看不到。"有反向持仓的挂单是平仓单"按合约净持仓判断，不区分止盈和反手。
+16. **watch 的知识库提醒不解除（2026-12-09）**：它是一次性的事实陈述，`resolved_at_utc` 留空；因此不进"未解除比例"等指标，也不生成未解除观察。

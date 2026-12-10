@@ -57,6 +57,18 @@ def _strategy_track(f: dict, opp: dict, research_cfg: ResearchConfig, risk_cfg: 
             "exit_reasons": s["exit_reasons"], "groups": {k: v for k, v in groups.items() if v}}
 
 
+def _knowledge_reminders(man: dict) -> list[dict]:
+    """watch 的知识库提醒（KNOWLEDGE_REMINDER）：只列出，不算处理时长和再犯。"""
+    out = []
+    for a in man.get("knowledge_reminders") or []:
+        d = json.loads(a.get("detail_json") or "{}")
+        out.append({"alert_id": a["alert_id"], "raised_at_utc": a["created_at_utc"], "message": a.get("message"),
+                    "kb_rule_id": d.get("kb_rule_id"), "trigger": d.get("trigger"), "contract_id": d.get("contract_id"),
+                    "side": d.get("side"), "order_id": d.get("order_id"), "inputs": d.get("inputs"),
+                    "kb_version": d.get("kb_version"), "plan_id": a.get("plan_id")})
+    return out
+
+
 def _manual_track(f: dict) -> dict | None:
     man = f.get("manual")
     if not man:
@@ -87,7 +99,8 @@ def _manual_track(f: dict) -> dict | None:
             "violation_rate": None if not decidable else adherence["VIOLATION"] / decidable,
             "strategy_alignment": dict(alignment),
             "discipline_events": dict(Counter(d["type"] for d in man["discipline_events"])),
-            "alerts": alerts, "quarantined_trades": k.get("quarantined_trades", 0),
+            "alerts": alerts, "knowledge_reminders": _knowledge_reminders(man),
+            "quarantined_trades": k.get("quarantined_trades", 0),
             "realized_usd": str(sum((Decimal(t["realized_usd"] or "0") for t in man["trades"]
                                      if t["effect"] == "CLOSE" and not t["quarantined"]), Decimal(0)))}
 

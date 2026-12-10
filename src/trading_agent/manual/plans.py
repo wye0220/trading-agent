@@ -226,12 +226,17 @@ _RELEVANT = {"FORBID_ALL": {"LONG", "SHORT"}, "FORBID_LONG": {"LONG"}, "FORBID_S
 MAX_REFS = 20
 
 
-def _reminder_text(rule: dict, inputs: dict, thr: dict, side: str, extra: dict) -> str:
+PRETRADE_TAIL = "只提醒，不改预检结论。"
+
+
+def _reminder_text(rule: dict, inputs: dict, thr: dict, side: str, extra: dict, subject: str | None = None,
+                   tail: str = PRETRADE_TAIL) -> str:
     rid, side_zh = rule["id"], "做多" if side == "LONG" else "做空"
+    subject = subject or f"计划{side_zh}"
     if rid == "R-CTX-014":
-        why = f"最近 10 根有 {inputs['bars_below_ema_last10']} 根收在 EMA20 下方（阈值 {thr['min_bars_one_side']}），计划{side_zh}"
+        why = f"最近 10 根有 {inputs['bars_below_ema_last10']} 根收在 EMA20 下方（阈值 {thr['min_bars_one_side']}），{subject}"
     elif rid == "R-CTX-015":
-        why = f"最近 10 根有 {inputs['bars_above_ema_last10']} 根收在 EMA20 上方（阈值 {thr['min_bars_one_side']}），计划{side_zh}"
+        why = f"最近 10 根有 {inputs['bars_above_ema_last10']} 根收在 EMA20 上方（阈值 {thr['min_bars_one_side']}），{subject}"
     elif rid == "R-CTX-016":
         why = (f"最近 {extra['bars']} 根 RTH K 线总高度 {extra['height_ticks']} tick，不超过 ADR10（{extra['adr10_ticks']} tick）"
                f"的 {extra['adr_fraction']:g} 倍（本项目定义，根数待测）")
@@ -245,13 +250,23 @@ def _reminder_text(rule: dict, inputs: dict, thr: dict, side: str, extra: dict) 
                f"（止损后最多再试 {thr['max_retries_after_stop']} 次）")
     else:
         why = "，".join(f"{k}={inputs.get(k)}" for k in rule["required_inputs"])
-    return f"{rid} {rule['name']}：{why}。规则未经验证（UNVALIDATED），只提醒，不改预检结论。"
+    return f"{rid} {rule['name']}：{why}。规则未经验证（UNVALIDATED），{tail}"
 
 
 def knowledge_part(settings: Settings, con: sqlite3.Connection, *, account_id: str, inp: PlanInput, now_utc: int,
                    cfg: ManualConfig, equity: bool, strategy_available: bool, alignment: str | None,
                    label: str | None):
     """对登记的规则求值，逐条给状态，只为禁止计划方向的命中生成提醒。返回 (kb 或 None, knowledge 字典)。"""
+    return evaluate_knowledge(settings, con, account_id=account_id, root=inp.instrument_root, side=inp.side,
+                              now_utc=now_utc, cfg=cfg, equity=equity, strategy_available=strategy_available,
+                              alignment=alignment, label=label)
+
+
+def evaluate_knowledge(settings: Settings, con: sqlite3.Connection, *, account_id: str, root: str, side: str,
+                       now_utc: int, cfg: ManualConfig, equity: bool, strategy_available: bool,
+                       alignment: str | None, label: str | None, subject: str | None = None,
+                       tail: str = PRETRADE_TAIL):
+    """计划预检和 watch 共用：对登记的规则求值，只为禁止 side 方向的命中生成提醒。返回 (kb 或 None, knowledge 字典)。"""
     from .. import knowledge as kb_mod
     from ..knowledge import infer, inputs as kin
     kcfg = cfg.knowledge
@@ -262,7 +277,7 @@ def knowledge_part(settings: Settings, con: sqlite3.Connection, *, account_id: s
             raise LookupError("知识库里没有这些规则：" + "、".join(unknown))
         rules = [kb.rules[r] for r in kcfg.rules]
         feats, evidence = kin.compute(
-            con, settings, account_id=account_id, root=inp.instrument_root, side=inp.side, now_utc=now_utc,
+            con, settings, account_id=account_id, root=root, side=side, now_utc=now_utc,
             equity=equity, strategy_available=strategy_available, alignment=alignment, label=label,
             max_age_bars=cfg.strategy_state_max_age_bars, tight_bars=kcfg.tight_range_bars,
             tight_adr_fraction=kcfg.tight_range_adr_fraction)
@@ -279,7 +294,7 @@ def knowledge_part(settings: Settings, con: sqlite3.Connection, *, account_id: s
             st = "NOT_FIRED"
         statuses.append({"id": r["id"], "status": st,
                          "missing": [n for n in r["required_inputs"] if feats.get(n) is None]})
-        if st == "FIRED" and inp.side in _RELEVANT.get(r["action"], set()):
+        if st == "FIRED" and side in _RELEVANT.get(r["action"], set()):
             thr = {k: v["value"] for k, v in (r.get("thresholds") or {}).items()}
             used = {k: feats[k] for k in r["required_inputs"]}
             extra = {}
@@ -289,7 +304,7 @@ def knowledge_part(settings: Settings, con: sqlite3.Connection, *, account_id: s
             reminders.append({"rule_id": r["id"], "name": r["name"], "action": r["action"], "inputs": used,
                               "thresholds": thr, **({"definition": extra} if extra else {}),
                               "effectiveness": (r.get("validation") or {}).get("effectiveness", "UNVALIDATED"),
-                              "text": _reminder_text(r, used, thr, inp.side, extra)})
+                              "text": _reminder_text(r, used, thr, side, extra, subject, tail)})
             for i in [r["id"], *(r.get("units") or [])]:
                 if i not in ids:
                     ids.append(i)

@@ -17,7 +17,7 @@ from . import plans
 from .broker import STOP_KINDS, AccountSnapshot, BrokerReadError, BrokerReadOnly
 from . import common
 from .common import strategy_view
-from .config import LEVELS, ManualConfig
+from .config import KNOWLEDGE_REMINDER, LEVELS, ManualConfig
 
 MIN_STALE_SECONDS = 120
 
@@ -147,6 +147,7 @@ def _evaluate(settings, con, snap: AccountSnapshot, sid: str, scope, strategy, r
     naked = _get(con, acct, "naked_since", {})
     stops = _get(con, acct, "stops", {})
     cur, new_naked, new_stops = {}, {}, {}
+    kb_triggers: list[dict] = []          # 知识库提醒的触发：新开仓、加仓、新入场挂单
     day = sessions.trading_day_at(now).isoformat()
     on = cfg.rules
 
@@ -195,6 +196,9 @@ def _evaluate(settings, con, snap: AccountSnapshot, sid: str, scope, strategy, r
         opened = before == 0
         increased = abs(pos.quantity) > abs(before)
         plan_id = _active_plan(con, acct, pos.contract_id, pos.side, now)
+        if opened or increased:
+            kb_triggers.append({"contract_id": pos.contract_id, "side": pos.side, "trigger": "OPEN" if opened else "ADD",
+                                "price_ticks": pos.avg_price_ticks, "quantity": abs(pos.quantity), "order_id": None})
 
         # UNPLANNED_ENTRY：新出现的持仓找不到相符的已激活计划
         if on["UNPLANNED_ENTRY"] and opened and plan_id is None:
@@ -261,9 +265,71 @@ def _evaluate(settings, con, snap: AccountSnapshot, sid: str, scope, strategy, r
         out["unknown"].append({"rule": "DAILY_LOSS_NEAR_LIMIT",
                                "why": "日损上限未配置" if lim is None else "快照没有未实现盈亏"})
 
+    # KNOWLEDGE_REMINDER：新入场挂单（没有反向持仓的挂单；平仓方向和保护止损单不算）
+    held = {p.contract_id: p.quantity for p in snap.positions}
+    prev_orders = _get(con, acct, "orders")
+    fresh = prev_orders is not None and now - prev_orders["at_utc"] <= stale_after(grace)   # 断了一段（如每天重启）只记录
+    seen = set(prev_orders["ids"]) if fresh else None
+    for o in snap.open_orders:
+        q = held.get(o.contract_id, 0)
+        entry = (o.side == "BUY" and q >= 0) or (o.side == "SELL" and q <= 0)
+        if seen is not None and o.order_id not in seen and entry:
+            kb_triggers.append({"contract_id": o.contract_id, "side": "LONG" if o.side == "BUY" else "SHORT",
+                                "trigger": "ENTRY_ORDER", "price_ticks": o.price_ticks, "quantity": o.quantity,
+                                "order_id": o.order_id})
+    if kb_triggers and cfg.knowledge.enabled and cfg.knowledge.watch:
+        for t in kb_triggers:
+            for a in _knowledge_alerts(settings, con, snap, sid, scope, strategy, cfg, now, t, out):
+                add(a)
+
+    _put(con, acct, "orders", {"at_utc": now, "ids": sorted(o.order_id for o in snap.open_orders)}, now)
     _put(con, acct, "positions", cur, now)
     _put(con, acct, "naked_since", new_naked, now)
     _put(con, acct, "stops", new_stops, now)
+    return fired
+
+
+_TRIGGER_ZH = {"OPEN": "新开仓", "ADD": "加仓", "ENTRY_ORDER": "新挂入场单"}
+
+
+def _knowledge_alerts(settings, con, snap: AccountSnapshot, sid: str, scope, strategy, cfg: ManualConfig, now: int,
+                      t: dict, out: dict) -> list[dict]:
+    """对一个触发求知识库规则；只为禁止该方向的命中写 KNOWLEDGE_REMINDER（INFO）。失败只记无法评估。"""
+    acct, contract, side = snap.account_id, t["contract_id"], t["side"]
+    key0 = f"{acct}:{contract}:{side}"
+    try:
+        inst = common.instrument_of(settings, contract)
+        equity = common.is_equity(settings, inst)
+        avail, alignment, label = False, None, None
+        if not equity and inst.root == scope.instrument_root:        # 只用同品种的正式策略状态
+            view = strategy_view(settings, con, scope, strategy, now, cfg.strategy_state_max_age_bars)
+            if view is not None:
+                res = strategy.evaluate_pretrade_alignment(
+                    view[1], view[0], TraderPlan(side, t["price_ticks"] or 0, None, None, t["quantity"], contract))
+                avail, alignment, label = True, res.alignment, dict(res.evidence).get("label")
+        long_ = side == "LONG"
+        subject = {"OPEN": f"新开 {contract} {'多' if long_ else '空'}仓 {t['quantity']}",
+                   "ADD": f"{contract} {'多' if long_ else '空'}仓加到 {t['quantity']}",
+                   "ENTRY_ORDER": f"新挂 {contract} {'买' if long_ else '卖'}单 {t['order_id']}"}[t["trigger"]]
+        kb, k = plans.evaluate_knowledge(settings, con, account_id=acct, root=inst.root, side=side, now_utc=now,
+                                         cfg=cfg, equity=equity, strategy_available=avail, alignment=alignment,
+                                         label=label, subject=subject, tail="只提醒（watch 知识库提醒）。")
+    except Exception as e:                                           # 知识库求值不能拖垮 watch 的其他规则
+        k, kb = {"status": "UNAVAILABLE", "error": f"{type(e).__name__}: {e}"[:300]}, None
+    if k["status"] != "OK":
+        out["unknown"].append({"rule": KNOWLEDGE_REMINDER, "position_key": key0, "why": k.get("error")})
+        return []
+    fired = []
+    plan_id = _active_plan(con, acct, contract, side, now)
+    for rem in k["reminders"]:
+        rid = rem["rule_id"]
+        ids = [rid] + [u for u in (kb.rules[rid].get("units") or []) if u != rid]
+        a = _alert(con, cfg, snap, sid, KNOWLEDGE_REMINDER, f"{key0}:{rid}", rem["text"], now, plan_id,
+                   kb_version=k["kb_version"], kb_rule_id=rid, trigger=t["trigger"], order_id=t["order_id"],
+                   contract_id=contract, side=side, inputs=rem["inputs"], thresholds=rem["thresholds"],
+                   effectiveness=rem["effectiveness"], knowledge_refs={"kb_version": k["kb_version"], "ids": ids[:20]})
+        if a:
+            fired.append(a)
     return fired
 
 
