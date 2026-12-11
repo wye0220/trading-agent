@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 盘中：先读本地 TradingView 线（主来源，2026-11-24 起），本地当天没有线时才经 claude -p 取 Webull，然后跑一次节拍。
 # 只在交易日 09:30–16:10 ET 内做事；其余时间直接退出（不起 claude 会话）。
-# 开销：平时不起 claude 会话；只有用 Webull 备用时每 5 分钟一个。取不到数时节拍照样运行，行情落后会记 LATE_BAR／DATA_STALE 告警，不会产生错误信号。
+# 开销：平时不起 claude 会话；只有用 Webull 备用时每 5 分钟一个，用 haiku（会话只取数、存文件，不做判断）。取不到数时节拍照样运行，行情落后会记 LATE_BAR／DATA_STALE 告警，不会产生错误信号。
 set -u
 PROJECT="${TRADING_AGENT_PROJECT:-/Users/wenye/trading-agent}"
 DATA="${TRADING_AGENT_DATA_ROOT:-$HOME/trading-agent-data}"
@@ -37,7 +37,7 @@ if "$UV" run python -m trading_agent collect --need-webull >>"$LOG" 2>&1; then
   if [[ -n "$REQ" ]]; then
     PROMPT="盘中期货 K 线采集。1) 用 Webull 连接器的 get_futures_bars 取数，参数：$REQ（括号里的交易日只是说明，不是参数）。返回会被存成文件；不要读取、打印或总结里面的价格。2) 运行：uv run python -m trading_agent collect --from-mcp <该文件的路径>。3) 只输出 collect 的结果。不做任何别的事。连接器不可用时输出 CONNECTOR_UNAVAILABLE。"
     claude -p "$PROMPT" --allowedTools "ToolSearch" "mcp__claude_ai_Webull__get_futures_bars" \
-      "Bash(uv run python -m trading_agent collect --from-mcp:*)" --model sonnet </dev/null >>"$LOG" 2>&1
+      "Bash(uv run python -m trading_agent collect --from-mcp:*)" --model haiku </dev/null >>"$LOG" 2>&1
     echo "[$(date '+%F %T')] claude 退出码 $?" >>"$LOG"
   fi
 fi
