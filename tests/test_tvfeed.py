@@ -147,6 +147,32 @@ def test_tick_warns_when_backup_in_use(tenv, tmp_path, monkeypatch):
     assert "BACKUP_SOURCE_IN_USE" in kinds
 
 
+def test_tick_roll_week_is_info_once(tenv, tmp_path, monkeypatch):
+    """到期周按设计用 Webull：不报 WARN，每天只记一条 INFO ROLL_WEEK_BACKUP。"""
+    import test_engine_runner as ER
+    import test_ops as TO
+    import test_release as TRL
+    import test_research as TR
+    from trading_agent.ops import tick as TK
+    monkeypatch.setattr(tvfeed, "config", lambda root: CFG)
+    t = sessions.rth_bounds(ROLL)[0] + 3600
+    rows = [r for r in H.rth_bars(ROLL, fixture=False, source="webull", contract="ESH2026")
+            if sessions.parse_utc(r["bar_start_utc"]) + 300 <= t]
+    for r in rows:
+        r["fetched_at_utc"] = sessions.iso(t)
+    H.write_csv(tenv.root / "webull.csv", rows)
+    tenv.ingest()
+    assert TK.roll_week(tenv.settings, TK.parse_scope(TO.OCFG.scopes[0], tenv.settings), ROLL.isoformat()) == \
+        ("ESH2026", "ESZ2025")
+    for k in range(3):
+        TK.run(tenv.settings, tenv.con, TO.OCFG, registry=TR.REG, release_cfg=TRL.CFG, now=t + 30 + 300 * k,
+               shadow=False, risk_cfg=ER.RISK, engine_cfg=ER.ENG)
+    got = [tuple(x) for x in tenv.con.execute("SELECT level, kind FROM alerts WHERE kind IN "
+                                              "('BACKUP_SOURCE_IN_USE','ROLL_WEEK_BACKUP')")]
+    assert got == [("INFO", "ROLL_WEEK_BACKUP")]
+    assert TK.roll_week(tenv.settings, TK.parse_scope(TO.OCFG.scopes[0], tenv.settings), D.isoformat()) is None
+
+
 def test_needs_fallback(tenv, tmp_path):
     feed = tmp_path / "feed"
     t = sessions.rth_bounds(D)[0] + 3600
