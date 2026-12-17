@@ -34,6 +34,21 @@ def primary_source(settings: Settings) -> str | None:
     return (backup_config(settings.project_root) or {}).get("primary_source")
 
 
+def roll_week(settings: Settings, scope, day: str) -> tuple[str, str] | None:
+    """到期周（roll-v2 已切月、TradingView 连续合约还没切）返回 (系统合约, 连续合约)，否则 None。"""
+    from datetime import date
+    from .. import contracts
+    from ..tvfeed import front_contract
+    try:
+        inst = settings.instrument(scope.instrument_root)
+    except Exception:
+        return None
+    d = date.fromisoformat(day)
+    cid = contracts.active_contract(inst, d, settings.roll_rules)
+    front = front_contract(inst, d)
+    return (cid, front) if cid != front else None
+
+
 def lateness(scope, day: str, latest: int | None, now: int, grace: int) -> int:
     """盘中此刻应已到、却还没到的 5 分钟线根数。盘外为 0。"""
     from datetime import date
@@ -71,7 +86,19 @@ def run(settings: Settings, con: sqlite3.Connection, cfg: OpsConfig, *, registry
             prim = primary_source(settings)
             if prim and latest is not None and lateness(scope, day, latest, now, cfg.grace_seconds) == 0:
                 _, plat = latest_bar(con, settings, scope, now, prim)
-                if plat is None:
+                roll = roll_week(settings, scope, day)
+                if plat is None and roll:
+                    # 到期周：系统按 roll-v2 已切到下一季，TradingView 连续合约还没切，按设计不用本地线、由备用来源接管。
+                    # 不是故障，每天只记一条 INFO（2026-12-17 用户定：之前每轮都报 WARN、每 30 分钟推一次）
+                    key = f"roll_notice:{text}:{day}"
+                    if not state.get(con, key):
+                        state.alert(con, "INFO", "ROLL_WEEK_BACKUP",
+                                    f"{scope} 到期周：系统合约 {roll[0]}、TradingView 连续合约仍是 {roll[1]}，"
+                                    f"按设计今天不用 {prim}，由其他来源接管（见 trading_days.source），不是故障",
+                                    scope=text, detail={"primary": prim, "contract": roll[0], "continuous": roll[1]},
+                                    now=now)
+                        state.put(con, key, {"at": now}, now)
+                elif plat is None:
                     # 主来源当天没有 RTH 线，引擎选了备用来源：选中它的日子记为降级日
                     state.alert(con, "WARN", "BACKUP_SOURCE_IN_USE",
                                 f"{scope} 主来源 {prim} 今天没有 RTH 线，正在用其他来源（见 trading_days.source）",
