@@ -27,7 +27,7 @@ def _neutral_project() -> Path:
     root = Path(tempfile.mkdtemp(prefix="trading-agent-test-project-"))
     atexit.register(shutil.rmtree, root, ignore_errors=True)
     shutil.copytree(PROJECT / "config", root / "config")
-    for name in ("schemas", "src", "docs", "tests"):
+    for name in ("schemas", "src", "docs", "tests", "prompts"):
         (root / name).symlink_to(PROJECT / name, target_is_directory=True)
 
     def edit(rel, fn):

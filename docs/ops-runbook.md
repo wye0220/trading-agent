@@ -17,6 +17,7 @@
 | 17:45（每日采集之后） | 盘后流水 | `python -m trading_agent ops --daily` | `com.wenye.trading-agent-daily`（已安装） |
 | 16:30 | 模型解释 | `python -m trading_agent ops --explain` | `com.wenye.trading-agent-explain` |
 | 18:05 | 周度聚合（只在每周最后一个交易日做事） | `python -m trading_agent ops --weekly` | `com.wenye.trading-agent-weekly`（已安装） |
+| 20:30（周一至周五） | 模型提案搜索（见 `docs/evolve.md`） | `python -m trading_agent ops --evolve-search` | `com.wenye.trading-agent-evolve-search`（没装） |
 | 17:12 | 每日采集 | `ops/launchd/run-collect-mcp.sh` | `com.wenye.trading-agent-collect`（已安装） |
 
 每个 `ops` 动作结束时都会分发一次告警。日志在 `~/trading-agent-data/logs/ops/<日期>-<动作>.log`。
@@ -57,6 +58,8 @@ launchctl bootout gui/$(id -u)/com.wenye.trading-agent-daily      # 停用
 6. 人工轨：封存并复盘 `config/ops.yaml` 的 `daily.account`（缺省是 `config/manual.yaml` 的默认账户）。
 
 **`ops --weekly`**：只在每周最后一个交易日按 scope 运行聚合，有新候选时记 INFO。各队列前三名的实时前向预演挂在每次节拍上。
+
+**`ops --evolve-search`**：对 `config/ops.yaml` 的每个 scope 运行一次模型提案搜索。交易日 09:00–18:30 不做事（`BLACKOUT`）；运行中进入这个时段或满 6 小时就不再开始新的回放，剩下的下次接着做。筛选模型不可用或搜索出错记 WARN `EVOLVE_SEARCH_FAILED`，本机模型不可用记 WARN `DRAFTER_UNAVAILABLE`（搜索仍继续），有新候选记 INFO `NEW_CANDIDATES`。不影响其他任务。
 
 评测按候选状态由你启动（`evaluate`）；发布等待独立批准（`release --approve` 或控制通道的 `approve`）。演练通过不能跳过正式评测和发布门槛。
 
@@ -171,6 +174,7 @@ python -m trading_agent ops --explain              # 重新处理
 | 盘中采集与节拍 | 已安装（2026-11-23） | 每小时 :00、:05 … :55 准点触发，等本地这一轮的数据就位后读本地线，必要时取 Webull，再跑节拍；按交易日历只在 RTH 开盘到收盘后 10 分钟内做事。平时不起 `claude -p` 会话；日志 `~/trading-agent-data/logs/ops/<日期>-intraday.log` |
 | 控制通道（Telegram） | 已安装（2026-11-24） | 用告警的同一个机器人和群；绑定了你的用户 ID；每 30 秒拉一次。本机命令行通道仍没有绑定用户 |
 | 模型解释 | 没装 | 积压 1362 个请求，等你决定 |
+| 模型提案搜索 | 没装 | 先看小预算试跑的结果再决定 |
 
 **注意**：launchd 运行的是项目目录里**当前检出的分支**。切换分支会改变定时任务执行的代码；上线期间请保持检出 `ops-go-live`（或合并后的 `main`）。
 

@@ -253,9 +253,9 @@ def render(s: dict) -> str:
     else:
         lines += ["| 名次 | 候选 | 轨道 | 分数 | 平均配对日差（R／日） | 证据天数 | 反例占比 |", "| --- | --- | --- | --- | --- | --- | --- |"]
         for q in s["queue"]:
-            eff = q["effect"]["mean_diff_per_day"] if q["effect"] else None
+            eff, seg = queue.rank_effect(q["effect"]) if q["effect"] else (None, None)
             lines.append(f"| {q['rank']} | {q['candidate_id']} | {q['eval_track']} | {_num(q['score'], 4)} |"
-                         f" {'未估计' if eff is None else _num(eff, 4)} | {q['inputs'].get('evidence_days')} |"
+                         f" {'未估计' if eff is None else _num(eff, 4)}{'（向前验证段）' if seg == 'forward_validation' else ''} | {q['inputs'].get('evidence_days')} |"
                          f" {_pct(q['inputs'].get('counter_share'))} |")
         lines += ["", "分数 = 效应项 × 证据天数权重 × 机制可信度，公式和权重在 `config/evolve.yaml` 预登记。"
                   "效应估计来自开发段和向前验证段，只用于排队，不是正式检验。"]

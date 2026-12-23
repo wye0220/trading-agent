@@ -77,11 +77,19 @@ def supersede(con: sqlite3.Connection, scope_text: str, current_base: str, cfg: 
 
 
 # ---------------------------------------------------------------- 排序
+def rank_effect(effect: dict) -> tuple[float, str]:
+    """排序用的日差和它取自哪一段。搜索来源的候选只用向前验证段：开发段日差被挑选过，偏高。"""
+    seg = effect.get("rank_segment")
+    if seg:
+        return effect["segments"][seg]["mean_diff_per_day"], seg
+    return effect["mean_diff_per_day"], "total"
+
+
 def score(effect: dict | None, inputs: dict, track: str, cfg: EvolveConfig, power: PowerConfig) -> float | None:
     """排序分 = 效应项 × 证据天数权重 × 机制可信度。没有效应估计时为空。"""
     if not effect or effect.get("mean_diff_per_day") is None:
         return None
-    m = effect["mean_diff_per_day"]
+    m = rank_effect(effect)[0]
     eff = max(0.0, m + power.margin_r_per_day) if track == "PRUNING_DEFENSIVE" else max(0.0, m)
     weight = min(1.0, inputs.get("evidence_days", 0) / cfg.days_full_weight)
     share = inputs.get("counter_share")
@@ -125,21 +133,23 @@ def _diff_of(c: dict) -> dict:
     return {d["key"]: d["to"] for d in c["candidate"]["exact_diff"]}
 
 
-def estimate(settings: Settings, con: sqlite3.Connection, scope: Scope, registry, base: dict, cid: str, *,
-             research_cfg: ResearchConfig, risk_cfg, engine_cfg, allow_real_data: bool = False,
-             now: int | None = None) -> dict:
-    """在开发段加向前验证段回放候选配置，与基线主运行逐日配对。计一次开发尝试。"""
-    c = cands.get(con, cid)
-    q = con.execute("SELECT status FROM candidate_queue WHERE candidate_id=?", (cid,)).fetchone()
-    if c is None or q is None or q["status"] != QUEUED:
-        raise EvolveError("NOT_QUEUED", f"候选 {cid} 不在队列里")
+def arm_stats(trades: list[dict], valid: list[str], unit) -> dict:
+    s = metrics.daily_series(trades, valid, unit)
+    return {"net": s["net"], "trades": sum(s["trades"]), "max_drawdown": metrics.max_drawdown(s["net"]), "unit": s["unit"]}
+
+
+def replay_effect(settings: Settings, con: sqlite3.Connection, scope: Scope, registry, base: dict, cid: str, track: str,
+                  diff: dict, *, research_cfg: ResearchConfig, risk_cfg, engine_cfg, allow_real_data: bool,
+                  searched: bool = False) -> tuple[dict, bool]:
+    """回放开发段加向前验证段并与基线主运行逐日配对。返回（效应，是否复用了已完成的回放）。
+
+    登记的运行角色是 CANDIDATE：每一条就是对向前验证段的一次查看。
+    """
     reg = frozen_registry(con, base)
     days = report.measured_days(reg, research_cfg)
     every = days["total"]["all"]
     if not every:
         raise EvolveError("NO_DEV_DAYS", "没有开发段或向前验证段的数据")
-    track = c["candidate"]["eval_track"]
-    diff = _diff_of(c)
     strategy = registry.variant(scope.strategy_family, diff, cid[-8:])
     res = bl._run(settings, con, scope, strategy, base["baseline_id"], f"cand:{base['baseline_id']}:{cid}", "CANDIDATE",
                   every[0], every[-1], risk_cfg=risk_cfg, engine_cfg=engine_cfg, allow_real_data=allow_real_data,
@@ -152,25 +162,42 @@ def estimate(settings: Settings, con: sqlite3.Connection, scope: Scope, registry
         valid = days[key]["valid"]
         if not valid:
             continue
-        cs, bs = metrics.daily_series(ct, valid, unit), metrics.daily_series(bt, valid, unit)
+        cs, bs = arm_stats(ct, valid, unit), arm_stats(bt, valid, unit)
         d = [a - b for a, b in zip(cs["net"], bs["net"])]
         segs[key] = {"days": len(valid), "mean_diff_per_day": sum(d) / len(d),
                      "base_net_per_day": sum(bs["net"]) / len(valid), "candidate_net_per_day": sum(cs["net"]) / len(valid),
-                     "base_trades": sum(bs["trades"]), "candidate_trades": sum(cs["trades"]),
-                     "base_max_drawdown": metrics.max_drawdown(bs["net"]),
-                     "candidate_max_drawdown": metrics.max_drawdown(cs["net"]), "unit": cs["unit"]}
+                     "base_trades": bs["trades"], "candidate_trades": cs["trades"],
+                     "base_max_drawdown": bs["max_drawdown"], "candidate_max_drawdown": cs["max_drawdown"],
+                     "unit": cs["unit"]}
     total = segs.get("total") or {}
     effect = {"run_id": res["run_id"], "baseline_id": base["baseline_id"], "segments": segs,
               "mean_diff_per_day": total.get("mean_diff_per_day"), "unit": total.get("unit"),
               "note": "开发段与向前验证段上的描述性估计，用于排队，不是正式检验"}
+    if searched and "forward_validation" in segs:
+        effect["rank_segment"] = "forward_validation"
+    return effect, res["reused"]
+
+
+def estimate(settings: Settings, con: sqlite3.Connection, scope: Scope, registry, base: dict, cid: str, *,
+             research_cfg: ResearchConfig, risk_cfg, engine_cfg, allow_real_data: bool = False,
+             now: int | None = None) -> dict:
+    """在开发段加向前验证段回放候选配置，与基线主运行逐日配对。计一次开发尝试。"""
+    c = cands.get(con, cid)
+    q = con.execute("SELECT status FROM candidate_queue WHERE candidate_id=?", (cid,)).fetchone()
+    if c is None or q is None or q["status"] != QUEUED:
+        raise EvolveError("NOT_QUEUED", f"候选 {cid} 不在队列里")
+    track = c["candidate"]["eval_track"]
+    effect, reused = replay_effect(settings, con, scope, registry, base, cid, track, _diff_of(c), research_cfg=research_cfg,
+                                   risk_cfg=risk_cfg, engine_cfg=engine_cfg, allow_real_data=allow_real_data,
+                                   searched=str(c["meta"].get("source") or "").startswith("search"))
     now = now or int(time.time())
     with con:
         con.execute("UPDATE candidate_queue SET effect_json=?, updated_at_utc=? WHERE candidate_id=?",
                     (canon(effect), now, cid))
-        if not res["reused"]:
+        if not reused:
             cands.ledger(con, cid, c["scope"], track, "DEV_ATTEMPT", now=now,
-                         detail={"run_id": res["run_id"], "mean_diff_per_day": effect["mean_diff_per_day"]})
-    return {"candidate_id": cid, "reused": res["reused"], **effect}
+                         detail={"run_id": effect["run_id"], "mean_diff_per_day": effect["mean_diff_per_day"]})
+    return {"candidate_id": cid, "reused": reused, **effect}
 
 
 # ---------------------------------------------------------------- 前向预演

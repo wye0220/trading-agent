@@ -1,0 +1,68 @@
+# 模型提案搜索（evolve --search）的设置。都是预登记的：改动应发生在查看任何搜索结果之前。
+# 与 config/evolve.yaml 分开放：那份文件的摘要参与周度聚合的输入摘要。
+budget:
+  max_trials_per_run: 10         # 每次运行最多回放几个改动（单独跑一次开发段加验证段约 11 分钟）
+  max_minutes: 360               # 到时间就不再开始新的回放
+  max_trials_per_track: 100      # 每条轨道在同一份开发段数据上的总尝试上限；换基线不清零
+  max_forward_checks: 10         # 同一份向前验证段最多被看几次（含其他候选的效应估计）
+  blackout_et: ["09:00", "18:30"]   # 交易日的禁跑时段：盘中节拍和盘后流水要写同一个库
+
+gate:
+  search_alpha: 0.10             # 一条轨道的单侧 α；每次尝试用 search_alpha / max_trials_per_track
+  bootstrap_resamples: 20000
+  bootstrap_min_tail: 20
+  bootstrap_max_resamples: 80000
+
+packet:
+  max_tokens: 12000              # 给模型的输入包上限（保守估算，每 token 2 个字符）
+
+drafter:                         # 起草：本机模型
+  provider: ollama
+  model: qwen3-coder:30b
+  base_url: http://127.0.0.1:11434   # 只允许回环地址
+  max_drafts: 30
+  drafts_per_call: 5
+  max_calls: 10
+  timeout_seconds: 60
+  max_output_tokens: 2000
+  start_timeout_seconds: 30      # Ollama 没开时由搜索启动，等它就绪的上限
+
+selector:                        # 筛选：每次运行调用 1 次，失败重试 1 次
+  provider: claude
+  model: opus
+  timeout_seconds: 300
+
+# 白名单里有、但在现行配置下改了不影响任何交易的键：不给模型看，提了也拒绝（NO_EFFECT）。
+# 唯一启用的形态豁免了衰竭和区间位置过滤，微通道只用于周期标注。启用新形态时要重新核对。
+inert_keys:
+  pa_brooks: [params.exhaustion.*, params.range_position_divisor, params.microchannel_min_bars,
+              params.target.fallback_risk_multiple]     # 后备目标：基线主运行的开发段里一次也没用到
+
+# 不给模型看的机制：数据和模拟精度问题，不该靠改策略参数解决。
+skip_mechanisms: [DATA_QUALITY, AMBIGUOUS_FILL]
+
+# 给模型看的说明文字。只写含义，不写任何结果或日期。
+mechanism_notes:
+  FILTERED_SETUP: 出现了合格形态，但被规则过滤，没有挂单
+  BLOCKED_SETUP: 出现了合格形态，但被持仓或风控挡住
+  FORCED_FLAT: 持仓既没到止损也没到目标，收盘前被强制平仓
+  STOPPED_THEN_TARGET: 止损出场之后，当天价格又到过原定目标
+  EXPIRED_THEN_TRIGGERED: 挂单到期撤销之后，价格才越过触发价
+  TWO_STOPS_HALT: 当天两次止损后停手，这条规则不能改
+key_notes:
+  pa_brooks:
+    params.spike.min_bars: 尖峰至少几根连续强趋势 K（整数，至少 2）
+    params.spike.body_min_pct: 强趋势 K 的实体至少占全幅的百分之几
+    params.spike.close_extreme_divisor: 强趋势 K 的收盘须在方向一侧的 1/N 之内；越大越严
+    params.spike.min_move_atr: 尖峰幅度至少几倍 ATR；越小信号越多
+    params.quality.body_min_pct: 信号 K 的实体至少占全幅的百分之几
+    params.quality.max_range_atr: 信号 K 的全幅最多几倍 ATR
+    params.pullback.max_label: 最多交易到第几次回调（H1／H2／H3…）
+    params.entry.trigger_offset_ticks: 触发价在信号 K 极值外几个 tick
+    params.entry.limit_offset_ticks: 限价比触发价再让几个 tick；越大越容易成交、成交价越差
+    params.entry.stop_offset_ticks: 止损在回调极值外几个 tick
+    params.target.adr_fraction: 目标距离取日均振幅的多少
+    params.discipline.tail_window_minutes: 收盘前多少分钟内不再开新单；越大交易越少
+    groups.ES_MES.max_retrace_pct: 回调超过尖峰的百分之几就失效；越小越严
+    groups.ES_MES.max_pullback_bars: 回调超过多少根就失效；越小越严
+    setups.spike_pullback.exempt: 这个形态豁免哪些过滤器；从列表里去掉一项就等于启用那个过滤器（h1l1_block 过滤第一次回调，exhaustion 过滤衰竭，range_position 过滤区间不利位置，counter_htf 目前恒不触发）；不得加入 counter_spike

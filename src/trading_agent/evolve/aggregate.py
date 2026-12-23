@@ -53,13 +53,19 @@ def family_of(scope_text: str) -> str:
 
 
 # ---------------------------------------------------------------- 窗口
-def window(settings: Settings, con: sqlite3.Connection, scope_text: str, run_id: str | None, last_n: int) -> dict:
-    """最近 N 个已封存并已复盘的 session（N=0 取全部）。人工轨的 scope 写作 manual:<账户>。"""
+def window(settings: Settings, con: sqlite3.Connection, scope_text: str, run_id: str | None, last_n: int, *,
+           between: tuple[str, str] | None = None) -> dict:
+    """最近 N 个已封存并已复盘的 session（N=0 取全部）。人工轨的 scope 写作 manual:<账户>。
+
+    between 给出首末交易日时，只取这个区间（含两端）内的 session；搜索用它把输入限制在开发段。
+    """
     manual = family_of(scope_text) == "manual"
     if manual:
         where, args = "s.session_id LIKE ? AND s.run_mode='manual_actual'", [scope_text + ":%"]
     else:
         where, args = "s.scope=? AND s.run_id=?", [scope_text, run_id]
+    if between:
+        where, args = where + " AND s.trading_day BETWEEN ? AND ?", [*args, *between]
     rows = con.execute(
         "SELECT s.session_id, s.trading_day, s.run_mode, s.run_id, s.kpi_json, r.review_sha256 FROM sessions s"
         " JOIN session_reviews r ON r.session_id = s.session_id WHERE s.status='SEALED' AND " + where

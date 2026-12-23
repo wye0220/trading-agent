@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trading-agent/SearchSelection.schema.json",
+  "title": "SearchSelection",
+  "description": "筛选结果：按优先级排列，每项是一个草稿编号，或一条新提案（字段同 SearchProposal）。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "selections"
+  ],
+  "properties": {
+    "selections": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "draft"
+            ],
+            "properties": {
+              "draft": {
+                "type": "string",
+                "pattern": "^D[0-9]{1,3}$"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "proposal"
+            ],
+            "properties": {
+              "proposal": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "cluster_ref": {
+                    "type": "string",
+                    "pattern": "^C[0-9]{1,3}$"
+                  },
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "to": {
+                    "anyOf": [
+                      {
+                        "type": [
+                          "string",
+                          "number",
+                          "boolean"
+                        ]
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 20,
+                        "items": {
+                          "type": "string",
+                          "maxLength": 60
+                        }
+                      }
+                    ]
+                  },
+                  "eval_track": {
+                    "enum": [
+                      "PRUNING_DEFENSIVE",
+                      "ALPHA_EXPANSION"
+                    ]
+                  },
+                  "hypothesis": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "expected_tradeoff": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "cluster_ref",
+                  "key",
+                  "to",
+                  "eval_track",
+                  "hypothesis",
+                  "expected_tradeoff"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
