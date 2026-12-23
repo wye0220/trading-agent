@@ -44,17 +44,19 @@ def parse_claude_output(stdout: str) -> Reply:
     return Reply(doc["result"], ",".join(models) or None)
 
 
+def claude_call(prompt: str, *, model: str, timeout: int) -> Reply:
+    """调一次 claude -p：没有任何工具，不留会话，在空的临时目录里运行。解释和搜索筛选共用。"""
+    cmd = ["claude", "-p", "--tools", "", "--disable-slash-commands", "--no-session-persistence",
+           "--output-format", "json", "--model", model, prompt]
+    with tempfile.TemporaryDirectory(prefix="ta-explain-") as cwd:
+        r = subprocess.run(cmd, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        raise RuntimeError(f"claude -p 退出码 {r.returncode}：{r.stderr[-200:]}")
+    return parse_claude_output(r.stdout)
+
+
 def claude_runner(cfg: OpsConfig) -> Runner:
-    def run(prompt: str) -> Reply:
-        cmd = ["claude", "-p", "--tools", "", "--disable-slash-commands", "--no-session-persistence",
-               "--output-format", "json", "--model", cfg.explain_model, prompt]
-        with tempfile.TemporaryDirectory(prefix="ta-explain-") as cwd:
-            r = subprocess.run(cmd, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                               timeout=cfg.explain_timeout)
-        if r.returncode != 0:
-            raise RuntimeError(f"claude -p 退出码 {r.returncode}：{r.stderr[-200:]}")
-        return parse_claude_output(r.stdout)
-    return run
+    return lambda prompt: claude_call(prompt, model=cfg.explain_model, timeout=cfg.explain_timeout)
 
 
 def prompt_for(settings: Settings, kind: str, context: dict) -> str:

@@ -12,7 +12,7 @@ ES、RTH 5 分钟、行情只读、纸面模拟。没有任何实盘下单功能
 | 4 scan、plan、watch 与人工成交导入 | 完成（没有实时行情和真实券商接口，盘中功能如实报告没有数据） | `docs/scan-plan-watch.md` |
 | 5 回放与基线 | 完成（基线在 2019-09-05 至 2024-12-31 的真实 ES 数据上冻结；之后的数据封存） | `docs/replay-baseline.md` |
 | 6A 日复盘 | 完成（规则生成，不调用模型；基线主运行 1340 天和 Alpaca 人工轨已复盘） | `docs/daily-review.md` |
-| 6B 聚合演化 | 完成（确定性聚合、候选台账、双轨队列；模型归纳一步只留接口） | `docs/evolve.md` |
+| 6B 聚合演化 | 完成（确定性聚合、候选台账、双轨队列；`evolve --search` 用本机模型和 Claude 提改动、回放打分；周度聚合的模型归纳只留接口） | `docs/evolve.md` |
 | 7 Memory 存储 | 完成（结构化条目、版本快照与回滚；市场事实和执行模式等阶段 8 评测后才能生效） | `docs/memory.md` |
 | 8 独立评测 | 完成（预登记、盲筛、正式确认、事故回归库；隔离验收未通过，真实窗口未解封） | `docs/evaluation-protocol.md` |
 | 9 影子、发布、回滚与监控 | 完成（在临时库上演练了完整的纸面晋级；真实 scope 还没有 active 版本，批准要你在终端里确认） | `docs/release-policy.md` |
@@ -83,6 +83,7 @@ uv run python -m trading_agent review --day 2024-06-12 --seal
 uv run python -m trading_agent review --day 2026-11-10 --manual-only --seal    # 只复盘人工轨
 uv run python -m trading_agent evolve --last 0 --account alpaca-paper           # 跨日聚合，生成候选
 uv run python -m trading_agent evolve --ledger                                 # 队列与余下的 α 额度
+uv run python -m trading_agent evolve --search --dry-run                       # 模型提案搜索：先看会发给模型的内容
 uv run python -m trading_agent memory                                          # 长期记忆：当前版本、生效条目、待确认的候选
 uv run python -m trading_agent evaluate                                        # 评测状态：登记、窗口占用、余下的 α
 uv run python -m trading_agent evaluate --isolation-check                      # 隔离验收

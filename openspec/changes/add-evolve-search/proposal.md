@@ -17,7 +17,7 @@
 - 模型只提结构化的小改动：引用哪个聚类、改哪一个白名单键、改成什么值、为什么。候选的其余字段由 Python 填。
 - 模型只看开发段（2019-09-05 至 2023-12-29）的统计，不带日期、绝对价格、合约和内部 ID；向前验证段（2024 年）的数字、通过与否都不进提示词。
 - 每次尝试都记账。筛选门槛按预登记的总尝试数上限校正，尝试用完就停；重新冻结基线不会重置次数。
-- 新增四张表 `search_runs`、`search_packets`、`search_proposals`、`search_trials`（编号 migration `0012`）。
+- 新增五张表 `search_runs`、`search_packets`、`search_calls`、`search_proposals`、`search_trials`（编号 migration `0012`）。
 - 搜索得到的候选在队列里按向前验证段的日差排序；模板和导入的候选排序不变。
 - 新增 `ops --evolve-search` 和一份未安装的夜间定时任务样例。
 - 不改变：`evolve` 缺省行为、候选白名单、风险上限、评测协议、发布与人工批准。搜索结果不会自动生效。
@@ -35,7 +35,7 @@
 
 ## Impact
 
-- 代码：新增 `src/trading_agent/evolve/search.py`、`packet.py`、`proposer.py`（Ollama 与 Claude 适配）、`exchange.py`（网页导出导入）、`search_config.py`；小改 `evolve/aggregate.py`（按日期段取 session）、`evolve/candidates.py`、`evolve/queue.py`、`ops/explain.py`（把 `claude -p` 调用抽成共用函数，行为不变）、`cli.py`。
+- 代码：新增 `src/trading_agent/evolve/search.py`、`packet.py`、`exchange.py`（网页导出导入）、`search_config.py`，以及 `ops/models.py`（Ollama 与 Claude 适配）、`ops/search.py`（接线与夜间任务）；小改 `evolve/aggregate.py`（按日期段取 session）、`evolve/candidates.py`、`evolve/queue.py`、`ops/explain.py`（把 `claude -p` 调用抽成共用函数，行为不变）、`cli.py`。
 - 配置与 schema：新增 `config/evolve_search.yaml`、`schemas/SearchProposal.schema.json`、`schemas/SearchSelection.schema.json`。
 - 数据库：migration `0012_evolve_search.sql`，只加表。属于 `FROZEN_CONTRACT` 之后的编号 migration，要重跑全部既有测试。
 - 不碰基线代码摘要（`strategies/`、`engine/` 等）、评测器摘要和发布服务摘要覆盖的文件，所以基线不用重建。

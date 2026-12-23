@@ -46,6 +46,8 @@
 ### D3 模型只填六个字段
 起草的输出是 `SearchProposal` 数组，每项 `cluster_ref`、`key`、`to`、`eval_track`、`hypothesis`、`expected_tradeoff`，不许有别的字段。`from`、证据、反例、主指标、护栏、回滚条件由 Python 按现有模板候选的方式组装，再走同一个 `candidates.validate`。
 
+白名单里有几个键在现行配置下改了不影响任何交易（唯一启用的形态豁免了对应的过滤器）。它们登记在 `inert_keys`，不给模型看，提了按 `NO_EFFECT` 拒绝，免得白用回放次数。
+
 不让模型直接输出 `Candidate`：它要复述证据 ID，既容易编造，也会逼我们把 ID 和日期交给它。校验器放在 `evolve/` 内，不改 `engine/`。
 
 ### D4 起草与筛选分开
@@ -65,7 +67,7 @@
 放弃的方案：本地模型自己给自己打分（没有测过它能不能识别差提案，实测的草稿也偏浅）；多模型投票（票数不是证据，还多花调用）。
 
 ### D4a 适配层
-`proposer.py` 定义 `complete(prompt, schema) -> Reply(text, model_id)`，登记两个实现：
+`ops/models.py` 提供两个实现，都返回 `Reply(text, model_id)`；`evolve/` 只接收调用函数，自己不联网也不起子进程（既有的包边界测试照旧成立）：
 
 - `ollama`：调用 `/api/chat`，用 `format` 传 schema，不传工具。地址只允许回环地址；启动前核对模型在本机清单里，拒绝云端模型。必须设输出 token 上限（2000）和超时（60 秒），实测中出现过长时间不返回。
 - `claude`：把 `ops/explain.py` 里的调用抽成共用函数，参数沿用 `--tools "" --disable-slash-commands --no-session-persistence`，在空的临时目录里运行。
@@ -136,6 +138,7 @@ Ollama 没开时由搜索启动，起草结束后只停止自己启动的那个�
 - `search_runs`：标识、scope、基线、两段内容摘要、配置和提示词摘要、provider、状态、停止原因、统计、时间。
 - `search_packets`：`packet_id`（内容摘要）、输入包、聚类代号对应关系、基线、开发段内容摘要。
 - `search_proposals`：每个模型的每条提案，含来源、`model_id`、内容、状态（合格、拒绝、入选、未入选）、拒绝原因、对应的尝试。
+- `search_calls`：每次程序调用模型的阶段、provider、实际 `model_id`、提示词、原始回复、错误和耗时。
 - `search_trials`：标识、运行、键、值、轨道、状态、开发段结果、向前验证结果、候选标识、时间。唯一约束为基线 + 键 + 值。
 
 尝试不写进 `candidates`，只有两关都过的才写。候选台账照旧记 `CREATED`、`DEV_ATTEMPT`、`QUEUED`。每次搜索最多新增 3 个候选，沿用 `max_candidates_per_family`；超出的留在 `search_trials`，下次搜索先处理。

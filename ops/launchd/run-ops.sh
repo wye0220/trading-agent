@@ -1,6 +1,6 @@
 #!/bin/zsh
 # 调度包装：运行一个 ops 动作，输出追加到日志；命令失败（退出码非 0）时推一条 Telegram。
-# 用法：run-ops.sh tick|daily|weekly|dispatch|watch-check|explain
+# 用法：run-ops.sh tick|daily|weekly|dispatch|watch-check|explain|evolve-search
 set -u
 PROJECT="${TRADING_AGENT_PROJECT:-/Users/wenye/trading-agent}"
 DATA="${TRADING_AGENT_DATA_ROOT:-$HOME/trading-agent-data}"

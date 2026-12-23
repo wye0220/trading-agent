@@ -26,7 +26,7 @@ HELP = {
     "plan": "人工交易前登记与预检（只给结论，不下单）", "watch": "盘中只读纪律提醒",
     "replay": "在一段日期上回放策略和纸面账本（与 scan 共用同一个引擎）",
     "baseline": "冻结基线：登记数据切分、回放两次校验一致、生成基线报告和功效测算",
-    "review": "为已封存的 session 生成日复盘（规则生成，不调用模型）", "evolve": "跨日聚合已复盘的观察，生成候选并维护候选台账和队列（不调用模型，不读保留集）", "evaluate": "独立评测：预登记、盲筛、正式确认、回归库、隔离检查（评测真实窗口需要评测身份）",
+    "review": "为已封存的 session 生成日复盘（规则生成，不调用模型）", "evolve": "跨日聚合已复盘的观察，生成候选并维护候选台账和队列（只有 --search 调用模型；不读保留集）", "evaluate": "独立评测：预登记、盲筛、正式确认、回归库、隔离检查（评测真实窗口需要评测身份）",
     "memory": "长期记忆：列出、确认、拒绝、否定、回滚（条目只有结构化字段，不调用模型）",
     "shadow": "正式影子（登记、两臂步进、终点判定）和队列的实时前向预演",
     "release": "发布清单、人工批准（终端里手动确认）和发布状态",
@@ -102,6 +102,13 @@ def build_parser() -> argparse.ArgumentParser:
                             help="为队列里还没有效应估计的候选回放开发段和向前验证段，然后重排（每个约几分钟）")
             sp.add_argument("--pre-eval-shadow", action="store_true", help="对排名前几的候选做前向预演（只查可运行性）")
             sp.add_argument("--ledger", action="store_true", help="只显示队列、台账统计和余下的 α 额度")
+            sp.add_argument("--search", action="store_true",
+                            help="模型提案搜索：本机模型起草、Claude 筛选、开发段回放、向前验证（每个改动约十分钟）")
+            sp.add_argument("--max-trials", type=int, metavar="N", help="配合 --search：这次最多回放几个改动（不能超过配置）")
+            sp.add_argument("--dry-run", action="store_true", help="配合 --search：只打印会发给模型的内容，不调用模型也不回放")
+            sp.add_argument("--search-export", metavar="FILE", help="把起草提示词导出成文件，供粘贴到 ChatGPT 或 Gemini 网页版")
+            sp.add_argument("--search-import", metavar="FILE", help="导入网页版给出的提案（只进草稿池；要配 --source）")
+            sp.add_argument("--source", choices=["chatgpt", "gemini"], help="--search-import 的来源")
         if name == "evaluate":
             sp.add_argument("--register", nargs="+", metavar="候选", help="预登记：冻结候选、协议和两段窗口（同一次登记的候选共用窗口）")
             sp.add_argument("--screen", metavar="候选", help="阶段 A：20 日盲筛")
@@ -167,6 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
             sp.add_argument("--tick", action="store_true", help="盘中节拍：有新收线的 5 分钟线才扫描各 scope 并推进影子")
             sp.add_argument("--daily", action="store_true", help="盘后：确认线到齐、封存复盘、账本检查、发布后监控")
             sp.add_argument("--weekly", action="store_true", help="每周最后一个交易日：按 scope 聚合")
+            sp.add_argument("--evolve-search", action="store_true", help="夜间：按 scope 运行一次模型提案搜索（交易日禁跑时段内不做事）")
             sp.add_argument("--day", metavar="YYYY-MM-DD", help="--daily／--weekly 的交易日（补跑用）")
             sp.add_argument("--dispatch", action="store_true", help="分发未推送的告警（去重、静默）")
             sp.add_argument("--watch-check", action="store_true", help="交易时段内检查 watch 心跳，停了就记 CRITICAL")
@@ -647,6 +655,12 @@ def _ops(args, settings, con, registry) -> int:
         r = odaily.run_weekly(settings, con, cfg, registry=reg, manual_cfg=load_manual(settings.project_root), day=args.day)
         r["dispatch"] = oalerts.dispatch(con, cfg, notify)
         text = f"周度 {r['status']} {r.get('trading_day')}"
+    elif args.evolve_search:
+        from .ops import search as osearch
+        r = osearch.run_nightly(settings, con, cfg, registry=reg)
+        r["dispatch"] = oalerts.dispatch(con, cfg, notify)
+        text = "搜索：" + "；".join(f"{x['scope']} {x['status']}（{x['stop_reason']}），回放 {x['replayed']}，新候选 {len(x['candidates'])}"
+                                   for x in r["scopes"])
     elif args.dispatch:
         r = oalerts.dispatch(con, cfg, notify)
         text = f"分发 {r['dispatched']} 条：{r['by_status']}"
@@ -1002,8 +1016,18 @@ def _evolve(args, settings, con, scope, registry) -> int:
     reg = _registry(registry)
     tail = "\n候选只是待评测的假设，不经独立评测和人工批准不会生效。这不是投资建议。"
     try:
-        if sum(map(bool, (args.estimate, args.pre_eval_shadow, args.ledger))) > 1:
-            raise ConfigError("--estimate、--pre-eval-shadow、--ledger 一次只能用一个")
+        if sum(map(bool, (args.estimate, args.pre_eval_shadow, args.ledger, args.search, args.search_export, args.search_import))) > 1:
+            raise ConfigError("--estimate、--pre-eval-shadow、--ledger、--search、--search-export、--search-import 一次只能用一个")
+        if (args.dry_run or args.max_trials is not None) and not args.search:
+            raise ConfigError("--dry-run 和 --max-trials 要配合 --search")
+        if args.max_trials is not None and args.max_trials < 1:
+            raise ConfigError("--max-trials 应为正整数")
+        if bool(args.search_import) != bool(args.source):
+            raise ConfigError("--search-import 和 --source 要一起用")
+        if args.search or args.search_export or args.search_import:
+            r, text = _evolve_search(args, settings, con, scope, reg, log)
+            _emit(r, args.json, text + tail)
+            return 0
         cfg, rcfg = load_evolve(settings.project_root), load_research(settings.project_root)
         if args.estimate:
             r = ev.estimate_queue(settings, con, scope, reg, cfg=cfg, research_cfg=rcfg,
@@ -1014,14 +1038,22 @@ def _evolve(args, settings, con, scope, registry) -> int:
             queue.supersede(con, str(scope), queue.base_release_of(base["baseline_id"]), cfg)
             ranked = queue.rank(con, str(scope), cfg, rcfg.power)
             if args.ledger:
-                r = {"ok": True, "scope": str(scope), "baseline_id": base["baseline_id"], "queue": ranked,
+                from .evolve import search
+                from .evolve.search_config import load_search
+                sst = search.stats(con, str(scope), base, load_search(settings.project_root))
+                r = {"ok": True, "scope": str(scope), "baseline_id": base["baseline_id"], "queue": ranked, "search": sst,
                      "alpha": cands.alpha_summary(con, str(scope), rcfg.power),
                      "candidates": dict(con.execute("SELECT status, COUNT(*) FROM candidates WHERE scope=? GROUP BY 1",
                                                     (str(scope),)).fetchall())}
                 text = ("候选：" + ("、".join(f"{k} {v}" for k, v in sorted(r["candidates"].items())) or "无") + "\n"
                         + _queue_text(ranked) + "\n" + "\n".join(
                             f"{fam}：开发尝试 {a['dev_attempts']}，正式检验已登记 {a['formal_registered']}、"
-                            f"还可登记 {a['formal_tests_left']}，余下 α {a['alpha_remaining']:g}" for fam, a in r["alpha"].items()))
+                            f"还可登记 {a['formal_tests_left']}，余下 α {a['alpha_remaining']:g}；搜索尝试 {sst['trials_used'][fam]}"
+                            f"（余 {sst['trials_left'][fam]}）" for fam, a in r["alpha"].items())
+                        + f"\n向前验证段已看 {sst['forward_views']} 次（余 {sst['forward_left']}）"
+                        + "".join(f"\n  {f['source']} {f['model_id']}：提案 {f['proposed']}、合格 {f['valid']}、入选 {f['selected']}、"
+                                  f"过开发段 {f['dev_passed']}、过向前验证 {f['forward_passed']}、候选 {f['candidates']}"
+                                  for f in sst["funnel"]))
             else:
                 r = {"ok": True, "scope": str(scope), **queue.pre_eval_shadow(
                     settings, con, scope, reg, base, ranked, cfg=cfg, risk_cfg=load_risk(settings.project_root),
@@ -1056,12 +1088,41 @@ def _evolve(args, settings, con, scope, registry) -> int:
     return 0
 
 
+def _evolve_search(args, settings, con, scope, reg, log) -> tuple[dict, str]:
+    from .evolve import exchange, search
+    from .ops import search as osearch
+    if args.search and not args.dry_run:
+        r = osearch.run_one(settings, con, scope, reg, allow_real_data=args.allow_real_data, max_trials=args.max_trials, log=log)
+        if r["stop_reason"] in ("BLACKOUT", "LOCKED") and "search_id" not in r:
+            return r, ("交易日的禁跑时段内不搜索。" if r["status"] == "BLACKOUT" else "另一个搜索正在运行。")
+        return r, (f"搜索 {r['scope']}：{r['status']}（{r['stop_reason']}），回放 {r['replayed']} 个改动，"
+                   f"新候选 {len(r['candidates'])} 个。\n"
+                   + "".join(f"  {t['key']} → {t['to']}（{t['track']}）：{t['status']}\n" for t in r["trials"])
+                   + "".join(f"  警告 {w['kind']}：{w['message']}\n" for w in r["warnings"]) + f"报告：{r['reports']['markdown']}")
+    ctx = search.context(settings, con, scope, reg, allow_real_data=args.allow_real_data, **osearch.configs(settings))
+    if args.search_export:
+        r = exchange.export(ctx, args.search_export)
+        return r, (f"已导出 {r['path']}（{r['chars']} 字）。粘贴到网页版之前，先关闭账号里把内容用于训练的选项；"
+                   "把回复存成文件，再用 --search-import 导入。")
+    if args.search_import:
+        r = exchange.load(ctx, args.search_import, args.source)
+        return r, (f"{r['status']}：进草稿池 {r['valid']} 条，不合格 {len(r['rejected'])} 条"
+                   + "".join(f"\n  {x['key']}：{x['reason']}" for x in r["rejected"]))
+    r = search.dry_run(ctx)
+    return r, f"输入包 {r['packet_id']}。起草提示词：\n\n{r['draft_prompt']}\n\n筛选提示词（草稿为空）：\n\n{r['select_prompt']}"
+
+
 def _queue_text(ranked: list[dict]) -> str:
+    from .evolve.queue import rank_effect
+
+    def eff(q):
+        v, seg = rank_effect(q["effect"])
+        return f"分数 {q['score']:.4f}，日差 {v:+.4f} R" + ("（向前验证段）" if seg == "forward_validation" else "")
     if not ranked:
         return "队列为空。"
     return "队列：" + "；".join(
         f"{q['rank']}. {q['candidate_id']}（{q['eval_track']}，"
-        + ("未估计" if q["score"] is None else f"分数 {q['score']:.4f}，日差 {q['effect']['mean_diff_per_day']:+.4f} R")
+        + ("未估计" if q["score"] is None else eff(q))
         + "）" for q in ranked)
 
 
