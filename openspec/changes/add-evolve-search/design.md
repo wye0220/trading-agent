@@ -10,6 +10,8 @@
 - **回放耗时**：单独跑一次完整回放（1340 天）约 640 秒。4 个扰动同时跑时，每个 660–1690 秒。
 - **摘要覆盖**：`engine/`、`strategies/` 等改动会让基线作废；`research/{splits,metrics,power}.py`、`evaluation/`、`config/research.yaml` 属于评测器摘要。`evolve/`、`research/baseline.py`、migration 不在这两份里。
 - `engine/config.py` 的 `KINDS` 在基线摘要里，所以不能给 `engine/llm.py` 登记新的输出类型。
+- **本地模型实测**（2026-12-23，M5 Max 64GB，`qwen3-coder:30b`，虚构数据，3 次）：两次成功，各 5–9 秒，8 个提案格式都合格，但两次有 3 个键相同；第 3 次 280 秒未返回，原因未查。
+- Ollama 服务平时不运行。
 - `EvolveConfig.version` 是整个 `evolve.yaml` 的摘要，参与聚合的输入摘要。往里加搜索设置会让周度聚合换标识，并重复入队归纳请求。
 
 ## Goals / Non-Goals
@@ -19,7 +21,8 @@
 - 模型接触不到验证段和保留集；搜索次数越多，不会让假阳性越多。
 
 **Non-Goals:**
-- 不接 GPT、Gemini，不做多模型互评。
+- 不自动调用 GPT 或 Gemini；它们只经你手动粘贴参与。
+- 不把日复盘解释改用本地模型；那是另一个变更。
 - 不把实时纸面数据接进聚合；不改开发可见截止日。
 - 不让模型写代码、改多个键、扩白名单或启用新形态。
 - 不处理已积压的 `Candidate` 归纳请求，也不安装 `explain` 定时任务。
@@ -41,16 +44,45 @@
 - 输入包有 token 上限，超出时先裁分列、再裁最早的尝试明细；仍超出则报错。
 
 ### D3 模型只填六个字段
-`SearchProposal` 是一个数组，每项 `cluster_ref`、`key`、`to`、`eval_track`、`hypothesis`、`expected_tradeoff`，不许有别的字段。`from`、证据、反例、主指标、护栏、回滚条件由 Python 按现有模板候选的方式组装，再走同一个 `candidates.validate`。
+起草的输出是 `SearchProposal` 数组，每项 `cluster_ref`、`key`、`to`、`eval_track`、`hypothesis`、`expected_tradeoff`，不许有别的字段。`from`、证据、反例、主指标、护栏、回滚条件由 Python 按现有模板候选的方式组装，再走同一个 `candidates.validate`。
 
 不让模型直接输出 `Candidate`：它要复述证据 ID，既容易编造，也会逼我们把 ID 和日期交给它。校验器放在 `evolve/` 内，不改 `engine/`。
 
-### D4 模型适配层
-`proposer.py` 定义 `propose(prompt) -> Reply(text, model_id)`，按配置里的 `provider` 选实现，首版只登记 `claude`。把 `ops/explain.py` 里的调用抽成共用函数，参数沿用 `--tools "" --disable-slash-commands --no-session-persistence`，在空的临时目录里运行。
+### D4 起草与筛选分开
+瓶颈不是模型费用，而是回放：每次约 11 分钟，每条轨道总共只有 100 次。弱模型直接进回放会浪费额度，全用 Claude 起草又费用量。所以分两步：
 
-将来接 GPT 时走纯文本 API，不用 `codex exec`：后者是带 shell 的 agent，而保留集目录目前能被作者身份读到。
+1. **起草**：本地模型分几次调用，每次要 5 个，不同次用不同种子、侧重不同的聚类，累计约 30 个。未用的网页提案也放进草稿池。
+2. **过滤**：Python 查 schema、白名单、变体合法性、重复。不合格的不给 Claude 看。
+3. **筛选**：Claude 调用 1 次，输入同一个输入包加合格草稿（只有编号和内容，不写来源，避免偏向）。输出 `SearchSelection`：按优先级排列的项目，每项是一个草稿编号，或一个自己新提的 `SearchProposal`。总数不超过本次可回放数。
+4. 新提的项目再过一遍过滤，然后按顺序回放。
 
-提示词放 `prompts/evolve-search.md`，它的摘要、输入包摘要、原始回复和实际 `model_id` 都落库。
+一次运行内不再反复问模型，反馈在下一次运行生效。每批 10 个，100 次额度约可反馈 10 轮。
+
+失败处理：
+- Claude 失败重试 1 次，仍失败则本次不回放，草稿保留到下次。不让本地模型代替筛选。
+- 本地模型失败时，Claude 仍可用网页提案和自己的想法继续，记 WARN。
+
+放弃的方案：本地模型自己给自己打分（没有测过它能不能识别差提案，实测的草稿也偏浅）；多模型投票（票数不是证据，还多花调用）。
+
+### D4a 适配层
+`proposer.py` 定义 `complete(prompt, schema) -> Reply(text, model_id)`，登记两个实现：
+
+- `ollama`：调用 `/api/chat`，用 `format` 传 schema，不传工具。地址只允许回环地址；启动前核对模型在本机清单里，拒绝云端模型。必须设输出 token 上限（2000）和超时（60 秒），实测中出现过长时间不返回。
+- `claude`：把 `ops/explain.py` 里的调用抽成共用函数，参数沿用 `--tools "" --disable-slash-commands --no-session-persistence`，在空的临时目录里运行。
+
+Ollama 没开时由搜索启动，起草结束后只停止自己启动的那个进程；原本就在运行的不动，只卸载本次用的模型。这样回放时不占约 20 GB 内存。
+
+`codex` 虽已用 ChatGPT 账号登录，但它是带 shell 的 agent，而保留集目录目前能被作者身份读到，所以不接入。
+
+提示词放 `prompts/evolve-search-draft.md` 和 `prompts/evolve-search-select.md`。提示词摘要、输入包摘要、原始回复和实际 `model_id` 都落库。
+
+### D4b 网页提案的导出与导入
+- `evolve --search-export <文件>`：写出起草提示词、输入包、输出格式和 `packet_id`。内容与本地模型看到的相同，经过同一个允许列表。
+- `evolve --search-import <文件> --source chatgpt|gemini`：读回 JSON，允许外面包着代码块。用 `packet_id` 找回聚类代号的对应关系；基线或开发段内容已变则拒绝。
+- 模型名取 `chatgpt-web`／`gemini-web`，标明未经核实，因为网页版给不出可靠的模型标识。
+- 导入只写草稿池，不触发回放。重复导入同一文件不产生新记录。
+
+不做浏览器自动化：容易坏，也可能违反网页版的使用条款。
 
 ### D5 两段式打分
 1. **开发段**：只回放开发段，与基线主运行同日配对。运行标识 `search:<基线>:<差异摘要>`，角色 `SEARCH`，用现有 `baseline._run`（`keep="ledger"`），因此自带中断清理和结果复用。
@@ -86,27 +118,35 @@
 
 | 键 | 预设 |
 | --- | --- |
-| `max_trials_per_run` | 20 |
-| `max_model_calls_per_run` | 8 |
-| `proposals_per_call` | 4 |
+| `max_trials_per_run` | 10 |
 | `max_minutes` | 360 |
 | `max_trials_per_track` | 100 |
 | `max_forward_checks` | 10 |
 | `search_alpha` | 0.10 |
-| `stop_after_empty_rounds` | 2 |
-| `provider` / `model` | `claude` / `opus` |
 | `blackout_et` | 交易日 09:00–18:30 |
+| `drafter.provider` / `model` | `ollama` / `qwen3-coder:30b` |
+| `drafter.max_drafts` / `drafts_per_call` / `max_calls` | 30 / 5 / 10 |
+| `drafter.timeout_seconds` / `max_output_tokens` | 60 / 2000 |
+| `selector.provider` / `model` | `claude` / `opus` |
+| `selector.max_calls` | 1（失败可重试 1 次） |
 
-每次回放前检查预算和时段，不中途打断正在跑的回放。时段限制是因为它和盘中节拍、盘后流水写同一个 SQLite 库。每晚 20 次约需 3.7 小时；一条轨道 100 次用完后，这份数据上的搜索就结束，不是无限进化。
+每次回放前检查预算和时段，不中途打断正在跑的回放。时段限制是因为它和盘中节拍、盘后流水写同一个 SQLite 库。每晚 10 次约需 1.8 小时；一条轨道 100 次用完后，这份数据上的搜索就结束，不是无限进化。
 
 ### D10 数据表
 - `search_runs`：标识、scope、基线、两段内容摘要、配置和提示词摘要、provider、状态、停止原因、统计、时间。
-- `search_trials`：标识、运行、轮次、键、值、轨道、`model_id`、提案原文、状态、拒绝原因、开发段结果、向前验证结果、候选标识、时间。唯一约束为基线 + 键 + 值。
+- `search_packets`：`packet_id`（内容摘要）、输入包、聚类代号对应关系、基线、开发段内容摘要。
+- `search_proposals`：每个模型的每条提案，含来源、`model_id`、内容、状态（合格、拒绝、入选、未入选）、拒绝原因、对应的尝试。
+- `search_trials`：标识、运行、键、值、轨道、状态、开发段结果、向前验证结果、候选标识、时间。唯一约束为基线 + 键 + 值。
 
 尝试不写进 `candidates`，只有两关都过的才写。候选台账照旧记 `CREATED`、`DEV_ATTEMPT`、`QUEUED`。每次搜索最多新增 3 个候选，沿用 `max_candidates_per_family`；超出的留在 `search_trials`，下次搜索先处理。
 
 ### D11 排序
 搜索来源的候选，队列效应项取向前验证段日差，因为开发段日差被挑选过、偏高。其他候选不变。两类数字的来源不同，队列输出里标明。
+
+### D12 按模型统计贡献
+由 `search_proposals` 关联 `search_trials` 得出各来源的漏斗，写进搜索报告和 `evolve --ledger`。几个来源提了同一改动时，各记一次。统计含验证段结果，所以只进报告，不进任何提示词。
+
+只展示，不自动停用：每个模型的样本很小，过门槛的更少。你改配置里的 `drafter.model` 或停止粘贴即可停用。
 
 ## Risks / Trade-offs
 
@@ -115,12 +155,14 @@
 - [模型训练数据可能包含 2019–2024 年行情] → 去掉日期和价格、只许单键改动能减少但不能消除影响。每个候选记 `model_id`；真正干净的检验只能是模型发布之后的实时影子。
 - [向前验证段被反复查看而失效] → 10 次上限，按数据内容计。
 - [长时间写库] → 避开交易时段；用 `ops_locks` 的 `evolve_search` 锁防止并发，锁随每次回放续期。
-- [模型费用] → 每晚最多 8 次调用，提示词有 token 上限。
+- [模型费用] → Claude 每晚 1 次，失败最多重试 1 次，提示词有 token 上限。
+- [本地草稿质量低、重复多] → 只影响草稿池；报告里能看到入选率，可换模型。
+- [网页版可能把输入用于训练] → 只导出去标识的统计；操作说明提醒先关闭账号的训练选项。
 
 ## Migration Plan
 
 1. 备份运行库，合并后应用 `0012`（只加表）。
-2. 手动跑一次小预算（`--max-trials 2`），核对输入包、耗时和报告。
+2. 手动跑一次小预算（`--max-trials 2`），核对输入包、草稿、筛选结果、耗时和报告。
 3. 你确认后手动跑满一晚，再决定是否安装定时任务。
 
 回退：停用定时任务即可；新表不影响其他命令，已产生的候选可转 `SUPERSEDED`。
